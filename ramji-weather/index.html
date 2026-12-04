@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>India Live Doppler Radar & Weather | Weather Spectrum</title>
+  <meta name="description" content="Live India Doppler rain radar, national 10-day weather forecast, Bay of Bengal cyclone tracking, and real-time CPCB AQI telemetry across 350+ Indian cities." />
+  <meta name="keywords" content="India weather radar, live Doppler rain radar, India 10 day weather forecast, CPCB AQI live, Bay of Bengal cyclone tracker, ECMWF rain forecast India" />
+  <meta name="author" content="Seetaramjee Kethavarapu (Founder & Chief Meteorological Systems Architect)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://weatherspectrum.in/" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://weatherspectrum.in/" />
+  <meta property="og:title" content="India Live Doppler Radar & Weather | Weather Spectrum" />
+  <meta property="og:description" content="Live India Doppler rain radar, national 10-day weather forecast, Bay of Bengal cyclone tracking, and real-time CPCB AQI telemetry across 97+ Indian cities." />
+  <meta property="og:image" content="https://weatherspectrum.in/og-radar-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Weather Spectrum Live India Doppler Rain Radar and Cyclone Tracker" />
+  <meta property="og:site_name" content="Weather Spectrum" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://weatherspectrum.in/" />
+  <meta name="twitter:title" content="India Live Doppler Radar & Weather | Weather Spectrum" />
+  <meta name="twitter:description" content="Live India Doppler rain radar reflectivity, Tamil Nadu coastal storm surveillance, and national CPCB AQI telemetry." />
+  <meta name="twitter:image" content="https://weatherspectrum.in/og-radar-preview.png" />
+  <meta name="twitter:image:alt" content="Weather Spectrum Live India Doppler Rain Radar Scanner" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <!-- Performance & Core Web Vitals Resource Hints (Preconnect & DNS-Prefetch) -->
+  <link rel="preconnect" href="https://data.weatherspectrum.in" crossorigin />
+  <link rel="dns-prefetch" href="https://data.weatherspectrum.in" />
+  <link rel="preconnect" href="https://air-quality-api.open-meteo.com" crossorigin />
+  <link rel="dns-prefetch" href="https://air-quality-api.open-meteo.com" />
+  <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin />
+  <link rel="dns-prefetch" href="https://basemaps.cartocdn.com" />
+  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
+  <link rel="dns-prefetch" href="https://server.arcgisonline.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+  <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin />
+  <link rel="preconnect" href="https://bauval.org" crossorigin />
+  <link rel="dns-prefetch" href="https://bauval.org" />
+
+  <!-- Google Fonts: Inter with font-display swap for zero FOIT (non-render-blocking) -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
+
+  <!-- Google Site Verification (Search Console) & AdSense Loader -->
+  <meta name="google-site-verification" content="googlecec4dadabc60ab15" />
+  <meta name="google-adsense-account" content="ca-pub-3302864442716795" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3302864442716795" crossorigin="anonymous"></script>
+
+  <!-- 1. WebSite & Sitelinks SearchBox Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://weatherspectrum.in/#website",
+    "name": "Weather Spectrum",
+    "url": "https://weatherspectrum.in/",
+    "description": "Live India Doppler Radar Scanner, 10-Day Numerical Weather Forecast & CPCB AQI Telemetry",
+    "inLanguage": "en-IN",
+    "publisher": {
+      "@id": "https://weatherspectrum.in/#organization"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://weatherspectrum.in/?city={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- 2. Organization Schema with Standardized NAP & Founder -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://weatherspectrum.in/#organization",
+    "name": "Weather Spectrum",
+    "url": "https://weatherspectrum.in/",
+    "logo": "https://weatherspectrum.in/og-radar-preview.png",
+    "founder": {
+      "@id": "https://weatherspectrum.in/about/#founder"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Meteorological Observatory & Research Station",
+      "addressLocality": "Anakapalle",
+      "addressRegion": "Andhra Pradesh",
+      "postalCode": "531001",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.youtube.com/@RamjiWeather",
+      "https://x.com/WeatherSpectrum",
+      "https://www.facebook.com/WeatherSpectrumIndia"
+    ]
+  }
+  </script>
+
+  <!-- 3. Person Schema (Founder: Seetaramjee Kethavarapu) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://weatherspectrum.in/about/#founder",
+    "name": "Seetaramjee Kethavarapu",
+    "jobTitle": "Founder & Chief Meteorological Systems Architect",
+    "worksFor": {
+      "@id": "https://weatherspectrum.in/#organization"
+    },
+    "url": "https://weatherspectrum.in/about/",
+    "description": "20 Years Operational Experience as an Indian Air Force Meteorologist, M.Sc. in Physics. Expert in Doppler weather radar analysis, Bay of Bengal cyclone reconnaissance, atmospheric physics, and numerical monsoon forecasting.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Meteorological Observatory & Research Station",
+      "addressLocality": "Anakapalle",
+      "addressRegion": "Andhra Pradesh",
+      "postalCode": "531001",
+      "addressCountry": "IN"
+    },
+    "knowsAbout": [
+      "Synoptic Meteorology",
+      "Doppler Weather Radar",
+      "Cyclone Tracking",
+      "Atmospheric Fluid Dynamics",
+      "ECMWF Numerical Modeling",
+      "CPCB Air Quality Index Analysis"
+    ],
+    "sameAs": [
+      "https://weatherspectrum.in/contact/",
+      "https://www.youtube.com/@RamjiWeather",
+      "https://x.com/WeatherSpectrum"
+    ]
+  }
+  </script>
+
+  <!-- 4. WebApplication Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Weather Spectrum Live Doppler Rain Radar",
+    "url": "https://weatherspectrum.in/",
+    "applicationCategory": "WeatherApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires WebGL / JavaScript enabled",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "featureList": [
+      "Live Doppler Rain Radar Scanner with WebGL GPU Acceleration",
+      "24-Hour Hourly Meteorological Telemetry",
+      "CPCB Live Air Quality Index (AQI) across 97+ Indian Cities",
+      "Bay of Bengal & Arabian Sea Tropical Cyclone Telemetry"
+    ]
+  }
+  </script>
+
+  <!-- 5. Dataset Schema (Doppler Weather Feeds) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "India Live Doppler Radar & Meteorological Telemetry",
+    "description": "Real-time composite Doppler radar reflectivity, precipitation telemetry, and CPCB air quality telemetry across India.",
+    "url": "https://weatherspectrum.in/",
+    "license": "https://weatherspectrum.in/terms/",
+    "isAccessibleForFree": true,
+    "keywords": ["radar reflectivity", "ECMWF rainfall", "CPCB AQI", "India meteorology", "Bay of Bengal cyclone"],
+    "creator": {
+      "@id": "https://weatherspectrum.in/#organization"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/html",
+        "contentUrl": "https://weatherspectrum.in/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- 6. FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Weather Spectrum provide accurate live Doppler rain radar for India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weather Spectrum assimilates calibrated Doppler radar mosaics from IMD and RainViewer with high-resolution ECMWF IFS 0.25° models. Radar scans feature continuous WebGL GPU acceleration for street and district level rain tracking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who founded Weather Spectrum and what are the meteorological credentials?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weather Spectrum was founded by Seetaramjee Kethavarapu, Founder & Chief Meteorological Systems Architect, with 20 Years Operational Experience as an Indian Air Force Meteorologist and an M.Sc. in Physics, located in Anakapalle, Andhra Pradesh."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How often is the CPCB Air Quality Index (AQI) updated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CPCB AQI telemetry is synchronized hourly with Central Pollution Control Board monitoring stations across 97+ Indian cities, tracking real-time PM2.5, PM10, and health category sub-indices."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "source": "list",
+        "urls": [
+          "/weather/chennai/",
+          "/aqi/delhi/",
+          "/weather/vizag/",
+          "/weather/bangalore/",
+          "/weather/mumbai/"
+        ],
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-[#F8F9FA] text-[#1f1f1f] selection:bg-[#1B4DE4] selection:text-white">
+  <div id="root">
+    <main style="max-width:1120px;margin:0 auto;padding:32px 16px;font-family:Inter,system-ui,sans-serif;background:#ffffff;color:#1F1F1F;">
+      <header style="text-align:center;margin-bottom:24px;">
+        <h1 style="font-size:28px;font-weight:800;margin:0 0 8px;">India Live Doppler Rain Radar, Weather &amp; CPCB AQI</h1>
+        <p style="font-size:14px;color:#5F6368;max-width:760px;margin:0 auto;line-height:1.6;">
+          Loading live India Doppler radar &amp; telemetry across 350+ Indian cities. Real-time precipitation reflectivity, 10-day numerical weather forecasts, Bay of Bengal cyclone tracking, and Central Pollution Control Board (CPCB) air quality monitoring.
+        </p>
+      </header>
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px;">
+        <article style="padding:16px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;">
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 8px;">Doppler Radar Reflectivity</h2>
+          <p style="font-size:13px;color:#5F6368;line-height:1.6;margin:0;">
+            Track live convective storm cells, monsoon squall lines, and rainfall intensity (dBZ) calibrated with Marshall-Palmer Z-R relations across Indian S-Band and C-Band Doppler Weather Radar stations.
+          </p>
+        </article>
+        <article style="padding:16px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;">
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 8px;">CPCB Air Quality &amp; Smog Telemetry</h2>
+          <p style="font-size:13px;color:#5F6368;line-height:1.6;margin:0;">
+            Monitor continuous PM2.5, PM10, NO2, and Ozone concentrations under the National Air Quality Index (NAQI) framework across North Indian winter inversion zones, coastal metros, and Tier-2 cities.
+          </p>
+        </article>
+        <article style="padding:16px;border:1px solid #E5E7EB;border-radius:12px;background:#F8F9FA;">
+          <h2 style="font-size:16px;font-weight:700;margin:0 0 8px;">Bay of Bengal Cyclone &amp; Monsoon Watch</h2>
+          <p style="font-size:13px;color:#5F6368;line-height:1.6;margin:0;">
+            Assimilating ECMWF IFS 0.25-degree and NOAA GFS synoptic models to track low-pressure depressions, cyclogenesis, wind shear, and coastal landfall trajectories across the Indian subcontinent.
+          </p>
+        </article>
+      </section>
+      <nav aria-label="Primary Meteorological Hubs" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px;font-size:13px;">
+        <a href="/weather/chennai/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Chennai Weather</a>
+        <a href="/aqi/delhi/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Delhi CPCB AQI</a>
+        <a href="/weather/vizag/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Vizag Weather</a>
+        <a href="/weather/bangalore/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Bengaluru Weather</a>
+        <a href="/weather/mumbai/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Mumbai Weather</a>
+        <a href="/bay-of-bengal-cyclone-tracker/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Cyclone Tracker</a>
+        <a href="/insights/" style="padding:8px 12px;border-radius:999px;border:1px solid #E5E7EB;color:#1F1F1F;text-decoration:none;">Meteorological Insights</a>
+      </nav>
+      <footer style="text-align:center;font-size:12px;color:#5F6368;">
+        Founded by <strong>Seetaramjee Kethavarapu</strong>, Veteran Indian Air Force (IAF) Meteorologist (M.Sc. Physics) · Anakapalle Observatory, Andhra Pradesh.
+      </footer>
+    </main>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (var i = 0; i < registrations.length; i++) {
+          registrations[i].unregister();
+        }
+      });
+    }
+    if ('caches' in window) {
+      caches.keys().then(function(names) {
+        for (var i = 0; i < names.length; i++) {
+          caches.delete(names[i]);
+        }
+      });
+    }
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+  <!-- Adsterra Global Ad Script -->
+  <script data-cfasync="false" src="https://bauval.org/14/2c88d11f98e90693e9d2415b691e7a61"></script>
+</body>
+</html>

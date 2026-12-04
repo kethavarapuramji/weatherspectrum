@@ -1,0 +1,36 @@
+{
+  "name": "weatherspectrum",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "prebuild": "tsx scripts/generate_eeat_pages.ts && tsx scripts/generate_static_seo_routes.ts && tsx scripts/generate_master_sitemap.ts && tsx scripts/generate_rss_feed.ts",
+    "build": "vite build",
+    "postbuild": "tsx scripts/postbuild_hydrate_static_routes.ts",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "clean": "node -e \"const fs = require('fs'); fs.rmSync('dist', { recursive: true, force: true });\"",
+    "lint": "tsc --noEmit",
+    "indexnow": "tsx scripts/push_seo_indexnow.ts",
+    "marketing:social": "tsx scripts/generate_social_marketing_pack.ts",
+    "deploy": "wrangler pages deploy dist --project-name weatherspectrum --branch master --commit-dirty=true"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "maplibre-gl": "^6.19.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.148.0"
+  }
+}

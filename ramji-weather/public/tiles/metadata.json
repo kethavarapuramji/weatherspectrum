@@ -1,0 +1,63 @@
+{
+  "region": "India and Surrounding Oceans",
+  "bbox": [
+    6.0,
+    68.0,
+    38.0,
+    98.0
+  ],
+  "grid_shape": [
+    128,
+    120
+  ],
+  "generated_at": 1795190583,
+  "source": "NOAA GFS 0.25\u00b0 Open Data with Synthetic Resilient Fallback",
+  "wind_scaling": {
+    "u_min": -30.0,
+    "u_max": 30.0,
+    "v_min": -30.0,
+    "v_max": 30.0
+  },
+  "frames": [
+    {
+      "step": "+0h",
+      "timestamp": 1795190400,
+      "id": "1795190400",
+      "wind": "wind_1795190400.png",
+      "clouds": "clouds_1795190400.png",
+      "radar": "radar_1795190400.png"
+    },
+    {
+      "step": "+3h",
+      "timestamp": 1795201200,
+      "id": "1795201200",
+      "wind": "wind_1795201200.png",
+      "clouds": "clouds_1795201200.png",
+      "radar": "radar_1795201200.png"
+    },
+    {
+      "step": "+6h",
+      "timestamp": 1795212000,
+      "id": "1795212000",
+      "wind": "wind_1795212000.png",
+      "clouds": "clouds_1795212000.png",
+      "radar": "radar_1795212000.png"
+    },
+    {
+      "step": "+9h",
+      "timestamp": 1795222800,
+      "id": "1795222800",
+      "wind": "wind_1795222800.png",
+      "clouds": "clouds_1795222800.png",
+      "radar": "radar_1795222800.png"
+    },
+    {
+      "step": "+12h",
+      "timestamp": 1795233600,
+      "id": "1795233600",
+      "wind": "wind_1795233600.png",
+      "clouds": "clouds_1795233600.png",
+      "radar": "radar_1795233600.png"
+    }
+  ]
+}

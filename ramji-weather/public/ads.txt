@@ -1,0 +1,2 @@
+# Google AdSense Publisher Verification File
+google.com, pub-3302864442716795, DIRECT, f08c47fec0942fa0

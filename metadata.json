@@ -1,0 +1,6 @@
+{
+  "name": "Weather Spectrum - India Live Radar & Forecast",
+  "description": "Real-time India weather forecast, live Doppler rain radar scanner with 60-minute nowcast predictions, hourly & 7-day forecasts, and live AQI air quality monitoring.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

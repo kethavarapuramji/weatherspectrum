@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --wc-bg: #ffffff;
+  --wc-surface: #f4f5f7;
+  --wc-surface-hover: #eceef2;
+  --wc-border: #e5e7eb;
+  --wc-ink: #1f1f1f;
+  --wc-muted: #5f6368;
+  --wc-blue: #1b4de4;
+  --wc-blue-soft: #eef2ff;
+  --wc-navy: #0b162c;
+  --wc-orange: #e86c1f;
+}
+
+html {
+  /* Responsive high-legibility typographic scale (16px on mobile, 16.5px on desktop) */
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16.5px;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: #1f1f1f;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* MapLibre Clean Controls */
+.maplibregl-ctrl-group {
+  border-radius: 9999px !important;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: #f4f5f7 !important;
+}
+
+/* Custom Utilities */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

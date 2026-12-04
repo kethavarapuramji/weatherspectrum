@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>India Weather & 10-Day Forecast | Weather Spectrum</title>
+  <meta name="description" content="High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities." />
+  <meta name="keywords" content="All-India Cities weather radar, live Doppler radar, All-India Cities 10 day forecast, All-India Cities CPCB AQI, Bay of Bengal cyclone tracker, ECMWF rain accumulation" />
+  <meta name="author" content="Seetaramjee Kethavarapu (IAF Retd. Meteorologist)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://weatherspectrum.in/weather/" />
+
+  <!-- Google AdSense Account & Verification -->
+  <meta name="google-adsense-account" content="ca-pub-3302864442716795" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3302864442716795" crossorigin="anonymous"></script>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://weatherspectrum.in/weather/" />
+  <meta property="og:title" content="India Weather & 10-Day Forecast | Weather Spectrum" />
+  <meta property="og:description" content="High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities." />
+  <meta property="og:image" content="https://weatherspectrum.in/og-radar-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Weather Spectrum" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://weatherspectrum.in/weather/" />
+  <meta name="twitter:title" content="India Weather & 10-Day Forecast | Weather Spectrum" />
+  <meta name="twitter:description" content="High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities." />
+  <meta name="twitter:image" content="https://weatherspectrum.in/og-radar-preview.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <!-- Performance Preconnect Hints -->
+  <link rel="preconnect" href="https://air-quality-api.open-meteo.com" crossorigin />
+  <link rel="dns-prefetch" href="https://air-quality-api.open-meteo.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "source": "list",
+        "urls": ["/weather/chennai/","/radar/chennai/","/aqi/delhi/","/weather/vizag/"],
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+
+  <!-- JSON-LD Structured Data Graph with Strict E-E-A-T and Standardized NAP -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://weatherspectrum.in/weather/#webpage",
+        "url": "https://weatherspectrum.in/weather/",
+        "name": "India Weather & 10-Day Forecast | Weather Spectrum",
+        "description": "High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities.",
+        "inLanguage": "en-IN",
+        "dateModified": "2026-11-28T06:31:08.924Z",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://weatherspectrum.in/#website",
+          "name": "Weather Spectrum",
+          "url": "https://weatherspectrum.in/"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://weatherspectrum.in/weather/#feature",
+        "name": "India Weather Forecast Today: 10-Day Regional Outlooks",
+        "url": "https://weatherspectrum.in/weather/",
+        
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "All-India Cities, National Forecast",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 20.5937,
+            "longitude": 78.9629
+          }
+        },
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://weatherspectrum.in/#organization",
+          "name": "Weather Spectrum",
+          "url": "https://weatherspectrum.in/",
+          "logo": "https://weatherspectrum.in/og-radar-preview.png",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Meteorological Observatory & Research Station",
+            "addressLocality": "Anakapalle",
+            "addressRegion": "Andhra Pradesh",
+            "postalCode": "531001",
+            "addressCountry": "IN"
+          },
+          "founder": {
+            "@type": "Person",
+            "@id": "https://weatherspectrum.in/about/#founder",
+            "name": "Seetaramjee Kethavarapu",
+            "jobTitle": "Founder & Chief Meteorological Systems Architect",
+            "description": "20 Years Indian Air Force (IAF) Operational Meteorologist, M.Sc. in Physics. Stationed at Anakapalle, Andhra Pradesh.",
+            "url": "https://weatherspectrum.in/about/"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://weatherspectrum.in/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weather Forecasts",
+    "item": "https://weatherspectrum.in/weather/"
+  }
+]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://weatherspectrum.in/weather/#faq",
+        "mainEntity": [
+  {
+    "@type": "Question",
+    "name": "Where does Weather Spectrum get its forecast data?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Weather Spectrum assimilates numerical model outputs from the European Centre for Medium-Range Weather Forecasts (ECMWF IFS 0.25°) and NOAA GFS, downscaled with local Indian topography, land-sea boundary layers, and real-time IMD surface observatory telemetry."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How reliable are 10-day weather forecasts in India?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Days 1 to 3 have high predictability (85–90% accuracy for synoptic patterns). Days 4 to 7 capture broad pressure systems, monsoonal troughs, and depression trajectories with moderate confidence (~70%). Beyond Day 7, chaotic atmospheric dynamics mean forecasts represent probability distributions rather than exact hourly timing."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Why do forecasts differ between Indian cities and coastal regions?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Coastal cities like Chennai, Mumbai, and Visakhapatnam are strongly influenced by diurnal sea-breeze convergence and marine boundary layer moisture, whereas inland plains like Delhi or Nagpur experience continental thermal extremes and low humidity."
+    }
+  }
+]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-[#F8F9FA] text-[#1f1f1f] selection:bg-[#1B4DE4] selection:text-white font-sans antialiased">
+  <div id="root">
+    <main class="max-w-[1120px] mx-auto px-4 py-8 space-y-6">
+      <section class="space-y-2.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] text-[#1B4DE4] text-xs font-semibold">
+          <span>● Live Meteorological Telemetry</span>
+          <span>·</span>
+          <span>GPS: 20.5937°N, 78.9629°E</span>
+          <span>·</span>
+          <time datetime="2026-11-28T06:31:08.924Z" class="text-[#5f6368]">Saturday, 28 November 2026</time>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
+          India Weather Forecast Today: 10-Day Regional Outlooks
+        </h1>
+        <h2 class="text-base text-[#5f6368] font-medium">
+          ECMWF & GFS Multi-Model Ensembles Downscaled for Indian Microclimates
+        </h2>
+        <p class="text-sm text-[#5f6368] max-w-3xl leading-relaxed">
+          High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities. Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
+          veteran Indian Air Force (IAF) Meteorologist <strong class="text-[#1f1f1f]">Seetaramjee Kethavarapu</strong>.
+        </p>
+        <figure class="pt-2">
+          <img src="/og-radar-preview.svg" alt="India Weather Forecast Today: 10-Day Regional Outlooks" width="1200" height="630" fetchpriority="high" class="w-full max-w-2xl rounded-xl border border-gray-200" />
+        </figure>
+      </section>
+
+      <!-- Adsterra Active Unit (728x90 Banner) -->
+      <div class="my-6 p-3 rounded-2xl bg-[#F4F5F7] text-center overflow-x-auto" style="min-height: 90px">
+        <div class="text-[11px] text-[#5f6368] mb-1.5 flex items-center justify-center gap-1">
+          <span>Advertisement</span>
+          <span class="text-[9px] opacity-60">ⓘ</span>
+        </div>
+        <script>
+          atOptions = {
+            'key' : '49aa96dd02ace3b8a8174e82f0afe2d8',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/49aa96dd02ace3b8a8174e82f0afe2d8"></script>
+      </div>
+
+      
+  <section class="space-y-6">
+    <div class="p-6 rounded-2xl bg-[#020712] border border-blue-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <div class="space-y-2 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950 text-blue-400 text-xs font-semibold">
+          <span>● Numerical Weather Prediction (NWP)</span>
+          <span>·</span>
+          <span>ECMWF IFS &amp; GFS Ensembles</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">India 10-Day Localized Weather Forecasts</h2>
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          Precision 10-day meteorological forecasts downscaled for Indian microclimates and topography. Explore hourly temperatures, precipitation probabilities, wind vectors, and CPCB air quality indices across 97+ Indian cities.
+        </p>
+      </div>
+      <a href="/weather/delhi/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition">
+        Explore Delhi Weather →
+      </a>
+    </div>
+
+    <!-- Regional City Forecast Directories -->
+    <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
+      <div class="border-b border-gray-200 pb-3">
+        <h3 class="text-base font-bold text-[#1f1f1f]">Explore City Forecasts by Geographic Region</h3>
+        <p class="text-xs text-[#5f6368]">Select any Indian city to inspect high-resolution 10-day forecasts, hourly telemetry, and local radar overlays</p>
+      </div>
+      
+      <div class="space-y-4 text-xs">
+        <div>
+          <h4 class="font-bold text-[#1B4DE4] text-xs uppercase tracking-wider mb-2">North India</h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="/weather/delhi/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Delhi NCR</a>
+            <a href="/weather/lucknow/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Lucknow</a>
+            <a href="/weather/jaipur/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Jaipur</a>
+            <a href="/weather/chandigarh/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Chandigarh</a>
+            <a href="/weather/srinagar/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Srinagar</a>
+            <a href="/weather/dehradun/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Dehradun</a>
+            <a href="/weather/varanasi/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Varanasi</a>
+            <a href="/weather/agra/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Agra</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#1B4DE4] text-xs uppercase tracking-wider mb-2">South India</h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="/weather/chennai/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Chennai</a>
+            <a href="/weather/bangalore/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Bengaluru</a>
+            <a href="/weather/hyderabad/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Hyderabad</a>
+            <a href="/weather/vizag/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Visakhapatnam</a>
+            <a href="/weather/kochi/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Kochi</a>
+            <a href="/weather/thiruvananthapuram/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Thiruvananthapuram</a>
+            <a href="/weather/coimbatore/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Coimbatore</a>
+            <a href="/weather/vijayawada/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Vijayawada</a>
+            <a href="/weather/madurai/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Madurai</a>
+            <a href="/weather/anakapalle/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200 font-bold text-[#1B4DE4]">Anakapalle HQ</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#1B4DE4] text-xs uppercase tracking-wider mb-2">West &amp; Central India</h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="/weather/mumbai/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Mumbai</a>
+            <a href="/weather/pune/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Pune</a>
+            <a href="/weather/ahmedabad/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Ahmedabad</a>
+            <a href="/weather/surat/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Surat</a>
+            <a href="/weather/nagpur/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Nagpur</a>
+            <a href="/weather/bhopal/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Bhopal</a>
+            <a href="/weather/indore/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Indore</a>
+            <a href="/weather/panaji/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Goa (Panaji)</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#1B4DE4] text-xs uppercase tracking-wider mb-2">East &amp; Northeast India</h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="/weather/kolkata/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Kolkata</a>
+            <a href="/weather/patna/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Patna</a>
+            <a href="/weather/bhubaneswar/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Bhubaneswar</a>
+            <a href="/weather/guwahati/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Guwahati</a>
+            <a href="/weather/ranchi/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Ranchi</a>
+            <a href="/weather/raipur/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Raipur</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+
+      
+      <!-- FAQ Section (Schema-Backed Accordions) -->
+      <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
+        <div class="flex items-center gap-2 border-b border-gray-200 pb-3">
+          <span class="text-base font-bold text-[#1B4DE4]">●</span>
+          <h2 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Frequently Asked Questions & Expert Guidance</h2>
+        </div>
+        <div class="space-y-3">
+          
+            <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
+              <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
+                <span>Where does Weather Spectrum get its forecast data?</span>
+                <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
+                Weather Spectrum assimilates numerical model outputs from the European Centre for Medium-Range Weather Forecasts (ECMWF IFS 0.25°) and NOAA GFS, downscaled with local Indian topography, land-sea boundary layers, and real-time IMD surface observatory telemetry.
+              </div>
+            </details>
+          
+            <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
+              <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
+                <span>How reliable are 10-day weather forecasts in India?</span>
+                <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
+                Days 1 to 3 have high predictability (85–90% accuracy for synoptic patterns). Days 4 to 7 capture broad pressure systems, monsoonal troughs, and depression trajectories with moderate confidence (~70%). Beyond Day 7, chaotic atmospheric dynamics mean forecasts represent probability distributions rather than exact hourly timing.
+              </div>
+            </details>
+          
+            <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
+              <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
+                <span>Why do forecasts differ between Indian cities and coastal regions?</span>
+                <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
+                Coastal cities like Chennai, Mumbai, and Visakhapatnam are strongly influenced by diurnal sea-breeze convergence and marine boundary layer moisture, whereas inland plains like Delhi or Nagpur experience continental thermal extremes and low humidity.
+              </div>
+            </details>
+          
+        </div>
+      </section>
+      
+
+      <!-- Quick Nav Hubs (Sibling City Links + Nearest Regional Stations) -->
+      <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-[#1f1f1f]">Explore Regional Weather Stations & Intelligence Hubs</h2>
+        <div class="flex flex-wrap gap-2 text-xs">
+          
+            <a href="/weather/chennai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai Forecast</a>
+            <a href="/radar/chennai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai Radar</a>
+            <a href="/weather/delhi/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Forecast</a>
+            <a href="/aqi/delhi/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi CPCB AQI</a>
+            <a href="/weather/vizag/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Vizag Forecast</a>
+            <a href="/radar/vizag/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Vizag Radar</a>
+            <a href="/weather/bangalore/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Bengaluru Forecast</a>
+            <a href="/weather/mumbai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Mumbai Forecast</a>
+            <a href="/weather/kolkata/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Kolkata Forecast</a>
+            <a href="/weather/anakapalle/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Anakapalle Observatory</a>
+            <a href="/bay-of-bengal-cyclone-tracker/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Cyclone Tracker</a>
+            <a href="/radar-status/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">IMD Radar Status</a>
+          
+        </div>
+      </section>
+
+      <!-- Founder E-E-A-T Card with Standardized NAP -->
+      <section class="p-5 rounded-2xl bg-white border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="text-xs text-[#1B4DE4] font-semibold uppercase">Chief Meteorological Systems Architect</div>
+          <div class="text-base font-bold text-[#1f1f1f]">Seetaramjee Kethavarapu — Veteran IAF Meteorologist</div>
+          <div class="text-xs text-[#5f6368] mt-0.5">20+ Years Military Synoptic Meteorology · Headquarters: Anakapalle, Andhra Pradesh (531001)</div>
+        </div>
+        <div class="flex gap-2">
+          <a href="/insights/" class="px-4 py-2 rounded-lg bg-[#003399] text-xs font-semibold text-white hover:bg-blue-800">Meteorological Guides</a>
+          <a href="/about/" class="px-4 py-2 rounded-lg bg-[#F4F5F7] text-xs font-semibold text-[#1f1f1f] hover:bg-gray-200">About Founder</a>
+          <a href="/contact/" class="px-4 py-2 rounded-lg bg-[#F4F5F7] text-xs font-semibold text-[#1f1f1f] hover:bg-gray-200">Contact</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Adsterra Global Ad Script -->
+  <script data-cfasync="false" src="https://bauval.org/14/2c88d11f98e90693e9d2415b691e7a61"></script>
+</body>
+</html>

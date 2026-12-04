@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Weather Spectrum — Live India Doppler Radar &amp; Meteorological Briefings</title>
+    <link>https://weatherspectrum.in/</link>
+    <description>Operational weather forecasts, live Doppler radar scanner, and daily synoptic meteorological briefings by veteran IAF Meteorologist Seetaramjee Kethavarapu.</description>
+    <language>en-in</language>
+    <lastBuildDate>Sat, 28 Nov 2026 06:31:09 GMT</lastBuildDate>
+    <atom:link href="https://weatherspectrum.in/rss.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://weatherspectrum.in/og-radar-preview.png</url>
+      <title>Weather Spectrum</title>
+      <link>https://weatherspectrum.in/</link>
+    </image>
+    
+    <item>
+      <title><![CDATA[Daily Meteorological Briefing: India Synoptic Convective & Storm Outlook]]></title>
+      <link>https://weatherspectrum.in/#daily-meteorological-briefing</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/#briefing-2026-11-28</guid>
+      <description><![CDATA[Daily operational synoptic weather briefing by veteran Indian Air Force Meteorologist Seetaramjee Kethavarapu. Analysis of convective precipitation, coastal troughs, and pressure anomalies.]]></description>
+      <category>Meteorology</category>
+      <pubDate>Sat, 28 Nov 2026 06:31:09 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[How to Read Doppler Weather Radar: Reflectivity, Velocity & dBZ Scales]]></title>
+      <link>https://weatherspectrum.in/insights/how-to-read-doppler-radar/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/how-to-read-doppler-radar/</guid>
+      <description><![CDATA[Learn how to interpret live Doppler weather radar mosaics, dBZ reflectivity colors, hook echoes, and nowcast storm movement.]]></description>
+      <category>Radar Meteorology</category>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Why North India's Air Turns Toxic Every Winter: The Atmospheric Inversion Chamber]]></title>
+      <link>https://weatherspectrum.in/insights/why-delhi-air-turns-toxic/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/why-delhi-air-turns-toxic/</guid>
+      <description><![CDATA[Explore the atmospheric boundary layer physics behind Delhi and Indo-Gangetic plain winter smog: temperature inversions and calm winds.]]></description>
+      <category>Air Quality & Environmental Physics</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Tracking Bay of Bengal Cyclones: From Tropical Depressions to Severe Storms]]></title>
+      <link>https://weatherspectrum.in/insights/tracking-bay-of-bengal-cyclones/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/tracking-bay-of-bengal-cyclones/</guid>
+      <description><![CDATA[An operational meteorologist guide to tracking tropical cyclones in the North Indian Ocean basin with satellite wind vectors and radar.]]></description>
+      <category>Tropical Cyclones</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Numerical Monsoon Rainfall Forecasting: ECMWF IFS vs Global Models]]></title>
+      <link>https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/</guid>
+      <description><![CDATA[Comparing high-resolution ECMWF 0.25° IFS numerical models against regional weather radars for monsoon precipitation forecasting.]]></description>
+      <category>Numerical Weather Prediction</category>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+  </channel>
+</rss>

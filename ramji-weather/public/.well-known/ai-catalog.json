@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "name": "Weather Spectrum",
+  "url": "https://weatherspectrum.in/",
+  "description": "Real-time Indian meteorological telemetry, WebGL Doppler rain radar, Bay of Bengal cyclone tracking, and CPCB Air Quality Index (AQI) across 350+ Indian cities.",
+  "provider": {
+    "name": "Weather Spectrum",
+    "founder": "Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)",
+    "location": "Anakapalle, Andhra Pradesh, India"
+  },
+  "documentation": "https://weatherspectrum.in/llms.txt",
+  "sitemap": "https://weatherspectrum.in/sitemap.xml",
+  "endpoints": [
+    {
+      "name": "City Weather Forecast",
+      "url_template": "https://weatherspectrum.in/weather/{city}/",
+      "description": "10-day forecast, hourly outlook, and synoptic weather telemetry for 350+ Indian cities."
+    },
+    {
+      "name": "City Doppler Rain Radar",
+      "url_template": "https://weatherspectrum.in/radar/{city}/",
+      "description": "Live WebGL Doppler precipitation reflectivity and storm tracker."
+    },
+    {
+      "name": "City CPCB Air Quality Index",
+      "url_template": "https://weatherspectrum.in/aqi/{city}/",
+      "description": "Live CPCB PM2.5, PM10, NO2, and NAQI health advisory telemetry."
+    },
+    {
+      "name": "Bay of Bengal Cyclone Tracker",
+      "url": "https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/",
+      "description": "Active tropical cyclone trajectories and Indian port warning signals."
+    }
+  ]
+}

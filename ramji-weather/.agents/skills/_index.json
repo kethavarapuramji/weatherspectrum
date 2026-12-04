@@ -1,0 +1,23 @@
+{
+  "name": "master-debugger",
+  "trigger": [
+    "debug all",
+    "master debug",
+    "fix site"
+  ],
+  "parallel": true,
+  "sub_skills": [
+    "latex",
+    "repeat",
+    "data",
+    "glossary",
+    "links",
+    "seo",
+    "live",
+    "deploy"
+  ],
+  "models": {
+    "fast": "gemini-2.5-flash",
+    "smart": "gemini-2.5-pro"
+  }
+}

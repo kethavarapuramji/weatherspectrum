@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://weatherspectrum.in/sitemap-core.xml</loc>
+    <lastmod>2026-11-28</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://weatherspectrum.in/sitemap-weather.xml</loc>
+    <lastmod>2026-11-28</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://weatherspectrum.in/sitemap-radar.xml</loc>
+    <lastmod>2026-11-28</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://weatherspectrum.in/sitemap-aqi.xml</loc>
+    <lastmod>2026-11-28</lastmod>
+  </sitemap>
+</sitemapindex>
