@@ -36,8 +36,9 @@ export async function onRequest(context) {
     });
   }
 
-  // 3. Block raw internal /functions/, /api/, legacy WP/index sitemaps, and unmapped .well-known paths
-  if (url.pathname.startsWith('/functions/') || url.pathname.startsWith('/api/')) {
+  // 3. Block raw internal /functions/, legacy WP/index sitemaps, and unmapped .well-known paths
+  // (Allow /api/* endpoints to route to Cloudflare Pages Functions)
+  if (url.pathname.startsWith('/functions/')) {
     return new Response(JSON.stringify({
       error: 'Not Found',
       status: 404,

@@ -40,7 +40,7 @@ def fetch_gfs_step(date_str: str, cycle: str, fhr: int) -> str:
             "dir": f"/gfs.{date_str}/{cycle}/atmos",
             "file": f"gfs.t{cycle}z.pgrb2.0p25.f{fhr:03d}",
             "var_TMP": "on", "var_RH": "on", "var_UGRD": "on", "var_VGRD": "on",
-            "var_PRATE": "on", "var_TCDC": "on",
+            "var_PRATE": "on", "var_TCDC": "on", "var_CAPE": "on",
             "lev_2_m_above_ground": "on", "lev_10_m_above_ground": "on",
             "lev_surface": "on", "lev_entire_atmosphere_(considered_as_a_single_layer)": "on",
             "subregion": "", "toplat": str(LAT_MAX), "bottomlat": str(LAT_MIN),
@@ -89,14 +89,16 @@ def extract_arrays(grib_path: str):
     try:
         ds_sfc = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "surface"}})
         prate = ds_sfc["prate"].values if "prate" in ds_sfc else np.zeros_like(t2m)
+        cape = ds_sfc["cape"].values if "cape" in ds_sfc else np.zeros_like(t2m)
     except Exception:
         prate = np.zeros_like(t2m)
+        cape = np.zeros_like(t2m)
     try:
         ds_atm = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "atmosphere"}})
         tcc = ds_atm["tcc"].values if "tcc" in ds_atm else np.zeros_like(t2m)
     except Exception:
         tcc = np.zeros_like(t2m)
-    return lats, lons, t2m, rh2, u10, v10, wind, prate, tcc
+    return lats, lons, t2m, rh2, u10, v10, wind, prate, tcc, cape
 
 
 def build_radar_png(lats, u10, v10, prate, tcc) -> bytes:
@@ -116,10 +118,20 @@ def build_radar_png(lats, u10, v10, prate, tcc) -> bytes:
     return buf.getvalue()
 
 
+def build_cape_png(lats, cape) -> bytes:
+    flip = lats[0] < lats[-1]
+    c_img = np.flipud(cape) if flip else cape
+    gray = np.clip(c_img / 4000.0 * 255.0, 0, 255).astype(np.uint8)
+    buf = io.BytesIO()
+    Image.fromarray(gray, mode="L").save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def get_r2_client():
+    endpoint = os.environ.get("R2_ENDPOINT") or f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
     return boto3.client(
         "s3",
-        endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+        endpoint_url=endpoint,
         aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
         aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
         region_name="auto",
@@ -135,14 +147,16 @@ def main():
     hourly_steps = {}
     lats = lons = None
     radar_bytes = None
+    cape_bytes = None
     for fhr in range(0, 25):
         path = fetch_gfs_step(date_str, cycle, fhr)
         try:
-            la, lo, t2m, rh2, u10, v10, wind, prate, tcc = extract_arrays(path)
+            la, lo, t2m, rh2, u10, v10, wind, prate, tcc, cape = extract_arrays(path)
             if lats is None:
                 lats, lons = la, lo
             if fhr == 0:
                 radar_bytes = build_radar_png(lats, u10, v10, prate, tcc)
+                cape_bytes = build_cape_png(lats, cape)
             hourly_steps[fhr] = (t2m, rh2, wind, prate)
         finally:
             os.remove(path)
@@ -154,7 +168,7 @@ def main():
         day_key = valid_dt.strftime("%Y-%m-%d")
         path = fetch_gfs_step(date_str, cycle, fhr)
         try:
-            _, _, t2m, rh2, _, _, wind, prate, _ = extract_arrays(path)
+            _, _, t2m, rh2, _, _, wind, prate, _, _ = extract_arrays(path)
             daily_buckets.setdefault(day_key, []).append((t2m, rh2, wind, prate))
         finally:
             os.remove(path)
@@ -170,7 +184,7 @@ def main():
             continue
         day_key = (gefs_cycle_dt + datetime.timedelta(hours=fhr)).strftime("%Y-%m-%d")
         try:
-            gla, glo, t2m, _, _, _, wind, prate, _ = extract_arrays(path)
+            gla, glo, t2m, _, _, _, wind, prate, _, _ = extract_arrays(path)
             if gefs_lats is None:
                 gefs_lats, gefs_lons = gla, glo
             monthly_buckets.setdefault(day_key, []).append((t2m, wind, prate))
@@ -181,6 +195,17 @@ def main():
     r2 = get_r2_client()
     bucket = os.environ["R2_BUCKET"]
     r2.put_object(Bucket=bucket, Key="radar.png", Body=radar_bytes, ContentType="image/png")
+    if cape_bytes:
+        r2.put_object(Bucket=bucket, Key="cape.png", Body=cape_bytes, ContentType="image/png")
+    manifest = {
+        "source": "NOAA-GFS-0.25",
+        "cycle": f"{date_str}_{cycle}Z",
+        "bounds": {"south": LAT_MIN, "north": LAT_MAX, "west": LON_MIN, "east": LON_MAX},
+        "rows": len(lats),
+        "cols": len(lons),
+        "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    }
+    r2.put_object(Bucket=bucket, Key="manifest.json", Body=json.dumps(manifest).encode("utf-8"), ContentType="application/json")
 
     tiles = {}
     for i, lat in enumerate(lats):

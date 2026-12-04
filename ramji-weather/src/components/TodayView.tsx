@@ -32,7 +32,6 @@ import { MetarCard } from './MetarCard';
 import { DailyBriefing } from './DailyBriefing';
 import { AdBanner } from './AdBanner';
 import { WeatherAlerts } from './WeatherAlerts';
-import { fetchRainViewerMaps, getRadarTileUrl } from '../services/rainViewerApi';
 
 interface TodayViewProps {
   currentCity: City;
@@ -84,11 +83,11 @@ export const TodayView: React.FC<TodayViewProps> = ({
     initMapLibreWorker();
     const map = new maplibregl.Map({
       container: miniMapRef.current,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      style: 'https://tiles.openfreemap.org/styles/positron',
       center: [currentCity.lon || 80.27, currentCity.lat || 13.08],
       zoom: 8.5,
       minZoom: 4,
-      maxZoom: 16,
+      maxZoom: 18,
       maxBounds: [
         [55.0, 2.0],
         [100.0, 37.5],
@@ -102,32 +101,6 @@ export const TodayView: React.FC<TodayViewProps> = ({
     new maplibregl.Marker({ element: markerEl })
       .setLngLat([currentCity.lon || 80.27, currentCity.lat || 13.08])
       .addTo(map);
-
-    map.on('load', async () => {
-      try {
-        const data = await fetchRainViewerMaps();
-        if (data?.radar?.past?.length) {
-          const latest = data.radar.past[data.radar.past.length - 1];
-          const tileUrl = getRadarTileUrl(latest.path, 3, true, true, 256, data.host);
-          map.addSource('mini-radar-src', {
-            type: 'raster',
-            tiles: [tileUrl],
-            tileSize: 256,
-            maxzoom: 7,
-          });
-          map.addLayer({
-            id: 'mini-radar-lyr',
-            type: 'raster',
-            source: 'mini-radar-src',
-            paint: {
-              'raster-opacity': 0.85,
-            },
-          });
-        }
-      } catch (e) {
-        console.warn('Mini radar preview fetch skipped:', e);
-      }
-    });
 
     miniMapInstance.current = map;
 
@@ -627,10 +600,6 @@ export const TodayView: React.FC<TodayViewProps> = ({
               <div className="absolute top-3.5 left-3.5 px-3.5 py-1.5 rounded-md bg-[#1C1D21]/85 text-white text-[13px] font-semibold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Live Rain Map · {currentCity.name}</span>
-              </div>
-              <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[10.5px] text-white/70 flex items-center gap-1 pointer-events-none">
-                <span>Rain map data by</span>
-                <span className="text-cyan-400 font-semibold">LibreWXR</span>
               </div>
             </div>
           </section>

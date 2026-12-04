@@ -8,7 +8,7 @@ export interface WeatherParticleCanvasProps {
   enableWind?: boolean;
   enableRain?: boolean;
   enableClouds?: boolean;
-  enableThunder?: boolean;
+  enableStorms?: boolean;
   layerMode?: 'past' | 'satellite';
   radarOpacity?: number;
   centerCity?: { lat: number; lon: number; name?: string };
@@ -199,7 +199,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
   enableWind = true,
   enableRain = false,
   enableClouds = false,
-  enableThunder = true,
+  enableStorms = false,
   layerMode = 'past',
   radarOpacity = 0.75,
   centerCity,
@@ -761,14 +761,13 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
         windCtx.clearRect(0, 0, width, height);
       }
 
-      // 2. Live Doppler Radar Reflectivity Patches (only when real RainViewer tiles are unavailable)
-      const shouldDrawSyntheticPatches = isMapMode && (enableRain || enableThunder) && !hasRealRadarTiles;
+      // 2. Live Doppler Radar Reflectivity & Thunderstorm Tile Patches
+      const shouldDrawSyntheticPatches = isMapMode && (enableRain || enableStorms) && !hasRealRadarTiles;
 
       if (isMapMode && mapInstance) {
         ctx.save();
         const effOpacity = radarOpacity ?? 0.75;
 
-        // 2a. Determine active radar cells strictly from live atmospheric grid (zero fabricated rain)
         let radarCells: Array<{
           lat: number;
           lon: number;
@@ -778,19 +777,18 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
           weatherCode: number;
           cape: number;
           cloudCover: number;
+          hasRain: boolean;
           isSevere: boolean;
         }> = [];
 
         if (field && field.cells && field.cells.length > 0) {
-          const rainNodes = (enableRain || enableThunder)
-            ? field.cells.filter(
-                (c) =>
-                  (enableRain && (c.precipitation > 0.05 || c.weatherCode >= 51)) ||
-                  (enableThunder && (c.weatherCode >= 80 || c.cape >= 500 || (c.cape >= 300 && c.precipitation >= 0.8)))
-              )
-            : [];
+          const activeNodes = field.cells.filter((c) => {
+            const hasRain = enableRain && (c.precipitation > 0.05 || c.weatherCode >= 51);
+            const isSevere = enableStorms && (c.cape >= 400 || c.weatherCode >= 80 || (c.cape >= 250 && c.precipitation >= 0.8));
+            return hasRain || isSevere;
+          });
 
-          radarCells = rainNodes.map((c) => ({
+          radarCells = activeNodes.map((c) => ({
             lat: c.lat,
             lon: c.lon,
             u: c.u,
@@ -799,15 +797,13 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
             weatherCode: c.weatherCode,
             cape: c.cape,
             cloudCover: c.cloudCover,
-            isSevere: c.weatherCode >= 80 || c.cape >= 500 || (c.cape >= 300 && c.precipitation >= 0.8),
+            hasRain: enableRain && (c.precipitation > 0.05 || c.weatherCode >= 51),
+            isSevere: enableStorms && (c.cape >= 400 || c.weatherCode >= 80 || (c.cape >= 250 && c.precipitation >= 0.8)),
           }));
         }
 
-        // 2b. Compute screen positions along live physical advection
         for (const rc of radarCells) {
           const pt = mapInstance.project([rc.lon, rc.lat]);
-
-          // Atmospheric advection drift
           const driftX = rc.u * 0.28 * Math.sin(timeTick * 0.4 + rc.lat);
           const driftY = -rc.v * 0.28 * Math.cos(timeTick * 0.4 + rc.lon);
           const cx = pt.x + driftX;
@@ -815,13 +811,13 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
 
           if (cx < -180 || cx > width + 180 || cy < -180 || cy > height + 180) continue;
 
-          // Render Weather.com discrete contoured dBZ patches only when synthetic rendering is active
           if (shouldDrawSyntheticPatches) {
-            // Tight, authentic convective rain cell radius (30-55px) matching Weather.com TITAN radar
-            const baseR = Math.max(22, Math.min(52, (rc.precipitation / 4.5) * 24 + 20));
+            const capeScale = Math.min(1.4, Math.max(0.7, rc.cape / 1200));
+            const baseR = rc.hasRain
+              ? Math.max(22, Math.min(52, (rc.precipitation / 4.5) * 24 + 20))
+              : Math.max(26, Math.min(58, 30 * capeScale));
             const flowAngle = Math.atan2(-rc.v, rc.u);
 
-            // Meteorological Doppler radar patches are non-circular, compact multi-lobed organic contours
             const subBlobs = [
               { ox: 0, oy: 0, scale: 1.0 },
               {
@@ -841,63 +837,71 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
               const by = cy + blob.oy;
               const br = baseR * blob.scale;
 
-              // Tier 1: Light Rain / Drizzle Envelope (15-25 dBZ — Sky Blue / Cyan)
-              const r1 = br * 1.05;
-              const grad1 = ctx.createRadialGradient(bx, by, br * 0.15, bx, by, r1);
-              grad1.addColorStop(0, `rgba(0, 229, 255, ${0.45 * effOpacity})`);
-              grad1.addColorStop(0.65, `rgba(0, 229, 255, ${0.15 * effOpacity})`);
-              grad1.addColorStop(1, 'rgba(0, 229, 255, 0)');
-              ctx.fillStyle = grad1;
-              ctx.beginPath();
-              ctx.arc(bx, by, r1, 0, Math.PI * 2);
-              ctx.fill();
-
-              // Tier 2: Moderate Rain Contour (25-35 dBZ — Vibrant Emerald Green)
-              if (rc.precipitation >= 1.0 || rc.isSevere) {
-                const r2 = br * 0.75;
-                const grad2 = ctx.createRadialGradient(bx, by, br * 0.1, bx, by, r2);
-                grad2.addColorStop(0, `rgba(0, 230, 118, ${0.65 * effOpacity})`);
-                grad2.addColorStop(0.65, `rgba(34, 197, 94, ${0.25 * effOpacity})`);
-                grad2.addColorStop(1, 'rgba(34, 197, 94, 0)');
-                ctx.fillStyle = grad2;
+              if (rc.hasRain) {
+                const r1 = br * 1.05;
+                const grad1 = ctx.createRadialGradient(bx, by, br * 0.15, bx, by, r1);
+                grad1.addColorStop(0, `rgba(0, 229, 255, ${0.45 * effOpacity})`);
+                grad1.addColorStop(0.65, `rgba(0, 229, 255, ${0.15 * effOpacity})`);
+                grad1.addColorStop(1, 'rgba(0, 229, 255, 0)');
+                ctx.fillStyle = grad1;
                 ctx.beginPath();
-                ctx.arc(bx, by, r2, 0, Math.PI * 2);
+                ctx.arc(bx, by, r1, 0, Math.PI * 2);
                 ctx.fill();
+
+                if (rc.precipitation >= 1.0) {
+                  const r2 = br * 0.75;
+                  const grad2 = ctx.createRadialGradient(bx, by, br * 0.1, bx, by, r2);
+                  grad2.addColorStop(0, `rgba(0, 230, 118, ${0.65 * effOpacity})`);
+                  grad2.addColorStop(0.65, `rgba(34, 197, 94, ${0.25 * effOpacity})`);
+                  grad2.addColorStop(1, 'rgba(34, 197, 94, 0)');
+                  ctx.fillStyle = grad2;
+                  ctx.beginPath();
+                  ctx.arc(bx, by, r2, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                if (rc.precipitation >= 3.5) {
+                  const r3 = br * 0.52;
+                  const grad3 = ctx.createRadialGradient(bx, by, br * 0.08, bx, by, r3);
+                  grad3.addColorStop(0, `rgba(255, 234, 0, ${0.75 * effOpacity})`);
+                  grad3.addColorStop(0.6, `rgba(250, 204, 21, ${0.30 * effOpacity})`);
+                  grad3.addColorStop(1, 'rgba(255, 234, 0, 0)');
+                  ctx.fillStyle = grad3;
+                  ctx.beginPath();
+                  ctx.arc(bx, by, r3, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                if (rc.precipitation >= 6.5) {
+                  const r4 = br * 0.34;
+                  const grad4 = ctx.createRadialGradient(bx, by, 3, bx, by, r4);
+                  grad4.addColorStop(0, `rgba(255, 109, 0, ${0.85 * effOpacity})`);
+                  grad4.addColorStop(0.55, `rgba(239, 68, 68, ${0.40 * effOpacity})`);
+                  grad4.addColorStop(1, 'rgba(255, 109, 0, 0)');
+                  ctx.fillStyle = grad4;
+                  ctx.beginPath();
+                  ctx.arc(bx, by, r4, 0, Math.PI * 2);
+                  ctx.fill();
+                }
               }
 
-              // Tier 3: Heavy Rain Core (35-45 dBZ — Bright Amber & Yellow)
-              if (rc.precipitation >= 3.5 || rc.isSevere) {
-                const r3 = br * 0.52;
-                const grad3 = ctx.createRadialGradient(bx, by, br * 0.08, bx, by, r3);
-                grad3.addColorStop(0, `rgba(255, 234, 0, ${0.75 * effOpacity})`);
-                grad3.addColorStop(0.6, `rgba(250, 204, 21, ${0.30 * effOpacity})`);
-                grad3.addColorStop(1, 'rgba(255, 234, 0, 0)');
-                ctx.fillStyle = grad3;
-                ctx.beginPath();
-                ctx.arc(bx, by, r3, 0, Math.PI * 2);
-                ctx.fill();
-              }
-
-              // Tier 4: Torrential Downpour Core (45-55 dBZ — Fiery Orange & Crimson)
-              if (rc.precipitation >= 6.5 || rc.isSevere) {
-                const r4 = br * 0.34;
-                const grad4 = ctx.createRadialGradient(bx, by, 3, bx, by, r4);
-                grad4.addColorStop(0, `rgba(255, 109, 0, ${0.85 * effOpacity})`);
-                grad4.addColorStop(0.55, `rgba(239, 68, 68, ${0.40 * effOpacity})`);
-                grad4.addColorStop(1, 'rgba(255, 109, 0, 0)');
-                ctx.fillStyle = grad4;
-                ctx.beginPath();
-                ctx.arc(bx, by, r4, 0, Math.PI * 2);
-                ctx.fill();
-              }
-
-              // Tier 5: Severe Convective Storm / Hail Core (>55 dBZ — Vivid Magenta with Electric Glow)
+              // Thunderstorm Convective Tile Layer (CAPE / Storm model data only — no lightning API)
               if (rc.isSevere) {
-                const pulse = 1 + 0.08 * Math.sin(timeTick * 3.5 + rc.lat * 8);
-                const r5 = br * 0.22 * pulse;
+                const pulse = 1 + 0.10 * Math.sin(timeTick * 2.8 + rc.lat * 6 + rc.lon * 4);
+                const stormOuterR = br * 0.88 * pulse;
+                const stormOuter = ctx.createRadialGradient(bx, by, 2, bx, by, stormOuterR);
+                stormOuter.addColorStop(0, `rgba(168, 85, 247, ${0.46 * effOpacity})`);
+                stormOuter.addColorStop(0.55, `rgba(245, 158, 11, ${0.28 * effOpacity})`);
+                stormOuter.addColorStop(1, 'rgba(168, 85, 247, 0)');
+                ctx.fillStyle = stormOuter;
+                ctx.beginPath();
+                ctx.arc(bx, by, stormOuterR, 0, Math.PI * 2);
+                ctx.fill();
+
+                const r5 = br * 0.34 * pulse;
                 const grad5 = ctx.createRadialGradient(bx, by, 2, bx, by, r5);
                 grad5.addColorStop(0, `rgba(213, 0, 249, ${0.92 * effOpacity})`);
-                grad5.addColorStop(0.6, `rgba(168, 85, 247, ${0.50 * effOpacity})`);
+                grad5.addColorStop(0.6, `rgba(168, 85, 247, ${0.55 * effOpacity})`);
                 grad5.addColorStop(1, 'rgba(213, 0, 249, 0)');
                 ctx.fillStyle = grad5;
                 ctx.beginPath();
@@ -978,6 +982,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
     enableWind,
     enableRain,
     enableClouds,
+    enableStorms,
     layerMode,
     radarOpacity,
     centerCity,

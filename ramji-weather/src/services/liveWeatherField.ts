@@ -164,9 +164,127 @@ export function generateRealisticFallbackField(
   };
 }
 
+const INDIA_R2_BOUNDS = { south: 6.0, north: 38.0, west: 68.0, east: 98.0 };
+
+interface DecodedR2Raster {
+  width: number;
+  height: number;
+  radarData: Uint8ClampedArray;
+  capeData: Uint8ClampedArray | null;
+  fetchedAt: number;
+}
+
+let cachedR2Raster: DecodedR2Raster | null = null;
+
+async function decodePngToPixels(url: string): Promise<{ width: number; height: number; data: Uint8ClampedArray } | null> {
+  if (typeof document === 'undefined' || typeof createImageBitmap === 'undefined') return null;
+  const res = await fetch(url, { cache: 'default' });
+  if (!res.ok) return null;
+  const blob = await res.blob();
+  const bmp = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  canvas.width = bmp.width;
+  canvas.height = bmp.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.drawImage(bmp, 0, 0);
+  const imgData = ctx.getImageData(0, 0, bmp.width, bmp.height);
+  bmp.close?.();
+  return { width: bmp.width, height: bmp.height, data: imgData.data };
+}
+
+async function fetchR2WeatherField(bounds: {
+  west: number;
+  south: number;
+  east: number;
+  north: number;
+}): Promise<LiveWeatherField | null> {
+  try {
+    if (!cachedR2Raster || Date.now() - cachedR2Raster.fetchedAt > 300_000) {
+      const [radarImg, capeImg] = await Promise.all([
+        decodePngToPixels('/api/r2/radar.png'),
+        decodePngToPixels('/api/r2/cape.png').catch(() => null),
+      ]);
+      if (!radarImg) return null;
+      cachedR2Raster = {
+        width: radarImg.width,
+        height: radarImg.height,
+        radarData: radarImg.data,
+        capeData: capeImg && capeImg.width === radarImg.width && capeImg.height === radarImg.height ? capeImg.data : null,
+        fetchedAt: Date.now(),
+      };
+    }
+
+    const { width, height, radarData, capeData } = cachedR2Raster;
+    const rows = 8;
+    const cols = 8;
+    const south = clamp(bounds.south, INDIA_R2_BOUNDS.south, INDIA_R2_BOUNDS.north - 0.5);
+    const north = clamp(Math.max(south + 0.5, bounds.north), INDIA_R2_BOUNDS.south + 0.5, INDIA_R2_BOUNDS.north);
+    const west = clamp(bounds.west, INDIA_R2_BOUNDS.west, INDIA_R2_BOUNDS.east - 0.5);
+    const east = clamp(Math.max(west + 0.5, bounds.east), INDIA_R2_BOUNDS.west + 0.5, INDIA_R2_BOUNDS.east);
+
+    let maxWindKmh = 0;
+    let maxPrecipMm = 0;
+    let maxCape = 0;
+    let activeRainCells = 0;
+    let activeStormCells = 0;
+    const cells: LiveGridCell[] = [];
+
+    for (let r = 0; r < rows; r++) {
+      const lat = south + (r / (rows - 1)) * (north - south);
+      const py = Math.min(height - 1, Math.max(0, Math.round(((INDIA_R2_BOUNDS.north - lat) / (INDIA_R2_BOUNDS.north - INDIA_R2_BOUNDS.south)) * (height - 1))));
+      for (let c = 0; c < cols; c++) {
+        const lon = west + (c / (cols - 1)) * (east - west);
+        const px = Math.min(width - 1, Math.max(0, Math.round(((lon - INDIA_R2_BOUNDS.west) / (INDIA_R2_BOUNDS.east - INDIA_R2_BOUNDS.west)) * (width - 1))));
+        const idx = (py * width + px) * 4;
+
+        const uMs = (radarData[idx] / 255) * 80 - 40;
+        const vMs = (radarData[idx + 1] / 255) * 80 - 40;
+        const u = uMs * 3.6;
+        const v = vMs * 3.6;
+        const speedKmh = Math.sqrt(u * u + v * v);
+        const directionFromDeg = ((Math.atan2(-u, -v) * 180) / Math.PI + 360) % 360;
+        const prateKgM2S = (radarData[idx + 2] / 255) * 0.005;
+        const precipitation = Number((prateKgM2S * 3600).toFixed(2));
+        const cloudCover = Math.round((radarData[idx + 3] / 255) * 100);
+        const cape = capeData ? Math.round((capeData[idx] / 255) * 4000) : (precipitation > 1.5 ? 650 : 120);
+        const weatherCode = cape >= 800 && precipitation > 0.5 ? 95 : precipitation > 2.5 ? 65 : precipitation > 0.2 ? 61 : cloudCover > 70 ? 3 : 1;
+
+        maxWindKmh = Math.max(maxWindKmh, speedKmh);
+        maxPrecipMm = Math.max(maxPrecipMm, precipitation);
+        maxCape = Math.max(maxCape, cape);
+        if (precipitation > 0.1) activeRainCells += 1;
+        if (cape >= 500 || weatherCode >= 80) activeStormCells += 1;
+
+        cells.push({ lat, lon, u, v, speedKmh, directionFromDeg, precipitation, weatherCode, cape, cloudCover });
+      }
+    }
+
+    return {
+      rows,
+      cols,
+      south,
+      north,
+      west,
+      east,
+      cells,
+      fetchedAt: Date.now(),
+      maxWindKmh: Math.round(maxWindKmh),
+      maxPrecipMm: Number(maxPrecipMm.toFixed(1)),
+      maxCape: Math.round(maxCape),
+      activeRainCells,
+      activeStormCells,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Fetches a live 6x6 (36-point) atmospheric vector & storm grid from Open-Meteo
- * for the given geographic bounding box in a single batch HTTP request with graceful fallback.
+ * Fetches a live atmospheric vector & storm grid:
+ * 1. Primary: Cloudflare R2 NOAA GFS radar.png + cape.png (/api/r2/*)
+ * 2. Secondary: MET Norway batch endpoint (/api/weather) — 100% commercial-free
+ * 3. Fallback: Physics-calibrated Indian atmospheric field
  */
 export async function fetchLiveWeatherField(bounds: {
   west: number;
@@ -174,8 +292,8 @@ export async function fetchLiveWeatherField(bounds: {
   east: number;
   north: number;
 }): Promise<LiveWeatherField> {
-  const rows = 6;
-  const cols = 6;
+  const rows = 4;
+  const cols = 4;
 
   // Expand slightly around viewport and clamp to valid latitudes
   const south = clamp(bounds.south, -80, 80);
@@ -187,6 +305,13 @@ export async function fetchLiveWeatherField(bounds: {
   const cached = fieldCache.get(key);
   if (cached && Date.now() - cached.fetchedAt < 120_000) {
     return cached;
+  }
+
+  // 1. Try R2 NOAA GFS raster first (zero rate limit, ~55 KB for all India)
+  const r2Field = await fetchR2WeatherField({ west, south, east, north });
+  if (r2Field) {
+    fieldCache.set(key, r2Field);
+    return r2Field;
   }
 
   const lats: string[] = [];
@@ -218,72 +343,72 @@ export async function fetchLiveWeatherField(bounds: {
 
     if (res.ok) {
       const raw = await res.json();
-      const list: any[] = Array.isArray(raw?.nodes) ? raw.nodes : (Array.isArray(raw) ? raw : [raw]);
+      const list: any[] = Array.isArray(raw?.nodes) ? raw.nodes : [];
 
-      let maxWindKmh = 0;
-      let maxPrecipMm = 0;
-      let maxCape = 0;
-      let activeRainCells = 0;
-      let activeStormCells = 0;
+      if (list.length > 0) {
+        let maxWindKmh = 0;
+        let maxPrecipMm = 0;
+        let maxCape = 0;
+        let activeRainCells = 0;
+        let activeStormCells = 0;
 
-      const cells: LiveGridCell[] = coordPairs.map((pair, idx) => {
-        const curr = list[idx]?.current || {};
-        const speedKmh = Number(curr.wind_speed_10m ?? 10);
-        const directionFromDeg = Number(curr.wind_direction_10m ?? 210);
-        const precipitation = Number(curr.precipitation ?? 0);
-        const weatherCode = Number(curr.weather_code ?? 1);
-        const cape = Number(curr.cape ?? 0);
-        const cloudCover = Number(curr.cloud_cover ?? 50);
+        const cells: LiveGridCell[] = coordPairs.map((pair, idx) => {
+          const curr = list[idx] || {};
+          const speedKmh = Number(curr.windSpeed ?? 10);
+          const directionFromDeg = Number(curr.windDir ?? 210);
+          const precipitation = Number(curr.precip ?? 0);
+          const weatherCode = Number(curr.weatherCode ?? 1);
+          const cape = Number(curr.cape ?? 0);
+          const cloudCover = Number(curr.clouds ?? 50);
 
-        // Meteorological "from" angle -> vector "to" angle (clockwise from North)
-        const flowRad = (((directionFromDeg + 180) % 360) * Math.PI) / 180;
-        const u = speedKmh * Math.sin(flowRad);
-        const v = speedKmh * Math.cos(flowRad);
+          const flowRad = (((directionFromDeg + 180) % 360) * Math.PI) / 180;
+          const u = speedKmh * Math.sin(flowRad);
+          const v = speedKmh * Math.cos(flowRad);
 
-        maxWindKmh = Math.max(maxWindKmh, speedKmh);
-        maxPrecipMm = Math.max(maxPrecipMm, precipitation);
-        maxCape = Math.max(maxCape, cape);
-        if (precipitation > 0 || weatherCode >= 51) activeRainCells += 1;
-        if (weatherCode >= 80 || cape >= 800) activeStormCells += 1;
+          maxWindKmh = Math.max(maxWindKmh, speedKmh);
+          maxPrecipMm = Math.max(maxPrecipMm, precipitation);
+          maxCape = Math.max(maxCape, cape);
+          if (precipitation > 0 || weatherCode >= 51) activeRainCells += 1;
+          if (weatherCode >= 80 || cape >= 500) activeStormCells += 1;
 
-        return {
-          lat: pair.lat,
-          lon: pair.lon,
-          u,
-          v,
-          speedKmh,
-          directionFromDeg,
-          precipitation,
-          weatherCode,
-          cape,
-          cloudCover,
+          return {
+            lat: pair.lat,
+            lon: pair.lon,
+            u,
+            v,
+            speedKmh,
+            directionFromDeg,
+            precipitation,
+            weatherCode,
+            cape,
+            cloudCover,
+          };
+        });
+
+        const field: LiveWeatherField = {
+          rows,
+          cols,
+          south,
+          north,
+          west,
+          east,
+          cells,
+          fetchedAt: Date.now(),
+          maxWindKmh: Math.round(maxWindKmh),
+          maxPrecipMm: Number(maxPrecipMm.toFixed(1)),
+          maxCape: Math.round(maxCape),
+          activeRainCells,
+          activeStormCells,
         };
-      });
 
-      const field: LiveWeatherField = {
-        rows,
-        cols,
-        south,
-        north,
-        west,
-        east,
-        cells,
-        fetchedAt: Date.now(),
-        maxWindKmh: Math.round(maxWindKmh),
-        maxPrecipMm: Number(maxPrecipMm.toFixed(1)),
-        maxCape: Math.round(maxCape),
-        activeRainCells,
-        activeStormCells,
-      };
-
-      fieldCache.set(key, field);
-      return field;
+        fieldCache.set(key, field);
+        return field;
+      }
     }
   } catch (err) {
     console.warn('Live spatial grid fetch failed or timed out, generating resilient Indian atmospheric field:', err);
   }
 
-  // Resilient fallback field (never cached so the next cycle retries live Open-Meteo immediately)
   return generateRealisticFallbackField(bounds);
 }
 
