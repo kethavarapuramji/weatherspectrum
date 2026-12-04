@@ -5,7 +5,7 @@ import { TodayView } from './components/TodayView';
 import { HourlyView } from './components/HourlyView';
 import { TenDayView } from './components/TenDayView';
 import { MonthlyView } from './components/MonthlyView';
-import { RadarIntelligenceDashboard } from './components/RadarIntelligenceDashboard';
+import { RadarScanner } from './components/RadarScanner';
 import { AqiView } from './components/AqiView';
 import { LiveSourcesHub } from './components/LiveSourcesHub';
 import { ComplianceModal } from './components/ComplianceModal';
@@ -321,7 +321,11 @@ export default function App() {
           )}
 
           {activeSection === 'radar' && (
-            <RadarIntelligenceDashboard />
+            <RadarScanner
+              currentCity={currentCity}
+              currentWeather={currentWeather}
+              onSelectCity={setCurrentCity}
+            />
           )}
 
           {activeSection === 'aqi' && (

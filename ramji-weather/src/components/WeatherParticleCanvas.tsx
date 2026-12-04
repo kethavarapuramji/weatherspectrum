@@ -221,7 +221,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const isRadarActive = enableRain || enableThunder;
+    const isRadarActive = enableRain || enableStorms;
     if (!enableWind && !isRadarActive && !enableClouds) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       return;
