@@ -5,6 +5,7 @@ export async function onRequest(context) {
 
   const allowed =
     key === 'radar.png' ||
+    key === 'layers.png' ||
     key === 'cape.png' ||
     key === 'manifest.json' ||
     /^v1\/tiles\/-?\d+_-?\d+\.json$/.test(key);

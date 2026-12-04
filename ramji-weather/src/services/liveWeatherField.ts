@@ -201,16 +201,20 @@ async function fetchR2WeatherField(bounds: {
 }): Promise<LiveWeatherField | null> {
   try {
     if (!cachedR2Raster || Date.now() - cachedR2Raster.fetchedAt > 300_000) {
-      const [radarImg, capeImg] = await Promise.all([
+      const [radarImg, layersImg] = await Promise.all([
         decodePngToPixels('/api/r2/radar.png'),
-        decodePngToPixels('/api/r2/cape.png').catch(() => null),
+        decodePngToPixels('/api/r2/layers.png').catch(() => null),
       ]);
       if (!radarImg) return null;
+      // Reject legacy A=0 PNGs where browser premultiplication zeroed RGB
+      if (radarImg.data[3] === 0 && radarImg.data[Math.floor(radarImg.data.length / 8) * 4 + 3] === 0) {
+        return null;
+      }
       cachedR2Raster = {
         width: radarImg.width,
         height: radarImg.height,
         radarData: radarImg.data,
-        capeData: capeImg && capeImg.width === radarImg.width && capeImg.height === radarImg.height ? capeImg.data : null,
+        capeData: layersImg && layersImg.width === radarImg.width && layersImg.height === radarImg.height ? layersImg.data : null,
         fetchedAt: Date.now(),
       };
     }
@@ -246,8 +250,8 @@ async function fetchR2WeatherField(bounds: {
         const directionFromDeg = ((Math.atan2(-u, -v) * 180) / Math.PI + 360) % 360;
         const prateKgM2S = (radarData[idx + 2] / 255) * 0.005;
         const precipitation = Number((prateKgM2S * 3600).toFixed(2));
-        const cloudCover = Math.round((radarData[idx + 3] / 255) * 100);
-        const cape = capeData ? Math.round((capeData[idx] / 255) * 4000) : (precipitation > 1.5 ? 650 : 120);
+        const cloudCover = capeData ? Math.round((capeData[idx] / 255) * 100) : Math.round((radarData[idx + 3] / 255) * 100);
+        const cape = capeData ? Math.round((capeData[idx + 1] / 255) * 4000) : (precipitation > 1.5 ? 650 : 120);
         const weatherCode = cape >= 800 && precipitation > 0.5 ? 95 : precipitation > 2.5 ? 65 : precipitation > 0.2 ? 61 : cloudCover > 70 ? 3 : 1;
 
         maxWindKmh = Math.max(maxWindKmh, speedKmh);

@@ -101,29 +101,34 @@ def extract_arrays(grib_path: str):
     return lats, lons, t2m, rh2, u10, v10, wind, prate, tcc, cape
 
 
-def build_radar_png(lats, u10, v10, prate, tcc) -> bytes:
+def build_radar_png(lats, u10, v10, prate) -> bytes:
     flip = lats[0] < lats[-1]
     u_img = np.flipud(u10) if flip else u10
     v_img = np.flipud(v10) if flip else v10
     p_img = np.flipud(prate) if flip else prate
-    c_img = np.flipud(tcc) if flip else tcc
     rgba = np.stack([
         np.clip((u_img + 40.0) / 80.0 * 255.0, 0, 255).astype(np.uint8),
         np.clip((v_img + 40.0) / 80.0 * 255.0, 0, 255).astype(np.uint8),
         np.clip(p_img / 0.005 * 255.0, 0, 255).astype(np.uint8),
-        np.clip(c_img / 100.0 * 255.0, 0, 255).astype(np.uint8),
+        np.full_like(u_img, 255, dtype=np.uint8),  # Always A=255 so browser canvas never premultiplies RGB to 0
     ], axis=-1)
     buf = io.BytesIO()
     Image.fromarray(rgba, mode="RGBA").save(buf, format="PNG")
     return buf.getvalue()
 
 
-def build_cape_png(lats, cape) -> bytes:
+def build_layers_png(lats, tcc, cape) -> bytes:
     flip = lats[0] < lats[-1]
-    c_img = np.flipud(cape) if flip else cape
-    gray = np.clip(c_img / 4000.0 * 255.0, 0, 255).astype(np.uint8)
+    c_img = np.flipud(tcc) if flip else tcc
+    k_img = np.flipud(cape) if flip else cape
+    rgba = np.stack([
+        np.clip(c_img / 100.0 * 255.0, 0, 255).astype(np.uint8),
+        np.clip(k_img / 4000.0 * 255.0, 0, 255).astype(np.uint8),
+        np.zeros_like(c_img, dtype=np.uint8),
+        np.full_like(c_img, 255, dtype=np.uint8),
+    ], axis=-1)
     buf = io.BytesIO()
-    Image.fromarray(gray, mode="L").save(buf, format="PNG")
+    Image.fromarray(rgba, mode="RGBA").save(buf, format="PNG")
     return buf.getvalue()
 
 
@@ -147,7 +152,8 @@ def main():
     hourly_steps = {}
     lats = lons = None
     radar_bytes = None
-    cape_bytes = None
+    layers_bytes = None
+    f0_uv = None
     for fhr in range(0, 25):
         path = fetch_gfs_step(date_str, cycle, fhr)
         try:
@@ -155,8 +161,13 @@ def main():
             if lats is None:
                 lats, lons = la, lo
             if fhr == 0:
-                radar_bytes = build_radar_png(lats, u10, v10, prate, tcc)
-                cape_bytes = build_cape_png(lats, cape)
+                f0_uv = (u10, v10, cape)
+            if fhr == 1:
+                # f001 has valid accumulated PRATE & TCDC (f000 analysis step omits them)
+                u_use, v_use, cape_use = f0_uv if f0_uv is not None else (u10, v10, cape)
+                cape_max = np.maximum(cape_use, cape)
+                radar_bytes = build_radar_png(lats, u_use, v_use, prate)
+                layers_bytes = build_layers_png(lats, tcc, cape_max)
             hourly_steps[fhr] = (t2m, rh2, wind, prate)
         finally:
             os.remove(path)
@@ -195,8 +206,8 @@ def main():
     r2 = get_r2_client()
     bucket = os.environ["R2_BUCKET"]
     r2.put_object(Bucket=bucket, Key="radar.png", Body=radar_bytes, ContentType="image/png")
-    if cape_bytes:
-        r2.put_object(Bucket=bucket, Key="cape.png", Body=cape_bytes, ContentType="image/png")
+    if layers_bytes:
+        r2.put_object(Bucket=bucket, Key="layers.png", Body=layers_bytes, ContentType="image/png")
     manifest = {
         "source": "NOAA-GFS-0.25",
         "cycle": f"{date_str}_{cycle}Z",
