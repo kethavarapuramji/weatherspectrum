@@ -139,7 +139,7 @@ export const RadarScanner: React.FC<RadarScannerProps> = ({
   const [showAcademyModal, setShowAcademyModal] = useState<boolean>(false);
   const [activeRadarProduct, setActiveRadarProduct] = useState<RadarProductKey>('composite_reflectivity');
   const [showLegendInfo, setShowLegendInfo] = useState<boolean>(false);
-  const [showRangeRings, setShowRangeRings] = useState<boolean>(true); // 100km / 250km DWR coverage rings
+  const [showRangeRings, setShowRangeRings] = useState<boolean>(false); // Disabled by default so no green/blue circles appear around cities
   const [hoveredScrubTime, setHoveredScrubTime] = useState<{ time: string; rel: string; pct: number } | null>(null);
 
   // Click-Anywhere Weather Intelligence Card State
@@ -336,9 +336,13 @@ export const RadarScanner: React.FC<RadarScannerProps> = ({
           },
       center: [initialLon, initialLat],
       zoom: initialZoom,
-      minZoom: 4,
+      minZoom: 2,
       maxZoom: 18,
-      maxBounds: INDIA_OCEANIC_BOUNDS,
+      scrollZoom: true,
+      boxZoom: true,
+      dragPan: true,
+      touchZoomRotate: true,
+      doubleClickZoom: true,
       attributionControl: false, // Clean custom attribution
     });
 
@@ -710,7 +714,7 @@ export const RadarScanner: React.FC<RadarScannerProps> = ({
             <h1 className="text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white flex flex-wrap items-center gap-2">
               <span>{currentCity.name}</span>
               <span className="text-cyan-400 font-bold text-sm sm:text-[15px]">
-                {showCloudParticles ? 'Live Doppler Rain Radar & Cloud Cover' : 'Live Doppler Rain Radar'}
+                {showCloudParticles ? 'Live Rain & Weather Map' : 'Live Rain Map'}
               </span>
               {currentCity.state && currentCity.state !== 'India' && (
                 <span className="text-white/50 font-normal text-xs">({currentCity.state})</span>
@@ -941,12 +945,12 @@ export const RadarScanner: React.FC<RadarScannerProps> = ({
           {/* Basemap Attribution */}
           <div className="absolute bottom-[66px] right-3 z-10 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/15 text-[10.5px] text-white/70 flex items-center gap-1.5 shadow-lg select-none">
             <a
-              href="https://www.openstreetmap.org/copyright"
+              href="https://openfreemap.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/50 hover:text-white underline transition-colors"
+              className="text-cyan-400 hover:text-cyan-300 font-semibold underline transition-colors"
             >
-              © OpenStreetMap
+              OpenFreeMap
             </a>
           </div>
 
