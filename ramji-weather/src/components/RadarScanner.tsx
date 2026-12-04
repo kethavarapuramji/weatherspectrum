@@ -336,8 +336,12 @@ export const RadarScanner: React.FC<RadarScannerProps> = ({
           },
       center: [initialLon, initialLat],
       zoom: initialZoom,
-      minZoom: 2,
+      minZoom: 4,
       maxZoom: 18,
+      maxBounds: [
+        [58.0, 4.0],
+        [100.0, 38.0],
+      ],
       scrollZoom: true,
       boxZoom: true,
       dragPan: true,
