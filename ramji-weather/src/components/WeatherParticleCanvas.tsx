@@ -638,6 +638,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
             const driftSpeed = 0.00008;
             const driftLat = cluster.lat + (cluster.v * driftSpeed) * Math.sin(timeTick * 0.22 + cluster.subPuffs[0].phase);
             const driftLon = cluster.lon + (cluster.u * driftSpeed) * Math.cos(timeTick * 0.22 + cluster.subPuffs[0].phase);
+            if (!Number.isFinite(driftLon) || !Number.isFinite(driftLat) || driftLat < -85 || driftLat > 85) continue;
 
             // Fast viewport culling on cluster center
             const centerPt = mapInstance.project([driftLon, driftLat]);
@@ -650,6 +651,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
             for (const puff of cluster.subPuffs) {
               const pLat = driftLat + puff.dLat;
               const pLon = driftLon + puff.dLon;
+              if (!Number.isFinite(pLon) || !Number.isFinite(pLat) || pLat < -85 || pLat > 85) continue;
               const pt = mapInstance.project([pLon, pLat]);
 
               // Calculate exact screen radius from kilometer physical scale at current latitude
@@ -803,6 +805,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
         }
 
         for (const rc of radarCells) {
+          if (!Number.isFinite(rc.lon) || !Number.isFinite(rc.lat) || rc.lat < -85 || rc.lat > 85) continue;
           const pt = mapInstance.project([rc.lon, rc.lat]);
           const driftX = rc.u * 0.28 * Math.sin(timeTick * 0.4 + rc.lat);
           const driftY = -rc.v * 0.28 * Math.cos(timeTick * 0.4 + rc.lon);
