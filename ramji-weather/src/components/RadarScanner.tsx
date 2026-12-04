@@ -357,6 +357,10 @@ export const RadarScanner: React.FC<RadarScannerProps> = ({
       .setLngLat([initialLon, initialLat])
       .addTo(map);
 
+    // Trigger live R2 weather field & particle canvas immediately without waiting for all vector tiles
+    setMapReadyInstance(map);
+    refreshLiveFieldForMap(map);
+
     map.on('load', async () => {
       map.resize();
       setMapReadyInstance(map);

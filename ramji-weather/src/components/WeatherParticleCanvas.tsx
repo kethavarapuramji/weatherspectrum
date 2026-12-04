@@ -186,7 +186,9 @@ function getWindColor(speedKmh: number, surfaceTone: 'light' | 'dark', alpha: nu
   const speedBoost = Math.min(0.28, (speedKmh / 75) * 0.28);
   const a = Math.min(0.96, Math.max(0.18, alpha * 0.78 + speedBoost));
   if (surfaceTone === 'light') {
-    return `rgba(15, 23, 42, ${a})`;
+    return speedKmh >= 30
+      ? `rgba(15, 23, 42, ${a})`
+      : `rgba(2, 132, 199, ${a})`;
   }
   return speedKmh >= 45
     ? `rgba(255, 255, 255, ${a})`
@@ -736,7 +738,7 @@ export const WeatherParticleCanvas: React.FC<WeatherParticleCanvasProps> = ({
             windCtx.moveTo(p.x, p.y);
             windCtx.lineTo(nextX, nextY);
             windCtx.strokeStyle = getWindColor(localSpeed, surfaceTone, pAlpha);
-            windCtx.lineWidth = isMapMode ? 1.35 : 1.2;
+            windCtx.lineWidth = isMapMode ? 1.85 : 1.3;
             windCtx.stroke();
 
             p.x = nextX;
