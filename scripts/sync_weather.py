@@ -42,7 +42,7 @@ def fetch_gfs_step(date_str: str, cycle: str, fhr: int) -> str:
             "var_TMP": "on", "var_RH": "on", "var_UGRD": "on", "var_VGRD": "on",
             "var_PRATE": "on", "var_TCDC": "on", "var_CAPE": "on",
             "lev_2_m_above_ground": "on", "lev_10_m_above_ground": "on",
-            "lev_surface": "on", "lev_entire_atmosphere_(considered_as_a_single_layer)": "on",
+            "lev_surface": "on", "lev_entire_atmosphere": "on",
             "subregion": "", "toplat": str(LAT_MAX), "bottomlat": str(LAT_MIN),
             "leftlon": str(LON_MIN), "rightlon": str(LON_MAX),
         },
@@ -76,28 +76,53 @@ def fetch_gefs_step(date_str: str, fhr: int) -> str | None:
     return tmp.name
 
 
+def _open_var(grib_path: str, var_name: str, filter_candidates: list[dict], fallback):
+    for fk in filter_candidates:
+        try:
+            ds = xr.open_dataset(
+                grib_path,
+                engine="cfgrib",
+                backend_kwargs={"filter_by_keys": fk, "indexpath": ""},
+            )
+            if var_name in ds:
+                arr = np.nan_to_num(ds[var_name].values, nan=0.0)
+                ds.close()
+                return arr
+            ds.close()
+        except Exception:
+            continue
+    return fallback
+
+
 def extract_arrays(grib_path: str):
-    ds_2m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}})
-    ds_10m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 10}})
+    ds_2m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""})
+    ds_10m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 10}, "indexpath": ""})
     lats = [round(float(x), 2) for x in ds_2m.latitude.values]
     lons = [round(float(x), 2) for x in ds_2m.longitude.values]
     t2m = ds_2m["t2m"].values - 273.15
     rh2 = ds_2m["r2"].values if "r2" in ds_2m else np.full_like(t2m, 50.0)
     u10 = ds_10m["u10"].values if "u10" in ds_10m else np.zeros_like(t2m)
     v10 = ds_10m["v10"].values if "v10" in ds_10m else np.zeros_like(t2m)
+    ds_2m.close()
+    ds_10m.close()
     wind = np.sqrt(u10**2 + v10**2) * 3.6
-    try:
-        ds_sfc = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "surface"}})
-        prate = ds_sfc["prate"].values if "prate" in ds_sfc else np.zeros_like(t2m)
-        cape = ds_sfc["cape"].values if "cape" in ds_sfc else np.zeros_like(t2m)
-    except Exception:
-        prate = np.zeros_like(t2m)
-        cape = np.zeros_like(t2m)
-    try:
-        ds_atm = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "atmosphere"}})
-        tcc = ds_atm["tcc"].values if "tcc" in ds_atm else np.zeros_like(t2m)
-    except Exception:
-        tcc = np.zeros_like(t2m)
+    zeros = np.zeros_like(t2m)
+    # GFS f001+ carries both instant and avg stepTypes on surface/atmosphere, which throws DatasetBuildError unless stepType is pinned.
+    prate = _open_var(grib_path, "prate", [
+        {"typeOfLevel": "surface", "stepType": "avg"},
+        {"typeOfLevel": "surface", "stepType": "instant"},
+        {"typeOfLevel": "surface"},
+    ], zeros)
+    cape = _open_var(grib_path, "cape", [
+        {"typeOfLevel": "surface", "stepType": "instant"},
+        {"typeOfLevel": "surface"},
+    ], zeros)
+    tcc = _open_var(grib_path, "tcc", [
+        {"typeOfLevel": "atmosphere", "stepType": "instant"},
+        {"typeOfLevel": "atmosphere", "stepType": "avg"},
+        {"typeOfLevel": "atmosphereSingleLayer"},
+        {"typeOfLevel": "atmosphere"},
+    ], zeros)
     return lats, lons, t2m, rh2, u10, v10, wind, prate, tcc, cape
 
 
@@ -168,6 +193,7 @@ def main():
                 cape_max = np.maximum(cape_use, cape)
                 radar_bytes = build_radar_png(lats, u_use, v_use, prate)
                 layers_bytes = build_layers_png(lats, tcc, cape_max)
+                print(f"f001 stats: prate_max={float(np.max(prate)):.6f} tcc_max={float(np.max(tcc)):.1f}% cape_max={float(np.max(cape_max)):.1f}")
             hourly_steps[fhr] = (t2m, rh2, wind, prate)
         finally:
             os.remove(path)
