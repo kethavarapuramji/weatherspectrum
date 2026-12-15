@@ -2,12 +2,18 @@ name: Sync WeatherSpectrum Data to R2
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Run at :35 past 05, 11, 17, 23 UTC (~5h35m after 00Z/06Z/12Z/18Z cycles so f000..f384 are complete; avoids :00 queue spikes)
+    - cron: "35 5,11,17,23 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: sync-weather-r2
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
