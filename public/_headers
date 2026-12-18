@@ -1,0 +1,101 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://radar-data.weatherspectrum.in https://view.eumetsat.int https://weatherspectrum.in; connect-src 'self' https://radar-data.weatherspectrum.in https://api.bigdatacloud.net https://earthquake.usgs.gov https://firms.modaps.eosdis.nasa.gov https://view.eumetsat.int https://weatherspectrum.in; frame-src 'self'; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+
+# HTML Documents: Zero stale edge & browser cache to guarantee immediate pre-rendered shell delivery
+/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/weather/*
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/radar/*
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/aqi/*
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/radar-status/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/delhi-fog/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/drone-weather/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/waterlogging-risk/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/bay-of-bengal-cyclone-tracker/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+# API and Function endpoints - Disallow Search Indexation
+/api/*
+  X-Robots-Tag: noindex, nofollow
+  Access-Control-Allow-Origin: *
+
+/functions/*
+  X-Robots-Tag: noindex, nofollow
+  Access-Control-Allow-Origin: *
+
+/functions/api/*
+  X-Robots-Tag: noindex, nofollow
+  Access-Control-Allow-Origin: *
+
+/functions/api/views/*
+  X-Robots-Tag: noindex, nofollow
+  Access-Control-Allow-Origin: *
+
+# Static HTML Pages & XML Sitemaps
+/sitemap.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: application/xml; charset=utf-8
+/sitemap-core.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: application/xml; charset=utf-8
+/sitemap-weather.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: application/xml; charset=utf-8
+/sitemap-radar.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: application/xml; charset=utf-8
+/sitemap-aqi.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: application/xml; charset=utf-8
+/robots.txt
+  Cache-Control: public, max-age=3600, s-maxage=3600
+  Content-Type: text/plain; charset=utf-8

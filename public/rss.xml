@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Weather Spectrum — Live India Weather Map &amp; Meteorological Briefings</title>
+    <link>https://weatherspectrum.in/</link>
+    <description>Operational weather forecasts, live precipitation weather map, and daily synoptic meteorological briefings by veteran IAF Meteorologist Seetaramjee Kethavarapu.</description>
+    <language>en-in</language>
+    <lastBuildDate>Thu, 17 Dec 2026 12:59:29 GMT</lastBuildDate>
+    <atom:link href="https://weatherspectrum.in/rss.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title><![CDATA[Today's Weather & Storm Check: Plain-Language India Forecast Guide]]></title>
+      <link>https://weatherspectrum.in/#daily-meteorological-briefing</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/#briefing-2026-12-17</guid>
+      <description><![CDATA[Simple daily storm check, rain timing, and comfort guidance curated by Retd. Indian Air Force Meteorologist Seetaramjee Kethavarapu (headquartered in Chennai).]]></description>
+      <category>Meteorology</category>
+      <pubDate>Thu, 17 Dec 2026 12:59:29 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[The Polar Wind Vortex: Stratospheric Physics and Global Weather Effects]]></title>
+      <link>https://weatherspectrum.in/insights/polar-vortex-global-weather/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/polar-vortex-global-weather/</guid>
+      <description><![CDATA[Explore the atmospheric physics of the Polar Vortex: stratospheric vs. tropospheric circulation, Sudden Stratospheric Warming (SSW), Rossby waves, and global cold-wave impacts.]]></description>
+      <category>Atmospheric Dynamics</category>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Why North India's Air Turns Toxic Every Winter: The Atmospheric Inversion Chamber]]></title>
+      <link>https://weatherspectrum.in/insights/why-delhi-air-turns-toxic/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/why-delhi-air-turns-toxic/</guid>
+      <description><![CDATA[Explore the atmospheric boundary layer physics behind Delhi and Indo-Gangetic plain winter smog: temperature inversions and calm winds.]]></description>
+      <category>Air Quality & Environmental Physics</category>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Tracking Bay of Bengal Cyclones: From Tropical Depressions to Severe Storms]]></title>
+      <link>https://weatherspectrum.in/insights/tracking-bay-of-bengal-cyclones/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/tracking-bay-of-bengal-cyclones/</guid>
+      <description><![CDATA[An operational meteorologist guide to tracking tropical cyclones in the North Indian Ocean basin with satellite wind vectors and radar.]]></description>
+      <category>Tropical Cyclones</category>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Numerical Monsoon Rainfall Forecasting: ECMWF IFS vs Global Models]]></title>
+      <link>https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/</guid>
+      <description><![CDATA[Comparing high-resolution ECMWF 0.25° IFS numerical models against regional weather radars for monsoon precipitation forecasting.]]></description>
+      <category>Numerical Weather Prediction</category>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+  </channel>
+</rss>

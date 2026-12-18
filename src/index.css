@@ -1,0 +1,369 @@
+@import "tailwindcss" source("../src");
+@source "../index.html";
+@source "../scripts/generate_eeat_pages.ts";
+@source "../scripts/generate_static_seo_routes.ts";
+
+/* ==========================================================================
+   Weather Spectrum — Emerald Green & Deep Ocean Blue Glassmorphism Theme v2
+   CSS-only design layer; preserves all DOM structure, text, and tile names.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --wc-theme-rev: 2;
+  --wc-bg: #020712;
+  --wc-bg-elevated: #051326;
+  --wc-surface: rgba(7, 22, 46, 0.84);
+  --wc-surface-soft: rgba(10, 31, 60, 0.72);
+  --wc-surface-hover: rgba(16, 185, 129, 0.14);
+  --wc-border: rgba(20, 184, 166, 0.24);
+  --wc-border-subtle: rgba(56, 189, 248, 0.14);
+  --wc-ink: #f8fafc;
+  --wc-ink-soft: #cbd5e1;
+  --wc-muted: #94a3b8;
+  --wc-emerald: #10b981;
+  --wc-emerald-bright: #34d399;
+  --wc-teal: #14b8a6;
+  --wc-blue: #0284c7;
+  --wc-sky: #38bdf8;
+  --wc-cyan: #00f2fe;
+  --wc-navy: #041226;
+}
+
+html {
+  /* Responsive high-legibility typographic scale (16px on mobile, 16.5px on desktop) */
+  font-size: 16px;
+  background-color: var(--wc-bg);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16.5px;
+  }
+}
+
+body {
+  background-color: var(--wc-bg);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(2, 132, 199, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 52% 92%, rgba(20, 184, 166, 0.12) 0%, transparent 48%);
+  background-attachment: fixed;
+  color: var(--wc-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection,
+.selection\:bg-\[\#1B4DE4\]::selection {
+  background-color: rgba(16, 185, 129, 0.38);
+  color: #ffffff;
+}
+
+/* Form controls dark contrast */
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #061830;
+  color: #f8fafc;
+}
+
+/* Glassmorphic Card & Panel Surfaces */
+.bg-white,
+.bg-white\/95 {
+  background: linear-gradient(155deg, rgba(7, 23, 48, 0.9) 0%, rgba(4, 17, 36, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(56, 189, 248, 0.14);
+}
+
+aside.bg-white {
+  background: linear-gradient(180deg, rgba(4, 14, 30, 0.96) 0%, rgba(3, 18, 34, 0.98) 100%);
+  box-shadow: 4px 0 28px rgba(0, 0, 0, 0.45);
+}
+
+.bg-\[\#F8F9FA\],
+.bg-\[\#FAFAFB\] {
+  background-color: rgba(6, 20, 42, 0.88);
+}
+
+.bg-\[\#F4F5F7\],
+.bg-\[\#F7F8FA\],
+.bg-gray-50,
+.bg-gray-100 {
+  background-color: var(--wc-surface-soft);
+}
+
+.bg-\[\#ECEEF2\] {
+  background-color: rgba(14, 42, 74, 0.86);
+}
+
+.bg-\[\#F2F4F8\],
+.bg-\[\#EEF2FF\],
+.bg-blue-50,
+.bg-blue-50\/60 {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(14, 165, 233, 0.22) 100%);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.34);
+}
+
+/* Hover States */
+.hover\:bg-\[\#F7F8FA\]:hover,
+.hover\:bg-\[\#F4F5F7\]:hover,
+.hover\:bg-\[\#ECEEF2\]:hover,
+.hover\:bg-\[\#E5E7EB\]:hover,
+.hover\:bg-gray-100:hover,
+.hover\:bg-gray-200:hover {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+.hover\:bg-\[\#E0E7FF\]:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.26) 0%, rgba(14, 165, 233, 0.3) 100%);
+}
+
+/* Primary Emerald & Sapphire Brand Actions */
+.bg-\[\#1B4DE4\],
+.bg-\[\#003399\],
+.from-\[\#003399\].to-\[\#1B4DE4\] {
+  background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-800:hover {
+  background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+}
+
+.bg-\[\#0B162C\],
+.bg-\[\#1C1D21\],
+.bg-\[\#1C1D21\]\/85 {
+  background: linear-gradient(135deg, #04293d 0%, #053b38 100%);
+  border: 1px solid rgba(20, 184, 166, 0.42);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(45, 212, 191, 0.22);
+}
+
+.hover\:bg-\[\#17284b\]:hover,
+.hover\:bg-\[\#2b2d33\]:hover {
+  background: linear-gradient(135deg, #063c56 0%, #07524c 100%);
+  border-color: rgba(0, 242, 254, 0.62);
+}
+
+/* Status Surfaces (Preserving dark-mode legibility) */
+.bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+.border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.36);
+}
+
+.bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.16);
+}
+.border-sky-200 {
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+.bg-amber-50,
+.bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.15);
+}
+.border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.36);
+}
+
+.bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.16);
+}
+.border-orange-200 {
+  border-color: rgba(249, 115, 22, 0.36);
+}
+
+.bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.16);
+}
+.border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.36);
+}
+
+/* Borders & Dividers */
+.border-gray-200,
+.border-gray-200\/80,
+.border-gray-300,
+.border-blue-200,
+.border-\[\#C7D2FE\],
+.divide-gray-200 > :not(:last-child),
+.divide-gray-200\/80 > :not(:last-child) {
+  border-color: var(--wc-border);
+}
+
+.border-gray-100,
+.divide-gray-100 > :not(:last-child) {
+  border-color: var(--wc-border-subtle);
+}
+
+.border-\[\#1B4DE4\],
+.border-l-\[\#1B4DE4\],
+.hover\:border-\[\#1B4DE4\]:hover,
+.focus\:border-\[\#1B4DE4\]:focus {
+  border-color: var(--wc-emerald);
+}
+
+.hover\:border-gray-400:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.focus\:ring-\[\#1B4DE4\]\/20:focus,
+.focus\:ring-\[\#1B4DE4\]:focus {
+  --tw-ring-color: rgba(16, 185, 129, 0.38);
+}
+
+/* HDR Typography Contrast */
+.text-\[\#1f1f1f\],
+.text-\[\#1a202c\],
+.text-gray-900,
+.text-gray-800 {
+  color: var(--wc-ink);
+}
+
+.hover\:text-\[\#1f1f1f\]:hover {
+  color: #ffffff;
+}
+
+.text-\[\#4B5563\],
+.text-\[\#2d3748\],
+.text-\[\#4a5568\],
+.text-gray-700,
+.text-gray-600,
+.text-slate-500,
+article.prose strong,
+.text-\[\#2d3748\] li {
+  color: var(--wc-ink-soft);
+}
+
+article.prose strong,
+.text-\[\#2d3748\] strong {
+  color: var(--wc-ink);
+}
+
+.text-\[\#5f6368\],
+.text-gray-500,
+.placeholder-\[\#5f6368\]::placeholder {
+  color: var(--wc-muted);
+}
+
+.text-\[\#1B4DE4\],
+.text-\[\#003399\],
+.hover\:text-\[\#1B4DE4\]:hover {
+  color: var(--wc-emerald-bright);
+}
+
+.text-emerald-700,
+.text-emerald-600,
+.text-\[\#E86C1F\] {
+  color: var(--wc-emerald-bright);
+}
+
+.text-cyan-600,
+.text-sky-700,
+.text-sky-500,
+.text-blue-500,
+.text-indigo-500 {
+  color: var(--wc-sky);
+}
+
+.text-amber-800,
+.text-amber-600 {
+  color: #fcd34d;
+}
+
+.text-orange-800,
+.text-orange-600 {
+  color: #fdba74;
+}
+
+.text-rose-700,
+.text-red-600 {
+  color: #fda4af;
+}
+
+/* Hourly SVG Curve & AQI Ring Dark-Theme Overrides */
+svg text[fill="#1f1f1f"] {
+  fill: #f8fafc !important;
+}
+
+svg path[stroke="#E86C1F"] {
+  stroke: #10b981 !important;
+}
+
+svg circle[fill="#E86C1F"] {
+  fill: #38bdf8 !important;
+}
+
+svg circle[stroke="#ffffff"] {
+  stroke: #061830 !important;
+}
+
+svg circle[stroke="#E5E7EB"] {
+  stroke: rgba(56, 189, 248, 0.2) !important;
+}
+
+/* Green -> Blue Gradient Accents on Progress / Temperature Range Bars */
+.bg-gradient-to-r.from-\[\#F59E0B\].to-\[\#E86C1F\] {
+  background-image: linear-gradient(90deg, #10b981 0%, #38bdf8 100%);
+}
+
+/* Smooth Micro-Interactions & Live Telemetry Pulse */
+@keyframes live-badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
+
+.animate-pulse {
+  animation: live-badge-pulse 2.2s ease-in-out infinite;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2, 7, 18, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 184, 166, 0.36);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.56);
+}
+
+/* MapLibre Clean Controls */
+.maplibregl-ctrl-group {
+  border-radius: 9999px !important;
+  overflow: hidden;
+  border: 1px solid rgba(20, 184, 166, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: rgba(6, 22, 46, 0.92) !important;
+  color: #f8fafc !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Custom Utilities */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

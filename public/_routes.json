@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/sitemap-core.xml",
+    "/sitemap-weather.xml",
+    "/sitemap-radar.xml",
+    "/sitemap-aqi.xml",
+    "/llms.txt"
+  ]
+}
+

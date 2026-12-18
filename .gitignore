@@ -9,14 +9,3 @@ coverage/
 
 .vercel
 .wrangler/
-
-.env
-__pycache__/
-*.pyc
-node_modules/
-dist/
-.wrangler/
-lighthouse_report.json
-
-.agent/
-.vscode/
