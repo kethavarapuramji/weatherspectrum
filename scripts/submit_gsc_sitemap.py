@@ -18,8 +18,6 @@ SITEMAP_URLS = [
     'https://weatherspectrum.in/sitemap.xml',
     'https://weatherspectrum.in/sitemap-core.xml',
     'https://weatherspectrum.in/sitemap-weather.xml',
-    'https://weatherspectrum.in/sitemap-radar.xml',
-    'https://weatherspectrum.in/sitemap-aqi.xml',
     'https://weatherspectrum.in/rss.xml'
 ]
 

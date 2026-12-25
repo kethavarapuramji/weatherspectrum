@@ -10,9 +10,7 @@ function extractUrlsFromSitemap(): string[] {
   const urls: string[] = [];
   const sitemapFiles = [
     'sitemap-core.xml',
-    'sitemap-weather.xml',
-    'sitemap-radar.xml',
-    'sitemap-aqi.xml'
+    'sitemap-weather.xml'
   ];
 
   for (const file of sitemapFiles) {
