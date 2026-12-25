@@ -44,21 +44,72 @@ function determineRegion(lat: number, lon: number, stateName?: string): 'North' 
   return 'Central';
 }
 
+interface CompactPlace {
+  s: string;  // slug
+  n: string;  // name
+  st: string; // state
+  la: number; // lat
+  lo: number; // lon
+  f?: number; // 1 if curated city
+}
+
+let cachedPlacesPromise: Promise<CompactPlace[]> | null = null;
+
+function loadPlacesIndex(): Promise<CompactPlace[]> {
+  if (!cachedPlacesPromise) {
+    cachedPlacesPromise = fetch('/places.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => (Array.isArray(data?.places) ? (data.places as CompactPlace[]) : []))
+      .catch(() => {
+        cachedPlacesPromise = null;
+        return [];
+      });
+  }
+  return cachedPlacesPromise;
+}
+
 /**
- * Search any Indian city/station from the local curated CITIES index (100% offline & commercial-safe; no non-commercial Open-Meteo API).
+ * Search any Indian city/town from the local /places.json gazetteer (4,456 places, lazily cached once).
+ * Falls back cleanly to curated CITIES if /places.json is unavailable.
  */
 export async function searchIndiaLocations(query: string): Promise<City[]> {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
 
-  return CITIES.filter(
-    (c) =>
-      c.id !== 'all-india' &&
-      c.id !== 'india' &&
-      (c.name.toLowerCase().includes(q) ||
-        c.state.toLowerCase().includes(q) ||
-        (c.district && c.district.toLowerCase().includes(q)))
-  ).slice(0, 10);
+  const places = await loadPlacesIndex();
+  if (places.length === 0) {
+    return CITIES.filter(
+      (c) =>
+        c.id !== 'all-india' &&
+        c.id !== 'india' &&
+        (c.name.toLowerCase().includes(q) ||
+          c.state.toLowerCase().includes(q) ||
+          (c.district && c.district.toLowerCase().includes(q)))
+    ).slice(0, 10);
+  }
+
+  const starts: CompactPlace[] = [];
+  const contains: CompactPlace[] = [];
+  for (const p of places) {
+    const nameL = p.n.toLowerCase();
+    if (nameL.startsWith(q)) {
+      starts.push(p);
+      if (starts.length >= 10) break;
+    } else if (nameL.includes(q) || p.st.toLowerCase().includes(q)) {
+      if (contains.length < 10) contains.push(p);
+    }
+  }
+
+  return [...starts, ...contains].slice(0, 10).map((p) => ({
+    id: p.s,
+    name: p.n,
+    state: p.st || 'India',
+    region: determineRegion(p.la, p.lo, p.st),
+    lat: p.la,
+    lon: p.lo,
+    url: p.f === 1 ? `/weather/${p.s}/` : `/?city=${encodeURIComponent(p.n)}&lat=${p.la.toFixed(4)}&lon=${p.lo.toFixed(4)}`,
+    isCustomLocation: p.f !== 1,
+  }));
 }
 
 /**

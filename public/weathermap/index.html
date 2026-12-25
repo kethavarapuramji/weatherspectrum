@@ -535,6 +535,7 @@
   // 3. EMBEDDED NATURAL EARTH INDIA BASE (DEDUPLICATED PLACES)
   // =========================================================================
   let NE_INDIA_BASE = { countries: [], states: [], places: [] };
+  let INDIA_SUMMARY_CITIES = [];
 
   // =========================================================================
   // 4. FROM-SCRATCH PMTILES V3 CLIENT (Raster Basemap + R2 Village Archive)
@@ -1021,6 +1022,24 @@
 
     const viewTL = screenToLatLng(0, 0), viewBR = screenToLatLng(w, h), boxes = [];
     mCtx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    if (INDIA_SUMMARY_CITIES.length > 0 && !state.embed) {
+      for (let i = 0; i < INDIA_SUMMARY_CITIES.length; i++) {
+        const sc = INDIA_SUMMARY_CITIES[i];
+        if (sc.lo < viewTL.lng - 2 || sc.lo > viewBR.lng + 2 || sc.la > viewTL.lat + 2 || sc.la < viewBR.lat - 2) continue;
+        const p = latLngToScreen(sc.la, sc.lo);
+        if (p.x < -60 || p.x > w + 60 || p.y < -20 || p.y > h + 20) continue;
+        const label = sc.n + ' ' + Math.round(sc.t) + '°';
+        const tw = mCtx.measureText(label).width;
+        const box = { x: p.x + 6, y: p.y - 8, w: tw + 10, h: 15 };
+        if (boxes.some((b) => !(box.x > b.x + b.w || box.x + box.w < b.x || box.y > b.y + b.h || box.y + box.h < b.y))) continue;
+        boxes.push(box);
+        mCtx.fillStyle = sc.rain ? '#38bdf8' : '#10b981';
+        mCtx.beginPath(); mCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); mCtx.fill();
+        mCtx.fillStyle = 'rgba(2, 7, 18, 0.84)'; mCtx.fillRect(box.x - 2, box.y, box.w, box.h);
+        mCtx.fillStyle = sc.rain ? '#7dd3fc' : '#f8fafc'; mCtx.fillText(label, box.x + 3, p.y + 3);
+        if (boxes.length >= 28) break;
+      }
+    }
     for (let i = 0; i < NE_INDIA_BASE.places.length; i++) {
       const c = NE_INDIA_BASE.places[i];
       if (state.zoom < c[3]) continue;
@@ -1707,6 +1726,7 @@
     }
     initPmTiles(PMTILES_URL, 'india-basemap.pmtiles', pmState).catch(() => {});
     fetch('./ne-india-base.json').then(function(r) { return r.ok ? r.json() : null; }).then(function(d) { if (d && d.countries) { NE_INDIA_BASE = d; requestAllRender(); } }).catch(function() {});
+    fetch('https://radar-data.weatherspectrum.in/india-summary.json').then(function(r) { return r.ok ? r.json() : null; }).then(function(d) { if (d && Array.isArray(d.cities)) { INDIA_SUMMARY_CITIES = d.cities.map(function(c) { return { n: c.name, la: c.lat, lo: c.lon, t: c.t, rain: Boolean(c.rain) }; }); requestAllRender(); } }).catch(function() {});
     initPmTiles(params.get('villages') || VILLAGES_PMTILES_URL, 'india-villages.pmtiles', villagePmState).catch(() => {});
   }
 })();
