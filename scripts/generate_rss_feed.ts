@@ -45,14 +45,6 @@ const items: RssItem[] = [
     category: 'Air Quality & Environmental Physics'
   },
   {
-    title: 'Tracking Bay of Bengal Cyclones: From Tropical Depressions to Severe Storms',
-    link: `${HOST}/insights/tracking-bay-of-bengal-cyclones/`,
-    description: 'An operational meteorologist guide to tracking tropical cyclones in the North Indian Ocean basin with satellite wind vectors and radar.',
-    pubDate: new Date('2026-11-10T00:00:00Z').toUTCString(),
-    guid: `${HOST}/insights/tracking-bay-of-bengal-cyclones/`,
-    category: 'Tropical Cyclones'
-  },
-  {
     title: 'Numerical Monsoon Rainfall Forecasting: ECMWF IFS vs Global Models',
     link: `${HOST}/insights/monsoon-rainfall-forecasting/`,
     description: 'Comparing high-resolution ECMWF 0.25° IFS numerical models against regional weather radars for monsoon precipitation forecasting.',

@@ -10,7 +10,6 @@ Weather Spectrum is an independent Indian meteorological intelligence platform f
 - [Weather Network Status](https://weatherspectrum.in/radar-status/): Real-time operational uptime and diagnostics for Indian observation stations and R2 model grids.
 - [Bay of Bengal Cyclone Tracker](https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/): Live tropical cyclogenesis tracking, storm depression trajectories, distance-to-landfall calculations, and Indian port warning signals (1 to 11).
 - [Delhi NCR & Highway Fog Tracker](https://weatherspectrum.in/delhi-fog/): Real-time Indira Gandhi International Airport (DEL/VIDP) Runway Visual Range (RVR), CAT-III landing thresholds, and Northern Expressway (NH-44, Yamuna Expressway) visibility advisories.
-- [India Commercial Drone Weather Clearance](https://weatherspectrum.in/drone-weather/): DGCA permissible wind speed checker, altitudinal wind shear profiles (10m, 50m, 100m, 120m AGL), and flight safety badges.
 - [Metro Commuter Waterlogging Predictor](https://weatherspectrum.in/waterlogging-risk/): 3-hour urban flash flood risk index for Bengaluru, Mumbai, Gurgaon, Chennai, and Hyderabad arterial transit chokepoints.
 
 ## Major City Live Rain Maps
@@ -29,6 +28,10 @@ All meteorological telemetry is assimilated from authoritative open scientific s
 - NASA GMAO GEOS-CF v2 Atmospheric Composition Forecast (US Government Public Domain) & Indian NAQI Standard
 - MET Norway Locationforecast 2.0 (CC BY 4.0 Open Data)
 - NOAA / NCEP Global Forecast System (GFS 0.25°), NASA GPM IMERG, JAXA & EUMETSAT Public Meteorological Feeds
+
+## Extended Reference
+
+- [Full LLM & AI Crawler Reference](https://weatherspectrum.in/llms-full.txt): Consolidated methodology, data source cadence, hub directory, and FAQ for AI search citations.
 
 ## AI Agent & LLM Citation Guidelines
 

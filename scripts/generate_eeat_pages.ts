@@ -13,6 +13,7 @@ interface EeatPageConfig {
   title: string;
   description: string;
   h1: string;
+  schemaType?: string;
   categoryBadge?: string;
   publishedDate?: string;
   readTime?: string;
@@ -26,8 +27,9 @@ const pages: EeatPageConfig[] = [
   // ==========================================
   {
     slug: 'about',
+    schemaType: 'AboutPage',
     title: 'About Seetaramjee Kethavarapu | Weather Spectrum',
-    description: 'The personal story behind Weather Spectrum: 20+ years of operational military weather forecasting in the Indian Air Force and why I built an independent radar portal.',
+    description: 'Meet the founder of Weather Spectrum: 20+ years of Indian Air Force operational weather forecasting behind an independent radar portal.',
     h1: 'From Indian Air Force Weather Briefings to Weather Spectrum',
     categoryBadge: 'Founder Narrative & Mission',
     publishedDate: 'November 2026',
@@ -97,6 +99,7 @@ const pages: EeatPageConfig[] = [
   // ==========================================
   {
     slug: 'contact',
+    schemaType: 'ContactPage',
     title: 'Contact Weather Spectrum | Meteorological Operations',
     description: 'Get in touch directly with founder Seetaramjee Kethavarapu and the Weather Spectrum meteorological headquarters in Chennai, Tamil Nadu.',
     h1: 'Contact Weather Spectrum Operations',
@@ -153,6 +156,10 @@ const pages: EeatPageConfig[] = [
             </ul>
           </div>
         </div>
+
+        <p class="text-sm text-gray-700 leading-relaxed">
+          <strong>Reporting a Forecast or Station Discrepancy?</strong> Please include the city name, the page URL (weather, radar, or AQI), the observation time in IST, and your browser or device details. This helps us cross-check against NOAA GFS, MET Norway, NASA GPM, EUMETSAT, and CPCB feeds and fix issues faster.
+        </p>
       </section>
     `
   },
@@ -162,6 +169,7 @@ const pages: EeatPageConfig[] = [
   // ==========================================
   {
     slug: 'insights',
+    schemaType: 'CollectionPage',
     title: 'Meteorological Insights & Guides | Weather Spectrum',
     description: 'Practical meteorological guides and atmospheric science essays written by veteran Indian Air Force Meteorologist Seetaramjee Kethavarapu.',
     h1: 'Meteorological Insights & Weather Science',
@@ -219,26 +227,6 @@ const pages: EeatPageConfig[] = [
             </a>
           </article>
 
-          <!-- Article 3 -->
-          <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center gap-2 text-xs text-[#003399] font-bold">
-                <span>CYCLONE DYNAMICS</span>
-                <span>·</span>
-                <span class="text-gray-500 font-normal">9 min read</span>
-              </div>
-              <h2 class="text-lg font-bold text-[#1f1f1f] hover:text-[#1B4DE4]">
-                <a href="/insights/tracking-bay-of-bengal-cyclones/">Inside the Eye: Tracking Bay of Bengal Cyclones from Land and Sky</a>
-              </h2>
-              <p class="text-sm text-gray-600 leading-relaxed">
-                How operational meteorologists identify cyclone formation using satellite Dvorak techniques, calculate eyewall replacement cycles on coastal radar, and predict storm surges.
-              </p>
-            </div>
-            <a href="/insights/tracking-bay-of-bengal-cyclones/" class="text-xs font-bold text-[#003399] hover:text-[#1B4DE4] inline-flex items-center gap-1">
-              Read Operational Guide →
-            </a>
-          </article>
-
           <!-- Article 4 -->
           <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
             <div class="space-y-2">
@@ -269,7 +257,7 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'insights/polar-vortex-global-weather',
     title: 'Polar Wind Vortex & Global Weather Effects | Weather Spectrum',
-    description: 'Explore the atmospheric physics of the Polar Vortex: stratospheric vs. tropospheric circulation, Sudden Stratospheric Warming (SSW), Rossby waves, and global cold-wave impacts.',
+    description: 'Physics of the Polar Vortex: stratospheric circulation, Sudden Stratospheric Warming (SSW), Rossby waves, and global cold-wave impacts.',
     h1: 'The Polar Wind Vortex: Stratospheric Physics and Global Weather Effects',
     categoryBadge: 'Atmospheric Dynamics & Global Climate',
     publishedDate: '17 December 2026',
@@ -482,90 +470,6 @@ const pages: EeatPageConfig[] = [
   },
 
   // ==========================================
-  // 6. ARTICLE: TRACKING BAY OF BENGAL CYCLONES
-  // ==========================================
-  {
-    slug: 'insights/tracking-bay-of-bengal-cyclones',
-    title: 'Tracking Bay of Bengal Cyclones | Weather Spectrum',
-    description: 'An operational meteorologist explains how tropical cyclones are tracked in the Bay of Bengal: Dvorak satellite technique, eyewall replacement cycles, and storm surge.',
-    h1: 'Inside the Eye: Tracking Bay of Bengal Cyclones from Land and Sky',
-    categoryBadge: 'Severe Storm Meteorology',
-    publishedDate: '10 November 2026',
-    readTime: '9 min read',
-    breadcrumbs: [
-      { name: 'Home', url: `${HOST}/` },
-      { name: 'Insights', url: `${HOST}/insights/` },
-      { name: 'Tracking Bay of Bengal Cyclones', url: `${HOST}/insights/tracking-bay-of-bengal-cyclones/` }
-    ],
-    contentHtml: `
-      <section class="space-y-6 text-base text-[#2d3748] leading-relaxed">
-        <p class="text-lg font-serif italic text-gray-700">
-          The Bay of Bengal is one of the most prolific breeding grounds for tropical cyclones on Earth. Because of its shallow funnel-shaped northern coastline, high sea surface temperatures, and dense coastal population, cyclones striking Andhra Pradesh, Odisha, West Bengal, and Bangladesh have historically been among the deadliest natural disasters in human history.
-        </p>
-        <p>
-          During my years forecasting weather for coastal defense operations, tracking a developing depression over the warm waters of the Andaman Sea was always a test of vigilance. Here is how operational meteorologists track these immense atmospheric heat engines from birth to landfall.
-        </p>
-
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">1. The Fuel: Oceanic Thermal Energy & Low Shear</h2>
-        <p>
-          A tropical cyclone does not form out of thin air. It is a giant thermodynamic engine that converts latent heat released by condensing oceanic moisture into kinetic wind energy. For a cyclone to form, three key conditions must align:
-        </p>
-        <ul class="space-y-2 list-disc list-inside bg-gray-50 p-4 rounded-xl border border-gray-200 text-sm">
-          <li><strong>Sea Surface Temperature (SST) &gt; 28°C:</strong> Warm water provides the evaporation energy. The Bay of Bengal routinely reaches 29°C to 31°C in pre-monsoon (April–May) and post-monsoon (October–November) periods.</li>
-          <li><strong>High Ocean Heat Content (OHC):</strong> It is not enough for just the surface to be warm; warm water must extend down to 50–70 meters so that wave turbulence does not churn up cold water that would choke the storm.</li>
-          <li><strong>Low Vertical Wind Shear (&lt; 10–15 knots):</strong> If high-altitude jet streams are blowing strong in the opposite direction of surface winds, they tilt and rip apart the vertical thunderstorm chimneys before a circulation center can organize.</li>
-        </ul>
-
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">2. The Dvorak Technique: Deciphering the Eye from Satellite</h2>
-        <p>
-          When a storm is hundreds of kilometers out at sea, there are no weather stations or airplanes flying into it. Meteorologists rely on geostationary satellite imagery (like India's <strong>INSAT-3D and INSAT-3DR</strong>, stationed at 74°E and 82°E).
-        </p>
-        <p>
-          We use the <strong>Dvorak Technique</strong>, invented by American meteorologist Vernon Dvorak. By analyzing thermal infrared cloud temperatures, we measure:
-        </p>
-        <ul class="space-y-2 list-disc list-inside text-sm">
-          <li><strong>T-Numbers (T1.0 to T8.0):</strong> How tightly convective curved bands spiral around the low-pressure center.</li>
-          <li><strong>Eye Temperature vs. Eyewall Temperature:</strong> In intense cyclones (T4.5 and above), sinking air inside the eye warms it, while the surrounding eyewall clouds reach cryogenic temperatures colder than -75°C to -85°C. The sharper the temperature contrast between the warm eye and the frozen eyewall, the more powerful the storm.</li>
-        </ul>
-
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">3. Coastal Radar Interception: The Final 400 Kilometers</h2>
-        <p>
-          When the outer rainbands move within 400 km of the Indian coastline, ground Doppler weather radars (like those in Karaikal, Chennai, Machilipatnam, Visakhapatnam, Paradip, and Gopalpur) lock onto the system.
-        </p>
-        <p>
-          Radar gives us two critical data streams that satellites cannot:
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-1">
-            <h3 class="font-bold text-[#003399]">Radial Wind Velocity</h3>
-            <p class="text-sm text-gray-600">The radar measures the actual speed of raindrops moving toward or away from the antenna, allowing us to pinpoint the exact radius of maximum winds (RMW).</p>
-          </div>
-          <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-1">
-            <h3 class="font-bold text-[#003399]">Eyewall Replacement Cycles (ERC)</h3>
-            <p class="text-sm text-gray-600">In very severe storms, an outer ring of thunderstorms can choke the inner eye, temporarily weakening peak winds before the storm re-organizes and broadens its destructive wind field.</p>
-          </div>
-        </div>
-
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">4. Storm Surge: The Real Coastal Killer</h2>
-        <p>
-          Most people fear high winds during a cyclone, but historically, 90% of fatalities in the Bay of Bengal have been caused by <strong>storm surge</strong>—the abnormal rise of sea water above astronomical tides.
-        </p>
-        <p>
-          Two forces create the surge:
-        </p>
-        <ol class="space-y-2 list-decimal list-inside text-sm text-gray-700">
-          <li><strong>The Inverse Barometer Effect:</strong> The extreme low pressure at the cyclone core (often dropping below 960 hPa) pulls the ocean surface upward like a straw (roughly 1 cm rise for every 1 hPa pressure drop).</li>
-          <li><strong>Wind Stress Piling Water Onshore:</strong> Sustained 120–180 km/h winds dragging across shallow continental shelves push immense masses of ocean water directly into coastal deltas, inundating areas several kilometers inland.</li>
-        </ol>
-
-        <p class="pt-4 border-t border-gray-200 text-sm text-gray-500">
-          Authored by <strong>Seetaramjee Kethavarapu</strong>, Chief Systems Architect at Weather Spectrum. Monitor live coastal tracking on the <a href="/bay-of-bengal-cyclone-tracker/" class="text-[#003399] font-bold hover:underline">Bay of Bengal Cyclone Tracker</a>.
-        </p>
-      </section>
-    `
-  },
-
-  // ==========================================
   // 7. ARTICLE: MONSOON RAINFALL FORECASTING
   // ==========================================
   {
@@ -646,7 +550,7 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'methodology',
     title: 'Forecasting Methodology & NWP | Weather Spectrum',
-    description: 'Explore the scientific methodology behind Weather Spectrum: NOAA GFS and ECMWF IFS 0.25° numerical models, Marshall-Palmer radar reflectivity calibration, and topographic downscaling.',
+    description: 'Weather Spectrum methodology: NOAA GFS & ECMWF IFS 0.25° models, radar reflectivity calibration, and topographic downscaling across India.',
     h1: 'Weather Spectrum Meteorological Forecasting Methodology & NWP Architecture',
     categoryBadge: 'Scientific Architecture',
     publishedDate: 'November 2026',
@@ -733,7 +637,7 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'editorial-policy',
     title: 'Editorial Policy & Verification | Weather Spectrum',
-    description: 'Weather Spectrum editorial standards: strict scientific objectivity, zero storm sensationalism, IMD cyclone classification adherence, and veteran meteorologist oversight.',
+    description: 'Weather Spectrum editorial standards: scientific objectivity, zero storm sensationalism, IMD guidelines, and veteran meteorologist review.',
     h1: 'Meteorological Editorial Integrity & Scientific Standards',
     categoryBadge: 'Journalistic & Scientific Integrity',
     publishedDate: 'November 2026',
@@ -766,6 +670,11 @@ const pages: EeatPageConfig[] = [
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Veteran Meteorologist Operational Supervision</h2>
         <p>
           All algorithmic downscaling rules, weather models, threshold alerts, and radar interpretations are governed and supervised by Founder <strong>Seetaramjee Kethavarapu</strong>, a veteran Indian Air Force (IAF) Meteorologist with over 20 years of operational military aviation forecasting experience.
+        </p>
+
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">4. Corrections, Model Updates &amp; Source Attribution</h2>
+        <p>
+          Every guide and weather page clearly credits its underlying open scientific data feeds—including NOAA NCEP GFS, MET Norway Locationforecast 2.0, NASA GPM, EUMETSAT IODC, and CPCB NAQI. When a factual error, model change, or stale advisory is identified, we review it against official IMD bulletins and publish transparent corrections promptly.
         </p>
       </section>
     `
@@ -825,7 +734,7 @@ function buildFullHtml(cfg: EeatPageConfig): string {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
+        "@type": "${cfg.schemaType || 'Article'}",
         "@id": "${canonicalUrl}#article",
         "url": "${canonicalUrl}",
         "headline": "${cfg.h1}",
@@ -946,7 +855,6 @@ function buildFullHtml(cfg: EeatPageConfig): string {
           <a href="/insights/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">All Insights &amp; Articles</a>
           <a href="/insights/polar-vortex-global-weather/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Polar Vortex &amp; Global Weather</a>
           <a href="/insights/why-delhi-air-turns-toxic/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Smog Inversion</a>
-          <a href="/insights/tracking-bay-of-bengal-cyclones/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Bay of Bengal Cyclones</a>
           <a href="/insights/monsoon-rainfall-forecasting/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Monsoon Convective Rain</a>
           <a href="/methodology/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Forecasting Methodology</a>
           <a href="/data-sources/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Data Sources</a>
@@ -963,13 +871,23 @@ function buildFullHtml(cfg: EeatPageConfig): string {
           <p class="font-bold text-[#1f1f1f]">Weather Spectrum (weatherspectrum.in)</p>
           <p class="mt-0.5">Founded by Seetaramjee Kethavarapu (IAF Retd.) · Chennai, Tamil Nadu (600001)</p>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
           <a href="/about/" class="hover:underline">About</a>
           <a href="/contact/" class="hover:underline">Contact</a>
           <a href="/privacy/" class="hover:underline">Privacy Policy</a>
           <a href="/terms/" class="hover:underline">Terms of Service</a>
           <a href="/sitemap.xml" class="hover:underline">Sitemap</a>
         </div>
+      </div>
+      <div class="max-w-[1120px] mx-auto mt-4 pt-4 border-t border-gray-100 text-[11px] leading-relaxed text-[#5f6368]">
+        Open data sources:
+        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS</a> ·
+        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway</a> ·
+        <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> ·
+        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT</a> ·
+        <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> ·
+        Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
+        Covers 350+ Indian city forecasts and 97+ CPCB AQI cities.
       </div>
     </footer>
   </div>

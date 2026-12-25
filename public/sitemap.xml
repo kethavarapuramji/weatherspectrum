@@ -2,18 +2,18 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://weatherspectrum.in/sitemap-core.xml</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://weatherspectrum.in/sitemap-weather.xml</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://weatherspectrum.in/sitemap-radar.xml</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://weatherspectrum.in/sitemap-aqi.xml</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </sitemap>
 </sitemapindex>

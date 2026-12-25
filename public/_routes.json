@@ -11,7 +11,13 @@
     "/sitemap-weather.xml",
     "/sitemap-radar.xml",
     "/sitemap-aqi.xml",
-    "/llms.txt"
+    "/rss.xml",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/places.json",
+    "/favicon-48x48.png",
+    "/apple-touch-icon.png",
+    "/og-cover.png"
   ]
 }
 

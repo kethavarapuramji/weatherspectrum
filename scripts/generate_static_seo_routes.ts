@@ -387,6 +387,21 @@ function renderPageHtml({
           <a href="/contact/" class="px-4 py-2 rounded-lg bg-[#F4F5F7] text-xs font-semibold text-[#1f1f1f] hover:bg-gray-200">Contact</a>
         </div>
       </section>
+
+      <!-- Authoritative Open Data Sources & Methodology Summary -->
+      <section class="p-5 rounded-2xl bg-[#F4F5F7] border border-gray-200 space-y-2 text-xs text-[#4B5563] leading-relaxed">
+        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Verification</h2>
+        <p>
+          Forecasts and atmospheric telemetry on this page are derived from public-domain numerical models and open scientific feeds:
+          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25°</a> (6-hourly rain, wind, and pressure fields),
+          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (hourly and 10-day surface forecasts),
+          <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> &amp; <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> (satellite precipitation and cloud cover), and
+          <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> / NASA GEOS-CF v2 (hourly air quality indices).
+          For official severe weather warnings, cyclones, and disaster advisories, always cross-reference bulletins from the
+          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
+          Coverage spans 350+ Indian cities for numerical weather forecasts and 97+ cities for CPCB air quality monitoring, updated continuously in Indian Standard Time (IST).
+        </p>
+      </section>
     </main>
   </div>
 </body>
@@ -911,119 +926,6 @@ const delhiFogFaqs = [
   {
     question: "What are safe driving rules on Yamuna Expressway during dense winter fog?",
     answer: "Reduce speed below 40–50 km/h, maintain at least 6 car-lengths of following distance, use low-beam headlights and dedicated yellow fog lamps, and never use hazard flashers while driving (hazard lights should only be used when fully stopped on the hard shoulder)."
-  }
-];
-
-// 1d. Drone Weather & Wind Speed Clearance Content & FAQs
-const droneWeatherContent = `
-  <section class="space-y-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="md:col-span-1 p-6 rounded-2xl bg-[#020712] border border-cyan-500/30 text-white flex flex-col justify-between shadow-xl">
-        <div>
-          <div class="flex items-center justify-between text-xs text-cyan-400 font-semibold mb-2">
-            <span>DGCA AIRSPACE TELEMETRY</span>
-            <span class="inline-flex items-center gap-1.5 text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> CLEARANCE TOOL
-            </span>
-          </div>
-          <div class="text-lg font-bold text-white">India Drone Pilot Flight Weather Checklist</div>
-          <div class="my-4 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs">
-            <div class="flex justify-between"><span class="text-gray-400">Max Permissible Wind:</span><span class="font-semibold text-emerald-400">10–12 m/s (~36–43 km/h)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Max Legal Ceiling:</span><span class="font-semibold text-white">120m / 400ft AGL</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Rain Tolerance:</span><span class="font-semibold text-rose-400">0 mm/hr (Dry Flight Only)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Lightning Radius:</span><span class="font-semibold text-amber-300">0 Strikes within 15 km</span></div>
-          </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
-            Live pre-flight atmospheric assessment for commercial drone operators in India complying with DGCA Digital Sky parameters.
-          </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-white/10">
-          <a href="/" class="w-full block py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">Check Real-Time Radar Scanner</a>
-        </div>
-      </div>
-
-      <!-- Altitude Wind Profile Matrix -->
-      <div class="md:col-span-2 p-6 rounded-2xl bg-white border border-gray-200 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
-          <div>
-            <h3 class="text-base font-bold text-[#1f1f1f]">Altitudinal Wind Shear Profile (Above Ground Level - AGL)</h3>
-            <p class="text-xs text-[#5f6368]">Atmospheric wind velocity increases with elevation due to reduction in surface boundary friction</p>
-          </div>
-          <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">DGCA Standard</span>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm text-[#1f1f1f]">
-            <thead class="bg-[#F4F5F7] text-xs uppercase text-[#5f6368] border-b border-gray-200">
-              <tr>
-                <th class="py-2.5 px-3">Altitude (AGL)</th>
-                <th class="py-2.5 px-3">Flight Mission Type</th>
-                <th class="py-2.5 px-3">Wind Shear Factor</th>
-                <th class="py-2.5 px-3">Permissible Limit</th>
-                <th class="py-2.5 px-3">Flight Safety Status</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100 text-xs">
-              <tr>
-                <td class="py-2.5 px-3 font-bold">10m (~33 ft)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Takeoff & Landing / Micro Drones</td>
-                <td class="py-2.5 px-3">1.0x (Surface Ground Wind)</td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">&lt; 8 m/s (~28 km/h)</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Safe Ground Flight</span></td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-bold">50m (~164 ft)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Infrastructure & Solar Farm Inspection</td>
-                <td class="py-2.5 px-3">1.25x Surface Wind</td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">&lt; 10 m/s (~36 km/h)</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Cleared Flight Window</span></td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-bold">100m (~328 ft)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Topographical Survey & GIS Mapping</td>
-                <td class="py-2.5 px-3">1.42x Surface Wind</td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">&lt; 12 m/s (~43 km/h)</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">🟡 Monitor Gust Alarms</span></td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-bold">120m (400 ft)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">DGCA Maximum Legal Ceiling</td>
-                <td class="py-2.5 px-3">1.50x Surface Wind</td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">&lt; 12 m/s (~43 km/h)</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700">🔴 High Gust Risk</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Battery & Aerodynamic Performance Guide -->
-    <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
-      <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Aviation Meteorology Operational Briefing</span>
-        <span>·</span>
-        <span>UAV Operations</span>
-      </div>
-      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Density Altitude, Battery Discharge &amp; Convective Microburst Risks</h3>
-      <p class="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-        Drone flight performance in India is heavily dictated by atmospheric density and temperature extremes. In extreme summer heat (>42°C), high density altitude reduces propeller aerodynamic lift efficiency by 8–12%, demanding higher motor RPM and accelerating LiPo battery voltage sag. Conversely, during pre-monsoon squalls, convective downdrafts (microbursts) generate localized vertical wind shear exceeding 15 m/s, which can cause sudden flight controller disorientation and loss of vehicle control.
-      </p>
-    </section>
-  </section>
-`;
-
-const droneWeatherFaqs = [
-  {
-    question: "What is the maximum legal wind speed for flying a drone in India?",
-    answer: "DGCA regulations mandate operating within manufacturer limits, typically max 10–12 m/s (~36–43 km/h). Commercial operators must never fly when sustained winds or gusts exceed manufacturer thresholds or when thunderstorm warnings are active."
-  },
-  {
-    question: "Can commercial drones fly in light drizzle or rain?",
-    answer: "Unless the drone is specifically IP-rated (such as IP43 or IP55 like the DJI Matrice series), flying in any rain can cause short circuits in electronic speed controllers (ESCs), corrupt optical obstacle sensors, and cause rapid motor failure."
-  },
-  {
-    question: "How do I calculate wind speed at 120m (400ft) from ground weather data?",
-    answer: "Wind velocity increases with altitude due to diminishing ground friction. As a standard meteorological rule of thumb, wind at 120m AGL is approximately 1.4 to 1.5 times the measured surface wind at 10m height."
   }
 ];
 
@@ -1567,7 +1469,7 @@ const priorityHubs = [
   {
     route: '/radar/',
     title: 'Live India Doppler Rain Radar | Weather Spectrum',
-    description: 'Inspect real-time Doppler weather radar across India. Live calibrated rain loops, dBZ precipitation reflectivity, storm tracks, and high-resolution nowcasts for major Indian cities.',
+    description: 'Real-time Doppler weather radar across India with live rain loops, dBZ reflectivity, storm tracks, and high-resolution city nowcasts.',
     h1: 'Live Weather Radar India — Real-Time Doppler Rain Tracker',
     h2: 'Pan-India Doppler Radar Mosaics, Reflectivity Echoes (dBZ) & Severe Storm Surveillance',
     cityName: 'All-India Network',
@@ -1584,7 +1486,7 @@ const priorityHubs = [
   {
     route: '/weather/',
     title: 'India Weather & 10-Day Forecast | Weather Spectrum',
-    description: 'High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities.',
+    description: 'High-resolution India weather forecasts: 10-day rain probability, temperature, wind vectors, and CPCB AQI across 350+ cities.',
     h1: 'India Weather Forecast Today: 10-Day Regional Outlooks',
     h2: 'ECMWF & GFS Multi-Model Ensembles Downscaled for Indian Microclimates',
     cityName: 'All-India Cities',
@@ -1601,7 +1503,7 @@ const priorityHubs = [
   {
     route: '/aqi/',
     title: 'India Live AQI & PM2.5 Telemetry | Weather Spectrum',
-    description: 'Real-time CPCB Air Quality Index (AQI) monitoring across 97+ Indian cities. Live PM2.5, PM10 pollutant concentrations, health risk advisories, and winter smog tracking.',
+    description: 'Real-time CPCB Air Quality Index (AQI) across 97+ Indian cities: live PM2.5, PM10 levels, health advisories, and smog tracking.',
     h1: 'India Air Quality Index (AQI) Live: National CPCB Telemetry Grid',
     h2: 'Continuous Ambient Air Quality Monitoring (CAAQMS) PM2.5 & Health Advisories',
     cityName: 'All-India Stations',
@@ -1635,7 +1537,7 @@ const priorityHubs = [
   {
     route: '/radar-status/',
     title: 'IMD Doppler Radar Status Today | Weather Spectrum',
-    description: 'Real-time operational health & uptime status for all 37+ IMD Doppler Weather Radar (DWR) stations in India. Live composite fallback, maintenance alerts, and beam diagnostics.',
+    description: 'Live operational uptime and status for 37+ IMD Doppler Weather Radar (DWR) stations in India, with composite fallback and alerts.',
     h1: 'IMD Radar Status Today: Real-Time Network Uptime & Fallback Scanner',
     h2: 'National Doppler Weather Radar Station Operational Grid & Live Reflectivity Fallback',
     cityName: 'All-India Network',
@@ -1667,23 +1569,6 @@ const priorityHubs = [
     faqs: delhiFogFaqs
   },
   {
-    route: '/drone-weather/',
-    title: 'India Drone Weather & Wind Check | Weather Spectrum',
-    description: 'Real-time commercial drone flight weather clearance tool for India. Check ground wind speed, gusts at 50m/100m AGL, thunderstorm proximity, and DGCA permissible limits.',
-    h1: 'India Drone Pilot Weather Clearance & Wind Limits Checker',
-    h2: 'DGCA Permissible Wind Speeds, High-Altitude Gusts (AGL) & Pre-Flight Checklist',
-    cityName: 'Pan-India Drone Airspace',
-    stateName: 'DGCA Red/Yellow/Green Zones',
-    lat: 20.5937,
-    lon: 78.9629,
-    schemaType: 'WebApplication',
-    breadcrumbs: [
-      { name: 'Drone Flight Weather Clearance', url: `${HOST}/drone-weather/` }
-    ],
-    extraContent: droneWeatherContent,
-    faqs: droneWeatherFaqs
-  },
-  {
     route: '/waterlogging-risk/',
     title: 'Metro Waterlogging & Flood Risk | Weather Spectrum',
     description: 'Real-time 3-hour commuter waterlogging and urban flash flood risk index for Bengaluru, Mumbai, Gurgaon, Chennai, and Hyderabad arterial transit chokepoints.',
@@ -1713,7 +1598,8 @@ const priorityHubs = [
     schemaType: 'WebPage',
     breadcrumbs: [
       { name: 'Privacy Policy', url: `${HOST}/privacy/` }
-    ]
+    ],
+    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">If you have questions about how Weather Spectrum handles browser-side preferences, geolocation requests, or server logs, please reach out through our <a href="/contact/" class="text-[#003399] underline">Contact page</a>. We review and update this policy whenever platform capabilities or applicable Indian data protection standards evolve.</p>'
   },
   {
     route: '/terms/',
@@ -1728,7 +1614,8 @@ const priorityHubs = [
     schemaType: 'WebPage',
     breadcrumbs: [
       { name: 'Terms of Service', url: `${HOST}/terms/` }
-    ]
+    ],
+    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">By continuing to use Weather Spectrum, you acknowledge that numerical weather forecasts and satellite layers carry inherent uncertainty. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p>'
   }
 ];
 

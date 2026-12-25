@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { defineConfig, Plugin } from 'vite';
@@ -17,6 +18,45 @@ const LOCAL_CF_ENDPOINTS: Record<string, string> = {
 function attachLocalApiMiddlewares(server: any) {
   server.middlewares.use(async (req: any, res: any, next: any) => {
     const urlPath = (req.url || '').split('?')[0];
+    if (urlPath.startsWith('/assets/')) {
+      const assetPath = path.resolve(__dirname, 'dist', urlPath.replace(/^\/+/, ''));
+      if (fs.existsSync(assetPath) && fs.statSync(assetPath).isFile()) {
+        const ext = path.extname(assetPath).toLowerCase();
+        const mime = ext === '.css' ? 'text/css; charset=utf-8' : ext === '.js' ? 'application/javascript; charset=utf-8' : 'application/octet-stream';
+        res.statusCode = 200;
+        res.setHeader('Content-Type', mime);
+        res.end(fs.readFileSync(assetPath));
+        return;
+      }
+    }
+    const cleanPath = urlPath.replace(/\/+$/, '');
+    const staticPrefixes = [
+      '/weathermap',
+      '/insights',
+      '/about',
+      '/contact',
+      '/methodology',
+      '/data-sources',
+      '/editorial-policy',
+      '/privacy',
+      '/terms',
+      '/bay-of-bengal-cyclone-tracker',
+      '/delhi-fog',
+      '/waterlogging-risk',
+      '/radar-status',
+    ];
+    if (staticPrefixes.some((p) => cleanPath === p || cleanPath.startsWith(`${p}/`))) {
+      const rel = cleanPath.replace(/^\/+/, '');
+      const distHtml = path.resolve(__dirname, 'dist', rel, 'index.html');
+      const publicHtml = path.resolve(__dirname, 'public', rel, 'index.html');
+      const staticHtml = fs.existsSync(distHtml) ? distHtml : publicHtml;
+      if (fs.existsSync(staticHtml)) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(fs.readFileSync(staticHtml, 'utf-8'));
+        return;
+      }
+    }
     const fnFile = LOCAL_CF_ENDPOINTS[urlPath];
     if (!fnFile) return next();
 

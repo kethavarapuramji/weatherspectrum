@@ -4,6 +4,7 @@ import datetime
 import io
 import json
 import os
+import re
 import tempfile
 import time
 import boto3
@@ -253,6 +254,62 @@ def get_r2_client():
     )
 
 
+def load_top_cities(limit: int = 100) -> list[dict]:
+    cities_ts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "data", "cities.ts")
+    if not os.path.exists(cities_ts):
+        return []
+    with open(cities_ts, "r", encoding="utf-8") as f:
+        text = f.read()
+    pattern = re.compile(
+        r'\{\s*name:\s*"([^"]+)",\s*state:\s*"([^"]*)",\s*lat:\s*([-0-9.]+),\s*lon:\s*([-0-9.]+)\s*\}'
+    )
+    cities = []
+    seen = set()
+    for name, state, lat_s, lon_s in pattern.findall(text):
+        cid = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        if cid in seen or cid in ("india", "all-india"):
+            continue
+        seen.add(cid)
+        cities.append({
+            "id": cid,
+            "name": name,
+            "state": state or "India",
+            "lat": float(lat_s),
+            "lon": float(lon_s),
+        })
+        if len(cities) >= limit:
+            break
+    return cities
+
+
+def build_india_summary(cities, lats, lons, t0, rh0, w0, prate1, cycle_str: str, updated_at: str) -> dict:
+    items = []
+    for c in cities:
+        i = min(range(len(lats)), key=lambda k: abs(lats[k] - c["lat"]))
+        j = min(range(len(lons)), key=lambda k: abs(lons[k] - c["lon"]))
+        rain_mm_h = round(float(prate1[i, j]) * 3600.0, 2) if prate1 is not None else 0.0
+        items.append({
+            "id": c["id"],
+            "name": c["name"],
+            "state": c["state"],
+            "lat": round(c["lat"], 4),
+            "lon": round(c["lon"], 4),
+            "t": round(float(t0[i, j]), 1),
+            "rh": round(float(rh0[i, j]), 0),
+            "w": round(float(w0[i, j]), 1),
+            "rain_mm_h": rain_mm_h,
+            "rain": rain_mm_h >= 0.1,
+            "aqi": None,  # Populated separately from NASA GEOS-CF v2 (never synthetic)
+        })
+    return {
+        "source": "NOAA-GFS-0.25",
+        "cycle": cycle_str,
+        "updatedAt": updated_at,
+        "count": len(items),
+        "cities": items,
+    }
+
+
 def main():
     date_str, cycle = find_latest_gfs_cycle()
     cycle_dt = datetime.datetime.strptime(f"{date_str}{cycle}", "%Y%m%d%H").replace(tzinfo=datetime.timezone.utc)
@@ -425,13 +482,31 @@ def main():
         for _ in pool.map(_upload_tile, tiles.items()):
             pass
 
+    updated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    top_cities = load_top_cities(100)
+    summary_bytes = b""
+    if top_cities:
+        prate1 = hourly_steps[1][3] if 1 in hourly_steps else None
+        summary = build_india_summary(
+            top_cities, lats, lons, t0, rh0, w0, prate1, f"{date_str}_{cycle}Z", updated_at
+        )
+        summary_bytes = json.dumps(summary, separators=(",", ":")).encode("utf-8")
+        r2.put_object(
+            Bucket=bucket,
+            Key="india-summary.json",
+            Body=summary_bytes,
+            ContentType="application/json",
+            CacheControl="public, max-age=300, s-maxage=1800",
+        )
+
     manifest = {
         "source": "NOAA-GFS-0.25",
         "cycle": f"{date_str}_{cycle}Z",
         "bounds": {"south": LAT_MIN, "north": LAT_MAX, "west": LON_MIN, "east": LON_MAX},
         "rows": len(lats),
         "cols": len(lons),
-        "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "summaryCities": len(top_cities),
+        "updatedAt": updated_at,
     }
     r2.put_object(
         Bucket=bucket,
@@ -441,7 +516,7 @@ def main():
         CacheControl="public, max-age=300, s-maxage=1800",
     )
 
-    print(f"Uploaded radar.png + {len(tiles)} tiles + manifest.json to R2 bucket '{bucket}'")
+    print(f"Uploaded radar.png + {len(tiles)} tiles + india-summary.json ({len(summary_bytes)} B, {len(top_cities)} cities) + manifest.json to R2 bucket '{bucket}'")
 
 
 if __name__ == "__main__":

@@ -5,63 +5,58 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://radar-data.weatherspectrum.in https://view.eumetsat.int https://weatherspectrum.in; connect-src 'self' https://radar-data.weatherspectrum.in https://api.bigdatacloud.net https://earthquake.usgs.gov https://firms.modaps.eosdis.nasa.gov https://view.eumetsat.int https://weatherspectrum.in; frame-src 'self'; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://radar-data.weatherspectrum.in https://view.eumetsat.int https://weatherspectrum.in; connect-src 'self' https://radar-data.weatherspectrum.in https://api.bigdatacloud.net https://earthquake.usgs.gov https://firms.modaps.eosdis.nasa.gov https://view.eumetsat.int https://weatherspectrum.in; frame-src 'self'; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
 
-# HTML Documents: Zero stale edge & browser cache to guarantee immediate pre-rendered shell delivery
+# HTML Documents: Short browser cache + edge cache with stale-while-revalidate for low TTFB
 /
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /index.html
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /*.html
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /weather/*
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /radar/*
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /aqi/*
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /radar-status/
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /delhi-fog/
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-
-/drone-weather/
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /waterlogging-risk/
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 /bay-of-bengal-cyclone-tracker/
-  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
 # API and Function endpoints - Disallow Search Indexation
 /api/*
@@ -99,3 +94,17 @@
 /robots.txt
   Cache-Control: public, max-age=3600, s-maxage=3600
   Content-Type: text/plain; charset=utf-8
+
+# Static Icons, Social Cover & Basemap JSON
+/weathermap/ne-india-base.json
+  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800
+  Content-Type: application/json; charset=utf-8
+/places.json
+  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800
+  Content-Type: application/json; charset=utf-8
+/favicon-48x48.png
+  Cache-Control: public, max-age=604800, s-maxage=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, s-maxage=604800
+/og-cover.png
+  Cache-Control: public, max-age=604800, s-maxage=604800

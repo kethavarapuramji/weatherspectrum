@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
+        "@type": "ContactPage",
         "@id": "https://weatherspectrum.in/contact/#article",
         "url": "https://weatherspectrum.in/contact/",
         "headline": "Contact Weather Spectrum Operations",
@@ -193,6 +193,10 @@
             </ul>
           </div>
         </div>
+
+        <p class="text-sm text-gray-700 leading-relaxed">
+          <strong>Reporting a Forecast or Station Discrepancy?</strong> Please include the city name, the page URL (weather, radar, or AQI), the observation time in IST, and your browser or device details. This helps us cross-check against NOAA GFS, MET Norway, NASA GPM, EUMETSAT, and CPCB feeds and fix issues faster.
+        </p>
       </section>
     
       </article>
@@ -223,7 +227,6 @@
           <a href="/insights/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">All Insights &amp; Articles</a>
           <a href="/insights/polar-vortex-global-weather/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Polar Vortex &amp; Global Weather</a>
           <a href="/insights/why-delhi-air-turns-toxic/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Smog Inversion</a>
-          <a href="/insights/tracking-bay-of-bengal-cyclones/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Bay of Bengal Cyclones</a>
           <a href="/insights/monsoon-rainfall-forecasting/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Monsoon Convective Rain</a>
           <a href="/methodology/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Forecasting Methodology</a>
           <a href="/data-sources/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Data Sources</a>
@@ -240,13 +243,23 @@
           <p class="font-bold text-[#1f1f1f]">Weather Spectrum (weatherspectrum.in)</p>
           <p class="mt-0.5">Founded by Seetaramjee Kethavarapu (IAF Retd.) · Chennai, Tamil Nadu (600001)</p>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
           <a href="/about/" class="hover:underline">About</a>
           <a href="/contact/" class="hover:underline">Contact</a>
           <a href="/privacy/" class="hover:underline">Privacy Policy</a>
           <a href="/terms/" class="hover:underline">Terms of Service</a>
           <a href="/sitemap.xml" class="hover:underline">Sitemap</a>
         </div>
+      </div>
+      <div class="max-w-[1120px] mx-auto mt-4 pt-4 border-t border-gray-100 text-[11px] leading-relaxed text-[#5f6368]">
+        Open data sources:
+        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS</a> ·
+        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway</a> ·
+        <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> ·
+        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT</a> ·
+        <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> ·
+        Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
+        Covers 350+ Indian city forecasts and 97+ CPCB AQI cities.
       </div>
     </footer>
   </div>
