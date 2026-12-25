@@ -85,12 +85,6 @@
 /sitemap-weather.xml
   Cache-Control: public, max-age=3600, s-maxage=3600
   Content-Type: application/xml; charset=utf-8
-/sitemap-radar.xml
-  Cache-Control: public, max-age=3600, s-maxage=3600
-  Content-Type: application/xml; charset=utf-8
-/sitemap-aqi.xml
-  Cache-Control: public, max-age=3600, s-maxage=3600
-  Content-Type: application/xml; charset=utf-8
 /robots.txt
   Cache-Control: public, max-age=3600, s-maxage=3600
   Content-Type: text/plain; charset=utf-8

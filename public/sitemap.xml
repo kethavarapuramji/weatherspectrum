@@ -8,12 +8,4 @@
     <loc>https://weatherspectrum.in/sitemap-weather.xml</loc>
     <lastmod>2026-12-25</lastmod>
   </sitemap>
-  <sitemap>
-    <loc>https://weatherspectrum.in/sitemap-radar.xml</loc>
-    <lastmod>2026-12-25</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://weatherspectrum.in/sitemap-aqi.xml</loc>
-    <lastmod>2026-12-25</lastmod>
-  </sitemap>
 </sitemapindex>

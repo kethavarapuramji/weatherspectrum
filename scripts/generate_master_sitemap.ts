@@ -47,24 +47,18 @@ const aqiUrls: string[] = [];
 
 CITIES.filter(c => c.id !== 'india' && c.id !== 'all-india').forEach(c => {
   weatherUrls.push(`${HOST}/weather/${c.id}/`);
-  radarUrls.push(`${HOST}/radar/${c.id}/`);
-  aqiUrls.push(`${HOST}/aqi/${c.id}/`);
 });
 
 const publicDir = path.join(process.cwd(), 'public');
 
-// Write Child Sitemaps
+// Write Child Sitemaps (Single-Shell: unified /weather/{city}/ canonical URLs only)
 fs.writeFileSync(path.join(publicDir, 'sitemap-core.xml'), buildUrlSetXml(coreUrls).trim() + '\n', 'utf-8');
 fs.writeFileSync(path.join(publicDir, 'sitemap-weather.xml'), buildUrlSetXml(weatherUrls).trim() + '\n', 'utf-8');
-fs.writeFileSync(path.join(publicDir, 'sitemap-radar.xml'), buildUrlSetXml(radarUrls).trim() + '\n', 'utf-8');
-fs.writeFileSync(path.join(publicDir, 'sitemap-aqi.xml'), buildUrlSetXml(aqiUrls).trim() + '\n', 'utf-8');
 
 // Build Parent Sitemap Index
 const childSitemaps = [
   `${HOST}/sitemap-core.xml`,
-  `${HOST}/sitemap-weather.xml`,
-  `${HOST}/sitemap-radar.xml`,
-  `${HOST}/sitemap-aqi.xml`
+  `${HOST}/sitemap-weather.xml`
 ];
 
 const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -79,9 +73,7 @@ ${childSitemaps.map(loc => `  <sitemap>
 // Single master index: sitemap.xml only (sitemap_index.xml is 404'd by middleware)
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapIndexXml.trim() + '\n', 'utf-8');
 
-console.log(`✅ Generated modular sitemap architecture:`);
+console.log(`✅ Generated modular sitemap architecture (single-shell mode):`);
 console.log(`   - sitemap-core.xml (${coreUrls.length} URLs)`);
 console.log(`   - sitemap-weather.xml (${weatherUrls.length} URLs)`);
-console.log(`   - sitemap-radar.xml (${radarUrls.length} URLs)`);
-console.log(`   - sitemap-aqi.xml (${aqiUrls.length} URLs)`);
 console.log(`   - sitemap.xml (Master Index)`);

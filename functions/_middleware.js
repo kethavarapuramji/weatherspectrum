@@ -190,7 +190,7 @@ export async function onRequest(context) {
   if (dopplerRadarMatch) {
     const rawSlug = dopplerRadarMatch[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     const slug = CITY_ALIASES[rawSlug] || rawSlug;
-    return Response.redirect(`https://weatherspectrum.in/radar/${slug}/`, 301);
+    return Response.redirect(`https://weatherspectrum.in/weather/${slug}/?tab=radar`, 301);
   }
   const reverseRadarMatch = url.pathname.match(/^\/radar-([a-z0-9-]+)(?:\.html)?\/?$/i);
   if (reverseRadarMatch) {
@@ -198,7 +198,7 @@ export async function onRequest(context) {
     if (raw !== 'status' && raw !== 'scanner') {
       const slug = CITY_ALIASES[raw] || raw;
       if (VALID_CITY_SLUGS.has(slug)) {
-        return Response.redirect(`https://weatherspectrum.in/radar/${slug}/`, 301);
+        return Response.redirect(`https://weatherspectrum.in/weather/${slug}/?tab=radar`, 301);
       }
     }
   }
@@ -206,7 +206,7 @@ export async function onRequest(context) {
   if (cpcbAqiMatch) {
     const rawSlug = cpcbAqiMatch[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     const slug = CITY_ALIASES[rawSlug] || rawSlug;
-    return Response.redirect(`https://weatherspectrum.in/aqi/${slug}/`, 301);
+    return Response.redirect(`https://weatherspectrum.in/weather/${slug}/?tab=aqi`, 301);
   }
 
   // Sanitize, normalize aliases, and validate city slugs across /weather/, /radar/, /aqi/
@@ -234,6 +234,11 @@ export async function onRequest(context) {
 
     if (rawCity !== canonicalSlug || (section === 'weather' && subRoute === 'today')) {
       return Response.redirect(`https://weatherspectrum.in/${section}/${canonicalSlug}/`, 301);
+    }
+
+    // Hybrid Single-Shell: consolidate /radar/{city}/ and /aqi/{city}/ into unified /weather/{city}/
+    if (section === 'radar' || section === 'aqi') {
+      return Response.redirect(`https://weatherspectrum.in/weather/${canonicalSlug}/?tab=${section}`, 301);
     }
   }
 

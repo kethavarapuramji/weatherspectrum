@@ -113,18 +113,20 @@ function parseInitialRoute(): {
     const sub = (weatherMatch[2] || '').toLowerCase();
 
     const city = CITIES.find((c) => c.id === slug || c.name.toLowerCase() === slug.replace(/-/g, ' '));
+    const qTab = (searchParams.get('tab') || '').toLowerCase();
+    const initialSection: NavSection = qTab === 'radar' ? 'radar' : qTab === 'aqi' ? 'aqi' : 'forecasts';
     const tab: ForecastSubTab = sub === 'hourly' ? 'hourly' : (sub === '10-day' || sub === 'tenday') ? 'tenday' : sub === 'monthly' ? 'monthly' : 'today';
     if (!city) {
       const name = slug.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
       return {
         city: { id: slug, name, state: 'Unknown Station', lat: NaN, lon: NaN, region: 'Central', isCustomLocation: true },
-        section: 'forecasts',
+        section: initialSection,
         tab,
         compliance: null,
         isInvalidCity: true,
       };
     }
-    return { city, section: 'forecasts', tab, compliance: null, isInvalidCity: false };
+    return { city, section: initialSection, tab, compliance: null, isInvalidCity: false };
   }
 
   // Matches /radar/city-slug

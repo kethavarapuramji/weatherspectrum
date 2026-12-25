@@ -9,8 +9,6 @@ http://weatherspectrum.in/* https://weatherspectrum.in/:splat 301!
 /sitemap.xml /sitemap.xml 200
 /sitemap-core.xml /sitemap-core.xml 200
 /sitemap-weather.xml /sitemap-weather.xml 200
-/sitemap-radar.xml /sitemap-radar.xml 200
-/sitemap-aqi.xml /sitemap-aqi.xml 200
 /rss.xml /rss.xml 200
 /89f2a71bc9d44e5fa2901c87e45b3a12.txt /89f2a71bc9d44e5fa2901c87e45b3a12.txt 200
 # Legacy Special Tracker 301 Permanent Redirects
