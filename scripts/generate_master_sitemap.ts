@@ -38,6 +38,7 @@ const coreUrls: string[] = [
   `${HOST}/privacy/`,
   `${HOST}/terms/`,
   `${HOST}/verification/`,
+  `${HOST}/b2b-api/`,
   `${HOST}/weathermap/`
 ];
 
