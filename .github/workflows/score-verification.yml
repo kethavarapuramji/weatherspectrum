@@ -31,4 +31,5 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: weatherspectrumradar
+          B2B_R2_BUCKET: ${{ vars.B2B_R2_BUCKET || '' }}
         run: python scripts/score_verification.py

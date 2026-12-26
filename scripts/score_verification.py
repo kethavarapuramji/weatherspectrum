@@ -316,13 +316,14 @@ def score_dataset(metar_index: dict[str, tuple[list[int], list[dict]]], gfs_payl
 def main():
     r2 = _get_r2()
     bucket = os.environ.get("R2_BUCKET", "weatherspectrumradar")
+    b2b_bucket = os.environ.get("B2B_R2_BUCKET") or bucket
     now = datetime.datetime.now(datetime.timezone.utc)
     cutoff_date = now.date() - datetime.timedelta(days=WINDOW_DAYS)
 
-    metar_keys = _list_recent_keys(r2, bucket, "archive/metar/", cutoff_date)
-    gfs_keys = _list_recent_keys(r2, bucket, "archive/gfs/", cutoff_date)
-    ecmwf_keys = _list_recent_keys(r2, bucket, "archive/ecmwf/", cutoff_date)
-    print(f"Found archives (last {WINDOW_DAYS}d): metar={len(metar_keys)} gfs={len(gfs_keys)} ecmwf={len(ecmwf_keys)}")
+    metar_keys = _list_recent_keys(r2, b2b_bucket, "archive/metar/", cutoff_date)
+    gfs_keys = _list_recent_keys(r2, b2b_bucket, "archive/gfs/", cutoff_date)
+    ecmwf_keys = _list_recent_keys(r2, b2b_bucket, "archive/ecmwf/", cutoff_date)
+    print(f"Found archives in {b2b_bucket} (last {WINDOW_DAYS}d): metar={len(metar_keys)} gfs={len(gfs_keys)} ecmwf={len(ecmwf_keys)}")
 
     if not metar_keys:
         print("Warning: zero archived METAR snapshots found; aborting without overwriting verification/latest.json")
@@ -330,7 +331,7 @@ def main():
 
     metar_dedup: dict[str, dict[int, dict]] = {}
     for key in metar_keys:
-        doc = _get_json(r2, bucket, key)
+        doc = _get_json(r2, b2b_bucket, key)
         if not doc:
             continue
         for item in doc.get("stations", []):
@@ -351,8 +352,8 @@ def main():
         unique_obs += len(eps)
         metar_index[icao] = (eps, [by_ep[e] for e in eps])
 
-    gfs_payloads = [d for d in (_get_json(r2, bucket, k) for k in gfs_keys) if d]
-    ecmwf_payloads = [d for d in (_get_json(r2, bucket, k) for k in ecmwf_keys) if d]
+    gfs_payloads = [d for d in (_get_json(r2, b2b_bucket, k) for k in gfs_keys) if d]
+    ecmwf_payloads = [d for d in (_get_json(r2, b2b_bucket, k) for k in ecmwf_keys) if d]
 
     scored = score_dataset(metar_index, gfs_payloads, ecmwf_payloads)
     result = {
@@ -392,7 +393,7 @@ def main():
     )
     daily_key = f"archive/verification/{now:%Y/%m/%d}.json"
     r2.put_object(
-        Bucket=bucket,
+        Bucket=b2b_bucket,
         Key=daily_key,
         Body=body,
         ContentType="application/json",

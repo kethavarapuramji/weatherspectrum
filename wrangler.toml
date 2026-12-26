@@ -1,0 +1,12 @@
+name = "weatherspectrum"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "B2B_R2"
+bucket_name = "weatherspectrum-b2b"
+
+[[d1_databases]]
+binding = "AUTH_DB"
+database_name = "weatherspectrum-auth"
+database_id = "72662cc1-6056-4d85-b41a-7ab5202b5561"

@@ -1022,15 +1022,36 @@ def main():
                         "p_sum": round(sum(precips), 2),
                     })
             tiles.setdefault(tile_key, {})[cell_key] = {
-                "live": _format_live(step0, i, j),
-                "hourly_24h": _format_hourly(hourly_steps, i, j),
-                "daily_16d": _format_daily(daily_buckets, spread_buckets, i, j, si, sj),
+                "live": {"t": round(float(t0[i, j]), 1), "rh": round(float(rh0[i, j]), 0), "w": round(float(w0[i, j]), 1)},
+                "hourly_24h": [
+                    {
+                        "fhr": h,
+                        "t": round(float(hourly_steps[h][0][i, j]), 1),
+                        "rh": round(float(hourly_steps[h][1][i, j]), 0),
+                        "w": round(float(hourly_steps[h][2][i, j]), 1),
+                        "p": round(float(hourly_steps[h][3][i, j]) * 3600, 2),
+                    }
+                    for h in range(1, 25)
+                    if h in hourly_steps
+                ],
+                "daily_16d": [
+                    {
+                        "date": day_key,
+                        "t_min": round(min(float(s[0][i, j]) for s in daily_buckets[day_key]), 1),
+                        "t_max": round(max(float(s[0][i, j]) for s in daily_buckets[day_key]), 1),
+                        "rh_avg": round(sum(float(s[1][i, j]) for s in daily_buckets[day_key]) / len(daily_buckets[day_key]), 0),
+                        "w_max": round(max(float(s[2][i, j]) for s in daily_buckets[day_key]), 1),
+                        "p_sum": round(sum(float(s[3][i, j]) * 21600 for s in daily_buckets[day_key]), 2),
+                    }
+                    for day_key in sorted(daily_buckets.keys())
+                ],
                 "monthly_30d": monthly,
             }
 
-    # 5. Upload PNGs + tiles concurrently with CacheControl, then upload manifest.json LAST
+    # 5. Upload public PNGs + consumer-only tiles to R2_BUCKET; write B2B/archive payloads to B2B_R2_BUCKET when set
     r2 = get_r2_client()
     bucket = os.environ["R2_BUCKET"]
+    b2b_bucket = os.environ.get("B2B_R2_BUCKET") or bucket
     meta = {"source": "NOAA-GFS-0.25", "cycle": f"{date_str}_{cycle}Z"}
 
     r2.put_object(
@@ -1098,13 +1119,20 @@ def main():
             archive_key = f"archive/gfs/{cycle_dt:%Y/%m/%d}/{date_str}_{cycle}Z_airports.json"
             archive_bytes = json.dumps(archive, separators=(",", ":")).encode("utf-8")
             r2.put_object(
-                Bucket=bucket,
+                Bucket=b2b_bucket,
                 Key=archive_key,
                 Body=archive_bytes,
                 ContentType="application/json",
                 CacheControl="public, max-age=86400, immutable",
             )
-            archive_info = f"{archive_key} ({len(archive_bytes)} B, {archive['count']} airports)"
+            r2.put_object(
+                Bucket=b2b_bucket,
+                Key="b2b/gfs/latest_airports.json",
+                Body=archive_bytes,
+                ContentType="application/json",
+                CacheControl="private, max-age=300",
+            )
+            archive_info = f"{archive_key} + b2b/gfs/latest_airports.json ({len(archive_bytes)} B, {archive['count']} airports -> {b2b_bucket})"
             print(f"Archived GFS airport snapshot: {archive_info}")
         else:
             print("Warning: GFS airport archive skipped (no active Indian ICAO stations returned)")
@@ -1138,21 +1166,21 @@ def main():
                 ecmwf_cycle_str = f"{ec_date}_{ec_hr}Z"
                 ec_bytes = json.dumps(ec_payload, separators=(",", ":")).encode("utf-8")
                 r2.put_object(
-                    Bucket=bucket,
+                    Bucket=b2b_bucket,
                     Key="ecmwf/v1/airports.json",
                     Body=ec_bytes,
                     ContentType="application/json",
-                    CacheControl="public, max-age=1800, s-maxage=3600",
+                    CacheControl="private, max-age=300",
                 )
                 ec_arch_key = f"archive/ecmwf/{ec_dt:%Y/%m/%d}/{ecmwf_cycle_str}_airports.json"
                 r2.put_object(
-                    Bucket=bucket,
+                    Bucket=b2b_bucket,
                     Key=ec_arch_key,
                     Body=ec_bytes,
                     ContentType="application/json",
                     CacheControl="public, max-age=86400, immutable",
                 )
-                print(f"Uploaded ECMWF {ecmwf_cycle_str}: {len(ec_steps)} steps, {ec_payload['count']} airports ({len(ec_bytes)} B) -> ecmwf/v1/airports.json + {ec_arch_key}")
+                print(f"Uploaded ECMWF {ecmwf_cycle_str}: {len(ec_steps)} steps, {ec_payload['count']} airports ({len(ec_bytes)} B) -> {b2b_bucket}: ecmwf/v1/airports.json + {ec_arch_key}")
             else:
                 print("Warning: ECMWF Open Data payload empty; skipped")
         else:
