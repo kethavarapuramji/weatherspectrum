@@ -10,6 +10,178 @@
  */
 
 const TOKEN_RE = /^(ws_live_[0-9a-f]{8})_([A-Za-z0-9_-]{20,})$/;
+const Z90 = 1.28155; // Gaussian 10th/90th percentile multiplier (mean +/- 1.28155 * sigma)
+const IST_OFFSET_MS = 19800 * 1000;
+
+function parseCycleMs(cycleStr) {
+  const m = String(cycleStr || '').match(/^(\d{4})(\d{2})(\d{2})_(\d{2})Z$/i);
+  if (!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), 0, 0);
+}
+
+function toIstBlockInfo(validMs) {
+  const ist = new Date(validMs + IST_OFFSET_MS);
+  const ymd = ist.toISOString().slice(0, 10);
+  const hh = ist.getUTCHours();
+  const mm = ist.getUTCMinutes();
+  return {
+    validUtc: new Date(validMs).toISOString(),
+    validIst: `${ymd} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+    istBlock: Math.floor((hh * 60 + mm) / 15) + 1,
+  };
+}
+
+function roundOrNull(v, nd = 2) {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+  const f = 10 ** nd;
+  return Math.round(v * f) / f;
+}
+
+function lerpKey(a, b, key, frac, nd = 2) {
+  const va = a?.[key];
+  const vb = b?.[key];
+  if (typeof va !== 'number' || !Number.isFinite(va)) return null;
+  if (typeof vb !== 'number' || !Number.isFinite(vb)) return null;
+  return roundOrNull(va + (vb - va) * frac, nd);
+}
+
+function interpBracket(points, fhr) {
+  if (!points.length) return null;
+  if (fhr < points[0].fhr || fhr > points[points.length - 1].fhr) return null;
+  for (let i = 0; i < points.length; i++) {
+    if (points[i].fhr === fhr) return { a: points[i], b: points[i], frac: 0 };
+    if (i + 1 < points.length && points[i].fhr < fhr && fhr < points[i + 1].fhr) {
+      const a = points[i];
+      const b = points[i + 1];
+      return { a, b, frac: (fhr - a.fhr) / (b.fhr - a.fhr) };
+    }
+  }
+  return null;
+}
+
+function makeBand(val, spr, nonNeg = false, zeroAtNight = false, nd = 2) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return { p10: null, p50: null, p90: null };
+  if (zeroAtNight && val === 0) return { p10: 0, p50: 0, p90: 0 };
+  if (typeof spr !== 'number' || !Number.isFinite(spr)) return { p10: null, p50: roundOrNull(val, nd), p90: null };
+  const lo = nonNeg ? Math.max(0, val - Z90 * spr) : val - Z90 * spr;
+  const hi = nonNeg ? Math.max(0, val + Z90 * spr) : val + Z90 * spr;
+  return { p10: roundOrNull(lo, nd), p50: roundOrNull(val, nd), p90: roundOrNull(hi, nd) };
+}
+
+function buildGfs15m(payload) {
+  const baseMs = parseCycleMs(payload?.cycle);
+  if (baseMs === null || !Array.isArray(payload?.stations)) return payload;
+  const stations = payload.stations.map((st) => {
+    const pts = [];
+    if (st.live && typeof st.live === 'object') pts.push({ fhr: 0, p: null, dswrf: null, ...st.live });
+    for (const h of st.hourly_24h || []) {
+      if (typeof h?.fhr === 'number') pts.push(h);
+    }
+    pts.sort((x, y) => x.fhr - y.fhr);
+    const sprByDate = new Map();
+    for (const d of st.daily_16d || []) {
+      if (d?.date) sprByDate.set(d.date, d);
+    }
+    const blocks = [];
+    for (let q = 0; q < 96; q++) {
+      const fhr = q * 0.25;
+      const br = interpBracket(pts, fhr);
+      const validMs = baseMs + fhr * 3600 * 1000;
+      const stamp = toIstBlockInfo(validMs);
+      const spr = sprByDate.get(stamp.validUtc.slice(0, 10)) || null;
+      const t = br ? lerpKey(br.a, br.b, 't', br.frac, 1) : null;
+      const w = br ? lerpKey(br.a, br.b, 'w', br.frac, 1) : null;
+      const dswrf = br ? lerpKey(br.a, br.b, 'dswrf', br.frac, 1) : null;
+      blocks.push({
+        ...stamp,
+        fhr,
+        t,
+        rh: br ? lerpKey(br.a, br.b, 'rh', br.frac, 0) : null,
+        w,
+        w80: br ? lerpKey(br.a, br.b, 'w80', br.frac, 1) : null,
+        w100: br ? lerpKey(br.a, br.b, 'w100', br.frac, 1) : null,
+        gust: br ? lerpKey(br.a, br.b, 'gust', br.frac, 1) : null,
+        prmsl: br ? lerpKey(br.a, br.b, 'prmsl', br.frac, 1) : null,
+        vis_km: br ? lerpKey(br.a, br.b, 'vis_km', br.frac, 2) : null,
+        p_mm_h: br ? lerpKey(br.a, br.b, 'p', br.frac, 2) : null,
+        dswrf,
+        t_band: makeBand(t, spr?.t_spr, false, false, 1),
+        w_band: makeBand(w, spr?.w_spr, true, false, 1),
+        dswrf_band: makeBand(dswrf, spr?.dswrf_spr, true, true, 1),
+      });
+    }
+    return {
+      icaoId: st.icaoId,
+      lat: st.lat,
+      lon: st.lon,
+      gridLat: st.gridLat,
+      gridLon: st.gridLon,
+      blocks_15m: blocks,
+    };
+  });
+  return {
+    source: payload.source,
+    license: payload.license,
+    cycle: payload.cycle,
+    updatedAt: payload.updatedAt,
+    interval: '15m',
+    count: stations.length,
+    ...(payload.nearest ? { nearest: payload.nearest } : {}),
+    stations,
+  };
+}
+
+function buildEcmwf15m(payload) {
+  const baseMs = parseCycleMs(payload?.cycle);
+  if (baseMs === null || !Array.isArray(payload?.stations)) return payload;
+  const stations = payload.stations.map((st) => {
+    const raw = (st.steps || []).filter((s) => typeof s?.fhr === 'number').sort((x, y) => x.fhr - y.fhr);
+    const pts = raw.map((s, idx) => {
+      const prev = idx > 0 ? raw[idx - 1] : null;
+      const dtH = prev ? s.fhr - prev.fhr : 0;
+      const pRate = prev && dtH > 0 && typeof s.p_mm === 'number' ? roundOrNull(s.p_mm / dtH, 2) : null;
+      return { ...s, p_mm_h: pRate };
+    });
+    const blocks = [];
+    for (let q = 0; q < 96; q++) {
+      const fhr = q * 0.25;
+      const br = interpBracket(pts, fhr);
+      const validMs = baseMs + fhr * 3600 * 1000;
+      const stamp = toIstBlockInfo(validMs);
+      blocks.push({
+        ...stamp,
+        fhr,
+        t: br ? lerpKey(br.a, br.b, 't', br.frac, 1) : null,
+        rh: br ? lerpKey(br.a, br.b, 'rh', br.frac, 0) : null,
+        w: br ? lerpKey(br.a, br.b, 'w', br.frac, 1) : null,
+        w100: br ? lerpKey(br.a, br.b, 'w100', br.frac, 1) : null,
+        gust: br ? lerpKey(br.a, br.b, 'gust', br.frac, 1) : null,
+        prmsl: br ? lerpKey(br.a, br.b, 'prmsl', br.frac, 1) : null,
+        p_mm_h: br ? lerpKey(br.a, br.b, 'p_mm_h', br.frac, 2) : null,
+        dswrf: br ? lerpKey(br.a, br.b, 'dswrf', br.frac, 1) : null,
+      });
+    }
+    return {
+      icaoId: st.icaoId,
+      lat: st.lat,
+      lon: st.lon,
+      gridLat: st.gridLat,
+      gridLon: st.gridLon,
+      blocks_15m: blocks,
+    };
+  });
+  return {
+    source: payload.source,
+    license: payload.license,
+    attribution: payload.attribution,
+    cycle: payload.cycle,
+    updatedAt: payload.updatedAt,
+    interval: '15m',
+    count: stations.length,
+    ...(payload.nearest ? { nearest: payload.nearest } : {}),
+    stations,
+  };
+}
 
 function jsonResp(body, status, reqId, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
@@ -202,6 +374,10 @@ export async function onRequest(context) {
   if (!['both', 'gfs', 'ecmwf'].includes(dataset)) {
     return jsonResp({ error: 'Invalid dataset parameter (use both, gfs, or ecmwf).' }, 400, reqId, rateHeaders);
   }
+  const interval = (url.searchParams.get('interval') || 'raw').toLowerCase();
+  if (!['raw', '15m'].includes(interval)) {
+    return jsonResp({ error: 'Invalid interval parameter (use raw or 15m).' }, 400, reqId, rateHeaders);
+  }
   const icao = (url.searchParams.get('icao') || '').trim().toUpperCase();
   const latRaw = url.searchParams.get('lat');
   const lonRaw = url.searchParams.get('lon');
@@ -212,15 +388,23 @@ export async function onRequest(context) {
     requestId: reqId,
     org: keyRow.org_name,
     tier: keyRow.tier,
+    interval,
     fetchedAt: nowIso,
     attribution:
       'NOAA GFS/GEFS (US Government Public Domain, 17 USC 105) · Copyright © 2026 ECMWF. Source: ECMWF Open Data (IFS 0.25°), licensed under CC BY 4.0',
+    ...(interval === '15m'
+      ? {
+          cercDsmNote:
+            '96 x 15-min IST time blocks (istBlock 1 = 00:00–00:15 IST). Linear temporal interpolation of NWP hourly/3-hourly forecasts (not sub-hourly SCADA/radar observations). P10/P90 bands use Gaussian ±1.28155σ from matching-date GEFS 0.5° gespr 1-sigma daily max spread (null when matching date spread is absent; 0 floor on wind/solar; solar band = 0 when dswrf = 0).',
+        }
+      : {}),
   };
 
   if (dataset === 'both' || dataset === 'gfs') {
     const obj = await env.B2B_R2.get('b2b/gfs/latest_airports.json');
     if (obj) {
-      responseData.gfs = filterStations(await obj.json(), icao, lat, lon);
+      const filtered = filterStations(await obj.json(), icao, lat, lon);
+      responseData.gfs = interval === '15m' ? buildGfs15m(filtered) : filtered;
     } else {
       responseData.gfs = null;
     }
@@ -228,7 +412,8 @@ export async function onRequest(context) {
   if (dataset === 'both' || dataset === 'ecmwf') {
     const obj = await env.B2B_R2.get('ecmwf/v1/airports.json');
     if (obj) {
-      responseData.ecmwf = filterStations(await obj.json(), icao, lat, lon);
+      const filtered = filterStations(await obj.json(), icao, lat, lon);
+      responseData.ecmwf = interval === '15m' ? buildEcmwf15m(filtered) : filtered;
     } else {
       responseData.ecmwf = null;
     }

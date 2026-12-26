@@ -181,6 +181,7 @@
               </thead>
               <tbody class="text-gray-800">
                 <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">dataset</td><td class="px-3 py-2 font-mono">both</td><td class="px-3 py-2"><code>both</code>, <code>gfs</code>, or <code>ecmwf</code></td></tr>
+                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">interval</td><td class="px-3 py-2 font-mono">raw</td><td class="px-3 py-2"><code>raw</code> (native steps) or <code>15m</code> (96 CERC DSM IST blocks over 24h with <code>istBlock</code> 1–96, <code>w80</code>/<code>w100</code>, <code>dswrf</code>, and Gaussian ±1.28155σ P10/P50/P90 bands when matching-date GEFS spread exists)</td></tr>
                 <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">icao</td><td class="px-3 py-2 font-mono">all</td><td class="px-3 py-2">Filter to one Indian ICAO station (e.g. <code>VOMM</code>, <code>VIDP</code>)</td></tr>
                 <tr><td class="px-3 py-2 font-mono font-bold text-[#003399]">lat &amp; lon</td><td class="px-3 py-2 font-mono">none</td><td class="px-3 py-2">Return the nearest active Indian airport + distance in km (used when <code>icao</code> is omitted)</td></tr>
               </tbody>
@@ -192,7 +193,7 @@
           <h2 class="text-lg font-bold text-[#1f1f1f]">3. Quickstart Examples</h2>
           <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Windows PowerShell</p>
           <pre class="p-3 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto"><code>$headers = @{ Authorization = "Bearer ws_live_xxxxxxxx_your_secret" }
-Invoke-RestMethod -Uri "https://weatherspectrum.in/api/b2b/energy?icao=VOMM" -Headers $headers</code></pre>
+Invoke-RestMethod -Uri "https://weatherspectrum.in/api/b2b/energy?icao=VOMM&amp;interval=15m" -Headers $headers</code></pre>
           <p class="text-xs font-bold uppercase tracking-wider text-gray-500 pt-2">Python (requests)</p>
           <pre class="p-3 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto"><code>import requests
 r = requests.get(

@@ -137,6 +137,13 @@
             "description": "Select NOAA GFS/GEFS, ECMWF IFS 0.25°, or both."
           },
           {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["raw", "15m"], "default": "raw" },
+            "description": "Use `15m` for 96 CERC DSM / QCA 15-minute IST scheduling blocks (linearly interpolated over 0..24h) with Gaussian ±1.28155σ P10/P50/P90 bands when matching-date GEFS spread exists."
+          },
+          {
             "name": "icao",
             "in": "query",
             "required": false,
