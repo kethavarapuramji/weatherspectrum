@@ -24,6 +24,9 @@ import {
 } from '../utils/weatherFormat';
 import { DailyBriefing } from './DailyBriefing';
 import { WeatherAlerts } from './WeatherAlerts';
+import { MetarCard } from './MetarCard';
+import { MetarReport } from '../types/metar';
+import { fetchIndianMetars, findNearestMetarStation } from '../services/metarApi';
 
 interface TodayViewProps {
   currentCity: City;
@@ -60,6 +63,33 @@ export const TodayView: React.FC<TodayViewProps> = ({
   const scrollStripRef = useRef<HTMLDivElement>(null);
   const mapPreviewRef = useRef<HTMLDivElement>(null);
   const [loadMapPreview, setLoadMapPreview] = useState(false);
+  const [metarReports, setMetarReports] = useState<MetarReport[]>([]);
+  const [metarLoading, setMetarLoading] = useState(false);
+  const [selectedIcao, setSelectedIcao] = useState<string | null>(null);
+
+  const loadMetars = (forceRefresh = false) => {
+    setMetarLoading(true);
+    fetchIndianMetars(forceRefresh)
+      .then((reports) => setMetarReports(reports))
+      .catch(() => {})
+      .finally(() => setMetarLoading(false));
+  };
+
+  useEffect(() => {
+    loadMetars(false);
+  }, []);
+
+  useEffect(() => {
+    setSelectedIcao(null);
+  }, [currentCity.id]);
+
+  const nearestMetar = Number.isFinite(currentCity.lat) && Number.isFinite(currentCity.lon)
+    ? findNearestMetarStation(currentCity.lat, currentCity.lon, metarReports)
+    : null;
+  const activeMetar = selectedIcao
+    ? metarReports.find((r) => r.icaoId === selectedIcao) ?? nearestMetar?.report ?? null
+    : nearestMetar?.report ?? null;
+  const activeMetarDistanceKm = selectedIcao ? undefined : nearestMetar?.distanceKm;
 
   useEffect(() => {
     if (loadMapPreview) return;
@@ -674,6 +704,18 @@ export const TodayView: React.FC<TodayViewProps> = ({
               </button>
             </div>
           </section>
+
+          {/* Nearest Live Airport METAR Observation */}
+          {(activeMetar || metarLoading) && (
+            <MetarCard
+              metar={activeMetar}
+              availableStations={metarReports}
+              distanceKm={activeMetarDistanceKm}
+              isLoading={metarLoading}
+              onRefresh={() => loadMetars(true)}
+              onSelectStation={(icaoId) => setSelectedIcao(icaoId)}
+            />
+          )}
         </aside>
       </div>
     </div>

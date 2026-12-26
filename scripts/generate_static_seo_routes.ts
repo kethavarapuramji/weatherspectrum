@@ -397,7 +397,7 @@ function renderPageHtml({
           <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (CC BY 4.0 — point forecast fallback, pressure &amp; wind direction),
           <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC IR WMS</a> (optional live satellite cloud-top overlay),
           <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GMAO GEOS-CF v2</a> (US Public Domain — 0.25° hourly chemistry model scored on India’s official CPCB NAQI scale),
-          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (30 Indian ICAO airports), and
+          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (active Indian ICAO airports, ~68+ live), and
           NOAA NHC / NASA EONET v3 storm feeds.
           For official severe weather warnings, Doppler radar sweeps, and disaster advisories, always consult the
           <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>
@@ -758,11 +758,11 @@ const radarStatusContent = `
               <td class="probe-note py-2.5 px-3 text-[#5f6368]">Delhi grid point probe</td>
             </tr>
             <tr data-probe-id="metar">
-              <td class="py-2.5 px-3 font-bold">/api/metar (30 Airports)</td>
+              <td class="py-2.5 px-3 font-bold">/api/metar (India BBox)</td>
               <td class="py-2.5 px-3 text-[#5f6368]">WMO GTS / NOAA AviationWeather</td>
               <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
               <td class="probe-lat py-2.5 px-3 font-mono">--</td>
-              <td class="probe-note py-2.5 px-3 text-[#5f6368]">VOMM station probe</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">All active VA/VE/VI/VO airports</td>
             </tr>
             <tr data-probe-id="cyclones">
               <td class="py-2.5 px-3 font-bold">/api/cyclones</td>
@@ -796,7 +796,7 @@ const radarStatusContent = `
         { id: 'radar', url: '/api/radar' },
         { id: 'weather', url: '/api/weather?lat=13.0827&lon=80.2707' },
         { id: 'aqi', url: '/api/aqi?lat=28.6139&lon=77.2090' },
-        { id: 'metar', url: '/api/metar?ids=VOMM' },
+        { id: 'metar', url: '/api/metar', isMetar: true },
         { id: 'cyclones', url: '/api/cyclones' }
       ];
       var okCount = 0;
@@ -828,6 +828,8 @@ const radarStatusContent = `
                   if (ageH > 18) { status = 'Stale'; cls = 'bg-amber-100 text-amber-800'; }
                 }
                 if (noteEl) noteEl.textContent = note;
+              } else if (p.isMetar && d && typeof d.count === 'number') {
+                if (noteEl) noteEl.textContent = d.count + ' active Indian airports reporting';
               } else if (noteEl) {
                 noteEl.textContent = 'HTTP 200 OK';
               }
@@ -1361,7 +1363,7 @@ const weatherMainHubFaqs = [
   },
   {
     question: "How reliable are 10-day weather forecasts in India?",
-    answer: "Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision. Weather Spectrum is preparing an automated verification scorecard against 30 Indian airport METARs."
+    answer: "Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision. Weather Spectrum is preparing an automated verification scorecard against active Indian airport METARs."
   },
   {
     question: "Why do forecasts differ between Indian cities and coastal regions?",
@@ -1657,7 +1659,7 @@ const priorityHubs = [
     breadcrumbs: [
       { name: 'Terms of Service', url: `${HOST}/terms/` }
     ],
-    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">Weather Spectrum (headquartered in Chennai, Tamil Nadu) distributes information adapted from public-domain and permissive open-license sources: NOAA NCEP GFS/GEFS, MET Norway Locationforecast 2.0 (CC BY 4.0), NASA GMAO GEOS-CF v2 (scored on Indian CPCB NAQI breakpoints), EUMETSAT Meteosat-9 IODC IR WMS, WMO GTS Aviation METARs (30 Indian airports), and NOAA NHC / NASA EONET v3. Numerical forecasts and modelled grids carry inherent uncertainty and are not statutory warnings. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p>'
+    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">Weather Spectrum (headquartered in Chennai, Tamil Nadu) distributes information adapted from public-domain and permissive open-license sources: NOAA NCEP GFS/GEFS, MET Norway Locationforecast 2.0 (CC BY 4.0), NASA GMAO GEOS-CF v2 (scored on Indian CPCB NAQI breakpoints), EUMETSAT Meteosat-9 IODC IR WMS, WMO GTS Aviation METARs (all active Indian ICAO airports, ~68+ live), and NOAA NHC / NASA EONET v3. Numerical forecasts and modelled grids carry inherent uncertainty and are not statutory warnings. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p>'
   }
 ];
 

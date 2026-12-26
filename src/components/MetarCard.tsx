@@ -19,6 +19,7 @@ import { INDIAN_METAR_STATIONS } from '../services/metarApi';
 
 interface MetarCardProps {
   metar: MetarReport | null;
+  availableStations?: MetarReport[];
   distanceKm?: number;
   isLoading?: boolean;
   onRefresh?: () => void;
@@ -28,6 +29,7 @@ interface MetarCardProps {
 
 export const MetarCard: React.FC<MetarCardProps> = ({
   metar,
+  availableStations,
   distanceKm,
   isLoading = false,
   onRefresh,
@@ -129,7 +131,10 @@ export const MetarCard: React.FC<MetarCardProps> = ({
 
               {isStationDropdownOpen && (
                 <div className="absolute right-0 top-full mt-1.5 w-64 max-h-72 overflow-y-auto bg-white border border-gray-200 rounded-2xl shadow-xl p-1 z-30 divide-y divide-gray-100">
-                  {INDIAN_METAR_STATIONS.map((st) => (
+                  {(availableStations && availableStations.length > 0
+                    ? [...availableStations].sort((a, b) => a.city.localeCompare(b.city)).map((r) => ({ icaoId: r.icaoId, city: r.city, name: r.stationName }))
+                    : INDIAN_METAR_STATIONS
+                  ).map((st) => (
                     <button
                       key={st.icaoId}
                       onClick={() => {

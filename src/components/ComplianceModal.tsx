@@ -139,7 +139,7 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
                   <strong className="text-[#1f1f1f]">Live Rain &amp; Wind Forecast Map:</strong> NOAA GFS 0.25° gridded forecast fields and optional EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay, rendered with WebGL.
                 </li>
                 <li>
-                  <strong className="text-[#1f1f1f]">Numerical Models &amp; Observations:</strong> NOAA GFS/GEFS (US Public Domain), MET Norway Locationforecast 2.0 (CC BY 4.0), and 30 Indian ICAO airport METARs via WMO GTS / NOAA AviationWeather.
+                  <strong className="text-[#1f1f1f]">Numerical Models &amp; Observations:</strong> NOAA GFS/GEFS (US Public Domain), MET Norway Locationforecast 2.0 (CC BY 4.0), and live Indian ICAO airport METARs (VA/VE/VI/VO, ~68+ active) via WMO GTS / NOAA AviationWeather.
                 </li>
                 <li>
                   <strong className="text-[#1f1f1f]">Air Quality &amp; Storms:</strong> NASA GMAO GEOS-CF v2 (0.25° global chemistry model scored on Indian CPCB NAQI breakpoints) and NOAA NHC / NASA EONET v3 storm feeds (cross-check IMD RSMC New Delhi for Indian Ocean advisories).

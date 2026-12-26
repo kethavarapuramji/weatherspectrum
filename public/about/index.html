@@ -173,7 +173,7 @@
           <li><strong>Raw physics fields were obscured:</strong> Everyday users and operators rarely got clean, commercial-safe access to raw numerical grids, satellite IR cloud tops, and airport METAR observations without paywalls or opaque black-box scores.</li>
         </ul>
         <p>
-          I decided to build <strong>Weather Spectrum</strong> as an independent, transparent meteorological platform. Our production stack assimilates verified, commercially unrestricted open feeds—<strong>NOAA GFS 0.25°</strong>, <strong>NOAA GEFS 0.5°</strong>, <strong>MET Norway Locationforecast 2.0 (CC BY 4.0)</strong>, <strong>EUMETSAT Meteosat-9 IODC infrared satellite imagery</strong>, <strong>NASA GMAO GEOS-CF v2</strong> air quality chemistry forecasts (scored on India’s official CPCB NAQI scale), <strong>30 Indian ICAO airport METARs</strong> via WMO GTS / NOAA AviationWeather, and <strong>NOAA NHC / NASA EONET</strong> storm feeds—while cross-referencing official bulletins from the India Meteorological Department (IMD).
+          I decided to build <strong>Weather Spectrum</strong> as an independent, transparent meteorological platform. Our production stack assimilates verified, commercially unrestricted open feeds—<strong>NOAA GFS 0.25°</strong>, <strong>NOAA GEFS 0.5°</strong>, <strong>MET Norway Locationforecast 2.0 (CC BY 4.0)</strong>, <strong>EUMETSAT Meteosat-9 IODC infrared satellite imagery</strong>, <strong>NASA GMAO GEOS-CF v2</strong> air quality chemistry forecasts (scored on India’s official CPCB NAQI scale), <strong>all active Indian ICAO airport METARs</strong> (<code>VA/VE/VI/VO</code>, ~68+ live via full-India bounding box) via WMO GTS / NOAA AviationWeather, and <strong>NOAA NHC / NASA EONET</strong> storm feeds—while cross-referencing official bulletins from the India Meteorological Department (IMD).
         </p>
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">My Core Commitments to You</h2>
@@ -188,7 +188,7 @@
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
             <h3 class="font-bold text-[#003399]">3. Airport Ground-Truth Cross-Checking</h3>
-            <p class="text-sm text-gray-600">We expose live WMO GTS airport METAR observations across 30 Indian aerodromes alongside model grids, so users and operators can compare forecasts against real surface weather.</p>
+            <p class="text-sm text-gray-600">We expose live WMO GTS airport METAR observations across active Indian aerodromes (VA/VE/VI/VO, ~68+ reporting live) alongside model grids, so users and operators can compare forecasts against real surface weather.</p>
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
             <h3 class="font-bold text-[#003399]">4. Public Service Accessibility</h3>
@@ -255,7 +255,7 @@
         <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway (CC BY 4.0)</a> ·
         <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GEOS-CF v2</a> ·
         <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> ·
-        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (30 Airports)</a> ·
+        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (Indian ICAO Airports)</a> ·
         Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
         Covers 350+ Indian city forecasts and 0.25° gridded NAQI air quality modelling.
       </div>

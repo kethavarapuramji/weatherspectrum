@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Weather Spectrum",
   "url": "https://weatherspectrum.in/",
-  "description": "Indian meteorological intelligence platform serving NOAA GFS/GEFS forecast maps, MET Norway CC BY 4.0 city forecasts, EUMETSAT Meteosat-9 IR overlays, 30 Indian airport METARs, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.",
+  "description": "Indian meteorological intelligence platform serving NOAA GFS/GEFS forecast maps, MET Norway CC BY 4.0 city forecasts, EUMETSAT Meteosat-9 IR overlays, live Indian airport METARs (VA/VE/VI/VO, ~68+ active), and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.",
   "provider": {
     "name": "Weather Spectrum",
     "founder": "Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)",

@@ -68,7 +68,7 @@ const pages: EeatPageConfig[] = [
           <li><strong>Raw physics fields were obscured:</strong> Everyday users and operators rarely got clean, commercial-safe access to raw numerical grids, satellite IR cloud tops, and airport METAR observations without paywalls or opaque black-box scores.</li>
         </ul>
         <p>
-          I decided to build <strong>Weather Spectrum</strong> as an independent, transparent meteorological platform. Our production stack assimilates verified, commercially unrestricted open feeds—<strong>NOAA GFS 0.25°</strong>, <strong>NOAA GEFS 0.5°</strong>, <strong>MET Norway Locationforecast 2.0 (CC BY 4.0)</strong>, <strong>EUMETSAT Meteosat-9 IODC infrared satellite imagery</strong>, <strong>NASA GMAO GEOS-CF v2</strong> air quality chemistry forecasts (scored on India’s official CPCB NAQI scale), <strong>30 Indian ICAO airport METARs</strong> via WMO GTS / NOAA AviationWeather, and <strong>NOAA NHC / NASA EONET</strong> storm feeds—while cross-referencing official bulletins from the India Meteorological Department (IMD).
+          I decided to build <strong>Weather Spectrum</strong> as an independent, transparent meteorological platform. Our production stack assimilates verified, commercially unrestricted open feeds—<strong>NOAA GFS 0.25°</strong>, <strong>NOAA GEFS 0.5°</strong>, <strong>MET Norway Locationforecast 2.0 (CC BY 4.0)</strong>, <strong>EUMETSAT Meteosat-9 IODC infrared satellite imagery</strong>, <strong>NASA GMAO GEOS-CF v2</strong> air quality chemistry forecasts (scored on India’s official CPCB NAQI scale), <strong>all active Indian ICAO airport METARs</strong> (<code>VA/VE/VI/VO</code>, ~68+ live via full-India bounding box) via WMO GTS / NOAA AviationWeather, and <strong>NOAA NHC / NASA EONET</strong> storm feeds—while cross-referencing official bulletins from the India Meteorological Department (IMD).
         </p>
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">My Core Commitments to You</h2>
@@ -83,7 +83,7 @@ const pages: EeatPageConfig[] = [
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
             <h3 class="font-bold text-[#003399]">3. Airport Ground-Truth Cross-Checking</h3>
-            <p class="text-sm text-gray-600">We expose live WMO GTS airport METAR observations across 30 Indian aerodromes alongside model grids, so users and operators can compare forecasts against real surface weather.</p>
+            <p class="text-sm text-gray-600">We expose live WMO GTS airport METAR observations across active Indian aerodromes (VA/VE/VI/VO, ~68+ reporting live) alongside model grids, so users and operators can compare forecasts against real surface weather.</p>
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
             <h3 class="font-bold text-[#003399]">4. Public Service Accessibility</h3>
@@ -549,7 +549,7 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'methodology',
     title: 'Forecasting Methodology & Open NWP | Weather Spectrum',
-    description: 'Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and 30 Indian METAR stations.',
+    description: 'Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and live Indian ICAO METAR stations.',
     h1: 'Weather Spectrum Production Forecasting Methodology & Architecture',
     categoryBadge: 'Scientific Architecture & Transparency',
     publishedDate: 'December 2026',
@@ -590,13 +590,13 @@ const pages: EeatPageConfig[] = [
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">4. Aviation Surface Observations &amp; Storm Feeds</h2>
         <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
-          <li><strong>Airport METARs (30 Indian ICAO Stations):</strong> Proxied via <code>/api/metar</code> from NOAA AviationWeather (WMO GTS broadcast originated by IMD AMOs/AMSs) with 5-minute edge caching.</li>
+          <li><strong>Airport METARs (All Active Indian ICAO Stations):</strong> Proxied via <code>/api/metar</code> using a full-India bounding box (<code>6.5,68.0,35.5,97.5</code>, filtered to <code>VA/VE/VI/VO</code>; ~68+ active stations) from NOAA AviationWeather (with TGFTP raw failover for up to 5 requested IDs) and 5-minute edge caching.</li>
           <li><strong>Active Storm Feeds:</strong> <code>/api/cyclones</code> aggregates <strong>NOAA NHC CurrentStorms</strong> (Atlantic &amp; E/C Pacific) and <strong>NASA EONET v3 severeStorms</strong> with a strict 24-hour freshness filter and explicit upstream source attribution.</li>
         </ul>
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">5. Engineering Roadmap (Not Yet Live in Production)</h2>
         <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
-          <li>Append-only historical cycle archiving &amp; automated rolling MAE/RMSE/bias verification scorecard against the 30 Indian METAR airports.</li>
+          <li>Append-only historical cycle archiving &amp; automated rolling MAE/RMSE/bias verification scorecard against all active Indian METAR airports.</li>
           <li>Additional GFS/GEFS variables for renewable energy &amp; industrial B2B ops: <code>DSWRF</code> solar irradiance, 80m/100m hub-height winds, <code>GUST</code>, <code>VIS</code>, <code>PRMSL</code>, and GEFS ensemble spread (P10/P50/P90).</li>
           <li>Direct North Indian Ocean cyclone advisory ingestion (JTWC / RSMC vortex tracking) and NOAA WaveWatch III / ECWAM marine wave feeds.</li>
           <li>Direct ECMWF Open Data (IFS / AIFS, CC BY 4.0) mirroring into R2 for multi-model blending and SLA resilience.</li>
@@ -663,11 +663,11 @@ const pages: EeatPageConfig[] = [
                 <td class="p-3">Client-side WMS overlay; cloud-top brightness temperature only.</td>
               </tr>
               <tr>
-                <td class="p-3 font-bold text-[#003399]">Aviation METAR (30 Indian ICAO Airports)</td>
-                <td class="p-3">WMO GTS via NOAA AviationWeather</td>
+                <td class="p-3 font-bold text-[#003399]">Aviation METAR (Indian ICAO <code>VA/VE/VI/VO</code>)</td>
+                <td class="p-3">WMO GTS via NOAA AviationWeather (+ TGFTP fallback)</td>
                 <td class="p-3">Public Domain Aviation Broadcast</td>
-                <td class="p-3"><code>/api/metar</code></td>
-                <td class="p-3">30 major airports only; standard 30–60 min report cycle.</td>
+                <td class="p-3"><code>/api/metar</code> &amp; Today View Card</td>
+                <td class="p-3">~68+ active aerodromes reporting hourly (varies by operating hours); 30–60 min cycle.</td>
               </tr>
               <tr>
                 <td class="p-3 font-bold text-[#003399]">CurrentStorms &amp; EONET v3</td>
@@ -940,7 +940,7 @@ function buildFullHtml(cfg: EeatPageConfig): string {
         <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway (CC BY 4.0)</a> ·
         <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GEOS-CF v2</a> ·
         <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> ·
-        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (30 Airports)</a> ·
+        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (Indian ICAO Airports)</a> ·
         Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
         Covers 350+ Indian city forecasts and 0.25° gridded NAQI air quality modelling.
       </div>

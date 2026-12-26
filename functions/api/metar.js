@@ -1,54 +1,61 @@
 // Cloudflare Pages Function: /api/metar
-// High-Reliability Edge Proxy & Cache for IMD Airport METARs via NOAA GTS Aviation Weather
+// High-Reliability Edge Proxy & Cache for Live Indian ICAO METARs via NOAA AviationWeather (WMO GTS)
+// Default (no ?ids=): queries full-India bbox (6.5,68.0,35.5,97.5) and filters to Indian ICAO prefixes (VA/VE/VI/VO).
+// Single-station fallback (<= 5 ?ids=): falls back to NOAA NWS TGFTP raw METAR text if AviationWeather fails.
 
-const INDIAN_ICAO_IDS = [
-  'VOVZ', // Visakhapatnam Airport (AP)
-  'VIDP', // New Delhi - Indira Gandhi Intl (DL)
-  'VOMM', // Chennai International (TN)
-  'VABB', // Mumbai - Chhatrapati Shivaji Maharaj Intl (MH)
-  'VOBL', // Bengaluru - Kempegowda Intl (KA)
-  'VECC', // Kolkata - Netaji Subhash Chandra Bose Intl (WB)
-  'VOHS', // Hyderabad - Rajiv Gandhi Intl (TS)
-  'VAAH', // Ahmedabad - Sardar Vallabhbhai Patel Intl (GJ)
-  'VAPO', // Pune Airport (MH)
-  'VIJP', // Jaipur International (RJ)
-  'VILK', // Lucknow - Chaudhary Charan Singh Intl (UP)
-  'VOCI', // Kochi - Cochin Intl Airport (KL)
-  'VEBS', // Bhubaneswar - Biju Patnaik Intl (OD)
-  'VOCL', // Kozhikode - Calicut Intl (KL)
-  'VOTV', // Thiruvananthapuram - Trivandrum Intl (KL)
-  'VAGO', // Goa - Dabolim Airport (GA)
-  'VIAR', // Amritsar - Sri Guru Ram Dass Jee Intl (PB)
-  'VISR', // Srinagar - Sheikh ul-Alam Intl (JK)
-  'VEPT', // Patna - Jay Prakash Narayan (BR)
-  'VEGT', // Guwahati - Lokpriya Gopinath Bordoloi Intl (AS)
-  'VOPB', // Port Blair - Veer Savarkar Intl (AN)
-  'VOBZ', // Vijayawada Airport (AP)
-  'VOTR', // Tirupati Airport (AP)
-  'VARK', // Rajahmundry Airport (AP)
-  'VOCB', // Coimbatore International (TN)
-  'VAID', // Indore - Devi Ahilya Bai Holkar (MP)
-  'VABP', // Bhopal - Raja Bhoj Airport (MP)
-  'VANP', // Nagpur - Dr. Babasaheb Ambedkar Intl (MH)
-  'VASU', // Surat Airport (GJ)
-  'VOMD'  // Madurai Airport (TN)
-];
+const INDIA_BBOX = '6.5,68.0,35.5,97.5';
+const INDIA_ICAO_RE = /^(VA|VE|VI|VO)[A-Z0-9]{2}$/;
+const TGFTP_BASE = 'https://tgftp.nws.noaa.gov/data/observations/metar/stations';
+
+const BASE_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Access-Control-Allow-Origin': '*',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Robots-Tag': 'noindex, nofollow'
+};
+
+async function fetchTgftpFallback(ids) {
+  const results = await Promise.all(
+    ids.slice(0, 5).map(async (icao) => {
+      try {
+        const res = await fetch(`${TGFTP_BASE}/${icao}.TXT`, {
+          headers: { 'User-Agent': 'WeatherSpectrum/2.0 NOAA-TGFTP-Fallback' },
+          signal: AbortSignal.timeout(4000),
+          cf: { cacheTtl: 300, cacheEverything: true }
+        });
+        if (!res.ok) return null;
+        const text = (await res.text()).trim();
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const rawOb = lines[lines.length - 1] || '';
+        if (!rawOb) return null;
+        return { icaoId: icao, rawOb, receiptTime: new Date().toISOString() };
+      } catch {
+        return null;
+      }
+    })
+  );
+  return results.filter(Boolean);
+}
 
 export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
+  const idsParam = (url.searchParams.get('ids') || '').trim().toUpperCase();
+  const requestedList = idsParam
+    ? idsParam.split(',').map((s) => s.trim()).filter((s) => /^[A-Z0-9]{4}$/.test(s))
+    : [];
 
-  // Optional custom station filter
-  const requestedIds = url.searchParams.get('ids') || INDIAN_ICAO_IDS.join(',');
-
-  const upstreamUrl = `https://aviationweather.gov/api/data/metar?ids=${requestedIds}&format=json`;
+  const upstreamUrl = requestedList.length > 0
+    ? `https://aviationweather.gov/api/data/metar?ids=${requestedList.join(',')}&format=json`
+    : `https://aviationweather.gov/api/data/metar?bbox=${INDIA_BBOX}&format=json`;
 
   try {
     const upstreamRes = await fetch(upstreamUrl, {
       headers: {
         'Accept': 'application/json',
-        'User-Agent': 'WeatherSpectrum/2.0 IMD-METAR-Ingestion'
+        'User-Agent': 'WeatherSpectrum/2.0 India-METAR-Ingestion'
       },
+      signal: AbortSignal.timeout(7000),
       cf: {
         cacheTtl: 300,
         cacheEverything: true
@@ -59,37 +66,53 @@ export async function onRequest(context) {
       throw new Error(`Upstream AviationWeather returned status: ${upstreamRes.status}`);
     }
 
-    const data = await upstreamRes.json();
+    const raw = await upstreamRes.json();
+    const list = Array.isArray(raw) ? raw : [];
+    const stations = requestedList.length > 0
+      ? list
+      : list.filter((s) => s && typeof s.icaoId === 'string' && INDIA_ICAO_RE.test(s.icaoId));
 
     return new Response(JSON.stringify({
       status: 'success',
-      source: 'India Meteorological Department (IMD) AMOs/AMSs via WMO GTS / NOAA Aviation Weather',
-      count: data.length,
-      stations: data,
+      source: 'NOAA AviationWeather.gov / WMO GTS (Public Domain)',
+      mode: requestedList.length > 0 ? 'ids' : 'india_bbox',
+      count: stations.length,
+      stations,
       cachedAt: new Date().toISOString()
     }), {
       headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=180, s-maxage=300, stale-while-revalidate=600',
-        'Access-Control-Allow-Origin': '*',
-        'X-Content-Type-Options': 'nosniff',
-        'X-Robots-Tag': 'noindex, nofollow'
+        ...BASE_HEADERS,
+        'Cache-Control': 'public, max-age=180, s-maxage=300, stale-while-revalidate=600'
       }
     });
   } catch (err) {
-    console.error('METAR Edge Proxy Error:', err);
+    if (requestedList.length > 0 && requestedList.length <= 5) {
+      const tgftpStations = await fetchTgftpFallback(requestedList);
+      if (tgftpStations.length > 0) {
+        return new Response(JSON.stringify({
+          status: 'success',
+          source: 'NOAA NWS TGFTP Fallback (Raw METAR)',
+          mode: 'tgftp_fallback',
+          count: tgftpStations.length,
+          stations: tgftpStations,
+          cachedAt: new Date().toISOString()
+        }), {
+          headers: {
+            ...BASE_HEADERS,
+            'Cache-Control': 'public, max-age=120, s-maxage=180'
+          }
+        });
+      }
+    }
 
+    console.error('METAR Edge Proxy Error:', err);
     return new Response(JSON.stringify({
       status: 'error',
       message: 'Failed to fetch live METAR reports',
       error: err.message
     }), {
       status: 502,
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-        'X-Robots-Tag': 'noindex, nofollow'
-      }
+      headers: BASE_HEADERS
     });
   }
 }

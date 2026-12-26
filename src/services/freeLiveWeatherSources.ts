@@ -80,22 +80,22 @@ export const FREE_LIVE_WEATHER_SOURCES: LiveWeatherSourceItem[] = [
   },
   {
     id: 'noaa-metar',
-    name: 'Aviation Weather METAR (30 Indian Airports)',
+    name: 'Aviation Weather METAR (All Active Indian Airports)',
     agency: 'WMO GTS / NOAA AviationWeather.gov (IMD Originated)',
     flag: '✈️',
     category: 'Aviation Surface',
     updateFrequency: '30–60 Min Airport Reports (5-Min Edge Cache)',
     license: 'Public Domain (WMO GTS Aviation Broadcast)',
     dataPoints: [
-      '30 Indian ICAO Aerodromes (VOMM, VIDP, VOVZ, etc.)',
+      'Full-India ICAO BBox (VA/VE/VI/VO, ~68+ Live Airports)',
       'Surface Wind, Visibility & Cloud Ceiling',
       'Temperature, Dew Point & QNH Altimeter'
     ],
     status: 'checking',
     costTier: '100% Free & Open Access',
-    description: 'Live decoded airport surface observations broadcast over WMO GTS and served via NOAA AviationWeather JSON edge proxy for real-world weather ground truth.',
+    description: 'Live decoded airport surface observations queried via full-India bounding box on NOAA AviationWeather (with TGFTP raw fallback for single-station lookups).',
     endpoint: '/api/metar',
-    probeUrl: '/api/metar?ids=VOMM'
+    probeUrl: '/api/metar'
   },
   {
     id: 'nhc-eonet-cyclones',
@@ -166,6 +166,11 @@ export async function probeLiveSourceStatuses(
           if (ageH !== null) {
             detailNote = `Cycle ${manifest.cycle} (${ageH.toFixed(1)}h old)`;
             if (ageH > 18) status = 'degraded';
+          }
+        } else if (src.id === 'noaa-metar') {
+          const data = await res.json();
+          if (typeof data?.count === 'number') {
+            detailNote = `${data.count} active Indian airports reporting`;
           }
         }
         return {

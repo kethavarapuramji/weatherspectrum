@@ -1,6 +1,6 @@
 # Weather Spectrum — Full Reference (llms-full.txt)
 
-> Independent Indian meteorological intelligence platform delivering NOAA GFS/GEFS interactive rain & wind forecast maps, 10-day city forecasts across 350+ cities, EUMETSAT Meteosat-9 IR overlays, 30 Indian airport METAR observations, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.
+> Independent Indian meteorological intelligence platform delivering NOAA GFS/GEFS interactive rain & wind forecast maps, 10-day city forecasts across 350+ cities, EUMETSAT Meteosat-9 IR overlays, live Indian airport METAR observations (VA/VE/VI/VO, ~68+ active), and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.
 
 Canonical URL: https://weatherspectrum.in/
 Language: en-IN
@@ -49,7 +49,7 @@ Compact Index: https://weatherspectrum.in/llms.txt
 | Point Forecast Fallback | MET Norway Locationforecast 2.0 | CC BY 4.0 | 350+ Indian Cities | Hourly Edge Cache |
 | Satellite IR Overlay | EUMETSAT Meteosat-9 IODC WMS (`ir108`) | EUMETSAT Open Data License | Indian Subcontinent | Live On-Demand WMS |
 | Air Quality (NAQI Scale) | NASA GMAO GEOS-CF v2 (Zarr / OPeNDAP) | US Public Domain (17 USC §105) | 0.25° Grid Across India | Hourly Model Run |
-| Surface Airport Observations | WMO GTS METAR via NOAA AviationWeather | Public Domain Broadcast | 30 Indian ICAO Airports | 30–60 Min (5-Min Edge Cache) |
+| Surface Airport Observations | WMO GTS METAR via NOAA AviationWeather (+ TGFTP fallback) | Public Domain Broadcast | Active Indian ICAO (`VA/VE/VI/VO`, ~68+ live) | 30–60 Min (5-Min Edge Cache) |
 | Active Storm Feed | NOAA NHC & NASA EONET v3 severeStorms | US Public Domain (17 USC §105) | Atlantic/E-C Pac (NHC) + Global Events (EONET) | 3-Min Edge Cache (24h Cutoff) |
 
 ## Frequently Asked Questions

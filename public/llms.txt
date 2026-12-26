@@ -1,6 +1,6 @@
 # Weather Spectrum (weatherspectrum.in)
 
-> Transparent Indian meteorological intelligence platform serving NOAA GFS/GEFS forecast maps, MET Norway CC BY 4.0 city forecasts, EUMETSAT IR satellite overlays, 30 Indian airport METARs, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.
+> Transparent Indian meteorological intelligence platform serving NOAA GFS/GEFS forecast maps, MET Norway CC BY 4.0 city forecasts, EUMETSAT IR satellite overlays, live Indian airport METARs (VA/VE/VI/VO, ~68+ active), and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.
 
 Weather Spectrum is an independent Indian meteorological platform founded and maintained by Seetaramjee Kethavarapu, a veteran Indian Air Force (IAF) Operational Meteorologist (20+ years service, M.Sc. in Physics), headquartered in Chennai, Tamil Nadu, India.
 
@@ -29,7 +29,7 @@ All runtime endpoints use strictly commercial-safe public-domain or open-license
 - MET Norway Locationforecast 2.0 (CC BY 4.0 Open Data)
 - EUMETSAT Meteosat-9 IODC Infrared WMS (`msg_iodc:ir108`, EUMETSAT Open Data License)
 - NASA GMAO GEOS-CF v2 Atmospheric Composition Forecast (US Government Public Domain; scored on Indian CPCB NAQI breakpoints — modelled grid, not direct CAAQMS sensors)
-- AviationWeather METAR (30 Indian ICAO airports, WMO GTS Public Domain)
+- AviationWeather METAR (All active Indian ICAO airports `VA/VE/VI/VO`, ~68+ live via bbox, WMO GTS Public Domain)
 - NOAA NHC CurrentStorms & NASA EONET v3 severeStorms (US Government Public Domain; NHC covers Atlantic & E/C Pacific only)
 
 ## Extended Reference

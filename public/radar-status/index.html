@@ -62,7 +62,7 @@
         "name": "Weather Spectrum Feed & API Status | Weather Spectrum",
         "description": "Live browser probes of Weather Spectrum runtime endpoints (R2 manifest, /api/radar, /api/weather, /api/aqi, /api/metar, /api/cyclones) plus official IMD radar links.",
         "inLanguage": "en-IN",
-        "dateModified": "2026-12-26T07:03:15.451Z",
+        "dateModified": "2026-12-26T07:52:48.120Z",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://weatherspectrum.in/#website",
@@ -171,7 +171,7 @@
           <span>·</span>
           <span>GPS: 20.5937°N, 78.9629°E</span>
           <span>·</span>
-          <time datetime="2026-12-26T07:03:15.451Z" class="text-[#5f6368]">Saturday, 26 December 2026</time>
+          <time datetime="2026-12-26T07:52:48.120Z" class="text-[#5f6368]">Saturday, 26 December 2026</time>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
           Weather Spectrum Live Feed & Endpoint Status
@@ -254,11 +254,11 @@
               <td class="probe-note py-2.5 px-3 text-[#5f6368]">Delhi grid point probe</td>
             </tr>
             <tr data-probe-id="metar">
-              <td class="py-2.5 px-3 font-bold">/api/metar (30 Airports)</td>
+              <td class="py-2.5 px-3 font-bold">/api/metar (India BBox)</td>
               <td class="py-2.5 px-3 text-[#5f6368]">WMO GTS / NOAA AviationWeather</td>
               <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
               <td class="probe-lat py-2.5 px-3 font-mono">--</td>
-              <td class="probe-note py-2.5 px-3 text-[#5f6368]">VOMM station probe</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">All active VA/VE/VI/VO airports</td>
             </tr>
             <tr data-probe-id="cyclones">
               <td class="py-2.5 px-3 font-bold">/api/cyclones</td>
@@ -292,7 +292,7 @@
         { id: 'radar', url: '/api/radar' },
         { id: 'weather', url: '/api/weather?lat=13.0827&lon=80.2707' },
         { id: 'aqi', url: '/api/aqi?lat=28.6139&lon=77.2090' },
-        { id: 'metar', url: '/api/metar?ids=VOMM' },
+        { id: 'metar', url: '/api/metar', isMetar: true },
         { id: 'cyclones', url: '/api/cyclones' }
       ];
       var okCount = 0;
@@ -324,6 +324,8 @@
                   if (ageH > 18) { status = 'Stale'; cls = 'bg-amber-100 text-amber-800'; }
                 }
                 if (noteEl) noteEl.textContent = note;
+              } else if (p.isMetar && d && typeof d.count === 'number') {
+                if (noteEl) noteEl.textContent = d.count + ' active Indian airports reporting';
               } else if (noteEl) {
                 noteEl.textContent = 'HTTP 200 OK';
               }
@@ -432,7 +434,7 @@
           <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (CC BY 4.0 — point forecast fallback, pressure &amp; wind direction),
           <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC IR WMS</a> (optional live satellite cloud-top overlay),
           <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GMAO GEOS-CF v2</a> (US Public Domain — 0.25° hourly chemistry model scored on India’s official CPCB NAQI scale),
-          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (30 Indian ICAO airports), and
+          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (active Indian ICAO airports, ~68+ live), and
           NOAA NHC / NASA EONET v3 storm feeds.
           For official severe weather warnings, Doppler radar sweeps, and disaster advisories, always consult the
           <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>

@@ -129,7 +129,7 @@ export function updateSeoMetadata(opts: SeoMetadataOptions): void {
     } else if (pageType === 'contact' || cleanPath.includes('contact')) {
       description = 'Contact Weather Spectrum meteorological operations and forecasting center headquartered in Chennai, Tamil Nadu, India.';
     } else if (cleanPath === '/' || pageType === 'home' || cityName === 'India') {
-      description = 'Live India rain and wind forecast map (NOAA GFS 0.25°), 10-day forecasts, active storm feeds, 30 Indian METAR stations, and NASA GEOS-CF v2 air quality (CPCB NAQI scale).';
+      description = 'Live India rain and wind forecast map (NOAA GFS 0.25°), 10-day forecasts, active storm feeds, live Indian airport METARs (VA/VE/VI/VO), and NASA GEOS-CF v2 air quality (CPCB NAQI scale).';
     } else if (pageType === 'radar' || cleanPath.includes('radar')) {
       description = `Inspect live high-resolution rain, wind vectors, and cloud cover across ${cityName}, ${stateName} with WebGL GPU acceleration.`;
     } else if (pageType === 'aqi' || cleanPath.includes('aqi')) {

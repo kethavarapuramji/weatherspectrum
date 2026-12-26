@@ -149,7 +149,8 @@ function parseMetarRecord(raw: RawMetarItem): MetarReport {
   const wspdKmh = Math.round(wspd * 1.852);
   const wdir = raw.wdir ?? 0;
   const altimHpa = Math.round(raw.altim ?? 1013);
-  const visibMiles = raw.visib ?? 3.0;
+  const visibRaw = raw.visib;
+  const visibMiles = typeof visibRaw === 'number' ? visibRaw : parseFloat(String(visibRaw ?? '3.0')) || 3.0;
   const visibKm = Number((visibMiles * 1.60934).toFixed(1));
 
   const obsTime = raw.obsTime ? raw.obsTime * 1000 : Date.now();
@@ -198,11 +199,9 @@ export async function fetchIndianMetars(forceRefresh = false): Promise<MetarRepo
     return cachedMetarReports;
   }
 
-  const idsParam = INDIAN_METAR_STATIONS.map(s => s.icaoId).join(',');
-
-  // 1. Try our own Cloudflare Pages Function edge proxy for NOAA AviationWeather (CORS-safe)
+  // 1. Fetch all active Indian ICAO METAR stations via Cloudflare Pages edge proxy (full-India bbox)
   try {
-    const res = await fetch(`/api/metar?ids=${idsParam}`, {
+    const res = await fetch('/api/metar', {
       headers: { 'Accept': 'application/json' }
     });
     if (res.ok) {
