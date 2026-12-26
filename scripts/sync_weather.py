@@ -6,6 +6,7 @@ import json
 import os
 import re
 import tempfile
+import threading
 import time
 import boto3
 from botocore.config import Config
@@ -17,18 +18,55 @@ from PIL import Image
 LAT_MIN, LAT_MAX = 6.0, 38.0
 LON_MIN, LON_MAX = 68.0, 98.0
 TILE_DEG = 2.0
+S3_GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
+S3_GEFS = "https://noaa-gefs-pds.s3.amazonaws.com"
 NOMADS_GFS = "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25.pl"
 NOMADS_GEFS = "https://nomads.ncep.noaa.gov/cgi-bin/filter_gefs_atmos_0p50a.pl"
+ECMWF_BASE = "https://data.ecmwf.int/forecasts"
+ECMWF_STEPS = [0, 3, 6, 9, 12, 18, 24, 30, 36, 42, 48, 72, 96, 120, 144, 168, 192, 216, 240]
+ECMWF_PARAMS = {"2t", "2d", "10u", "10v", "100u", "100v", "tp", "ssrd", "msl", "10fg"}
+USER_AGENT = "WeatherSpectrum/2.0 (https://weatherspectrum.in)"
 
-SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "WeatherSpectrum/2.0 (https://weatherspectrum.in)"})
+GFS_EXACT_PAIRS = {
+    ("PRMSL", "mean sea level"), ("VIS", "surface"), ("GUST", "surface"),
+    ("TMP", "2 m above ground"), ("RH", "2 m above ground"),
+    ("UGRD", "10 m above ground"), ("VGRD", "10 m above ground"),
+    ("CAPE", "surface"),
+    ("UGRD", "80 m above ground"), ("VGRD", "80 m above ground"),
+    ("UGRD", "100 m above ground"), ("VGRD", "100 m above ground"),
+}
+GFS_AVG_PAIRS = {("PRATE", "surface"), ("TCDC", "entire atmosphere"), ("DSWRF", "surface")}
+GEFS_AVG_PAIRS = {("TMP", "2 m above ground"), ("UGRD", "10 m above ground"), ("VGRD", "10 m above ground"), ("APCP", "surface")}
+GEFS_SPR_PAIRS = {
+    ("TMP", "2 m above ground"), ("UGRD", "10 m above ground"), ("VGRD", "10 m above ground"),
+    ("DSWRF", "surface"), ("PRMSL", "mean sea level"),
+}
+
+_TLS = threading.local()
+_SRC_LOCK = threading.Lock()
+SRC_COUNTS = {"gfs_s3": 0, "gfs_nomads": 0, "gefs_s3": 0, "gefs_nomads": 0, "gespr_s3": 0, "gespr_nomads": 0, "ecmwf": 0}
 
 
-def _get_with_retry(url: str, params: dict, timeout: int = 60, retries: int = 3) -> requests.Response | None:
+def _get_session() -> requests.Session:
+    sess = getattr(_TLS, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.headers.update({"User-Agent": USER_AGENT})
+        _TLS.session = sess
+    return sess
+
+
+def _inc_src(key: str):
+    with _SRC_LOCK:
+        SRC_COUNTS[key] += 1
+
+
+def _get_with_retry(url: str, params: dict | None = None, headers: dict | None = None, timeout: int = 60, retries: int = 3, ok_codes=(200,)) -> requests.Response | None:
+    sess = _get_session()
     for attempt in range(retries):
         try:
-            r = SESSION.get(url, params=params, timeout=timeout)
-            if r.status_code == 200:
+            r = sess.get(url, params=params, headers=headers, timeout=timeout)
+            if r.status_code in ok_codes:
                 return r
             if r.status_code not in (429, 500, 502, 503, 504):
                 return r
@@ -40,8 +78,115 @@ def _get_with_retry(url: str, params: dict, timeout: int = 60, retries: int = 3)
     return None
 
 
+def _merge_ranges(ranges: list[tuple[int, int | None]]) -> list[tuple[int, int | None]]:
+    if not ranges:
+        return []
+    ordered = sorted(ranges, key=lambda x: x[0])
+    merged: list[tuple[int, int | None]] = [ordered[0]]
+    for start, end in ordered[1:]:
+        ps, pe = merged[-1]
+        if pe is None or start <= pe + 1:
+            new_end = None if (pe is None or end is None) else max(pe, end)
+            merged[-1] = (ps, new_end)
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def _parse_noaa_idx(idx_text: str, exact_pairs: set[tuple[str, str]], avg_pairs: set[tuple[str, str]] | None = None) -> list[tuple[int, int | None]]:
+    lines = [ln for ln in idx_text.splitlines() if ln.strip()]
+    entries = []
+    for ln in lines:
+        parts = ln.split(":")
+        if len(parts) < 6:
+            continue
+        try:
+            offset = int(parts[1])
+        except ValueError:
+            continue
+        entries.append((offset, parts[3], parts[4], parts[5]))
+    chosen: list[tuple[int, int | None]] = []
+    avg_hits: dict[tuple[str, str], tuple[int, int | None]] = {}
+    avg_fallback: dict[tuple[str, str], tuple[int, int | None]] = {}
+    for idx, (start, var, level, tinfo) in enumerate(entries):
+        end = entries[idx + 1][0] - 1 if idx + 1 < len(entries) else None
+        key = (var, level)
+        if key in exact_pairs:
+            chosen.append((start, end))
+        elif avg_pairs and key in avg_pairs:
+            if "ave fcst" in tinfo:
+                avg_hits[key] = (start, end)
+            elif key not in avg_fallback and ("anl" in tinfo or "hour fcst" in tinfo):
+                avg_fallback[key] = (start, end)
+    if avg_pairs:
+        for key in avg_pairs:
+            if key in avg_hits:
+                chosen.append(avg_hits[key])
+            elif key in avg_fallback and key[0] != "DSWRF":
+                chosen.append(avg_fallback[key])
+    return _merge_ranges(chosen)
+
+
+def _fetch_byte_ranges(url: str, ranges: list[tuple[int, int | None]], timeout: int = 60, retries: int = 3) -> str | None:
+    if not ranges:
+        return None
+    chunks = []
+    for start, end in ranges:
+        rng = f"bytes={start}-" if end is None else f"bytes={start}-{end}"
+        r = _get_with_retry(url, headers={"Range": rng}, timeout=timeout, retries=retries, ok_codes=(200, 206))
+        if r is None or r.status_code != 206 or not r.content:
+            return None
+        chunks.append(r.content)
+    tmp = tempfile.NamedTemporaryFile(suffix=".grib2", delete=False)
+    for c in chunks:
+        tmp.write(c)
+    tmp.close()
+    return tmp.name
+
+
+def _write_temp_grib(content: bytes) -> str:
+    tmp = tempfile.NamedTemporaryFile(suffix=".grib2", delete=False)
+    tmp.write(content)
+    tmp.close()
+    return tmp.name
+
+
+def _download_and_parse(items: list, fetch_fn, parse_fn, batch_size: int = 16):
+    # Parallel network downloads, serial cfgrib/ecCodes decode (ecCodes is not guaranteed thread-safe).
+    for start in range(0, len(items), batch_size):
+        batch = items[start:start + batch_size]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            paths = list(pool.map(fetch_fn, batch))
+        for item, path in zip(batch, paths):
+            if not path:
+                yield item, None
+                continue
+            try:
+                yield item, parse_fn(path)
+            except Exception as exc:
+                print(f"Warning: parse failed for {item}: {exc}")
+                yield item, None
+            finally:
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
+
+
+def _crop_india(ds):
+    lat_vals = ds.latitude.values
+    lat_slice = slice(LAT_MAX, LAT_MIN) if float(lat_vals[0]) > float(lat_vals[-1]) else slice(LAT_MIN, LAT_MAX)
+    lon_vals = ds.longitude.values
+    lon_slice = slice(LON_MIN, LON_MAX) if float(lon_vals[0]) < float(lon_vals[-1]) else slice(LON_MAX, LON_MIN)
+    return ds.sel(latitude=lat_slice, longitude=lon_slice)
+
+
 def _gfs_probe_ok(date_str: str, cycle: str, fhr: int) -> bool:
-    r = _get_with_retry(
+    idx_url = f"{S3_GFS}/gfs.{date_str}/{cycle}/atmos/gfs.t{cycle}z.pgrb2.0p25.f{fhr:03d}.idx"
+    r = _get_with_retry(idx_url, timeout=20, retries=2)
+    if r is not None and r.status_code == 200 and ":TMP:2 m above ground:" in r.text:
+        return True
+    r2 = _get_with_retry(
         NOMADS_GFS,
         {
             "dir": f"/gfs.{date_str}/{cycle}/atmos",
@@ -52,7 +197,7 @@ def _gfs_probe_ok(date_str: str, cycle: str, fhr: int) -> bool:
         timeout=30,
         retries=2,
     )
-    return bool(r is not None and r.status_code == 200)
+    return bool(r2 is not None and r2.status_code == 200)
 
 
 def find_latest_gfs_cycle():
@@ -65,13 +210,21 @@ def find_latest_gfs_cycle():
         if (d, c) in seen:
             continue
         seen.add((d, c))
-        # Ensure both f000 and f384 are published on NOMADS before picking this cycle.
         if _gfs_probe_ok(d, c, 0) and _gfs_probe_ok(d, c, 384):
             return d, c
     raise RuntimeError("No complete recent NOAA GFS cycle available")
 
 
 def fetch_gfs_step(date_str: str, cycle: str, fhr: int) -> str | None:
+    base_url = f"{S3_GFS}/gfs.{date_str}/{cycle}/atmos/gfs.t{cycle}z.pgrb2.0p25.f{fhr:03d}"
+    idx_r = _get_with_retry(f"{base_url}.idx", timeout=25, retries=2)
+    if idx_r is not None and idx_r.status_code == 200:
+        ranges = _parse_noaa_idx(idx_r.text, GFS_EXACT_PAIRS, GFS_AVG_PAIRS)
+        path = _fetch_byte_ranges(base_url, ranges, timeout=60, retries=3)
+        if path:
+            _inc_src("gfs_s3")
+            return path
+    # Automatic per-step fallback to NOMADS CGI subregion filter.
     r = _get_with_retry(
         NOMADS_GFS,
         {
@@ -92,14 +245,16 @@ def fetch_gfs_step(date_str: str, cycle: str, fhr: int) -> str | None:
     )
     if r is None or r.status_code != 200 or not r.content:
         return None
-    tmp = tempfile.NamedTemporaryFile(suffix=".grib2", delete=False)
-    tmp.write(r.content)
-    tmp.close()
-    return tmp.name
+    _inc_src("gfs_nomads")
+    return _write_temp_grib(r.content)
 
 
 def _gefs_probe_ok(date_str: str, fhr: int) -> bool:
-    r = _get_with_retry(
+    idx_url = f"{S3_GEFS}/gefs.{date_str}/00/atmos/pgrb2ap5/geavg.t00z.pgrb2a.0p50.f{fhr:03d}.idx"
+    r = _get_with_retry(idx_url, timeout=20, retries=2)
+    if r is not None and r.status_code == 200 and ":TMP:2 m above ground:" in r.text:
+        return True
+    r2 = _get_with_retry(
         NOMADS_GEFS,
         {
             "dir": f"/gefs.{date_str}/00/atmos/pgrb2ap5",
@@ -110,7 +265,7 @@ def _gefs_probe_ok(date_str: str, fhr: int) -> bool:
         timeout=25,
         retries=2,
     )
-    return bool(r is not None and r.status_code == 200)
+    return bool(r2 is not None and r2.status_code == 200)
 
 
 def find_latest_gefs_cycle(cycle_dt: datetime.datetime) -> datetime.datetime | None:
@@ -123,6 +278,14 @@ def find_latest_gefs_cycle(cycle_dt: datetime.datetime) -> datetime.datetime | N
 
 
 def fetch_gefs_step(date_str: str, fhr: int) -> str | None:
+    base_url = f"{S3_GEFS}/gefs.{date_str}/00/atmos/pgrb2ap5/geavg.t00z.pgrb2a.0p50.f{fhr:03d}"
+    idx_r = _get_with_retry(f"{base_url}.idx", timeout=20, retries=2)
+    if idx_r is not None and idx_r.status_code == 200:
+        ranges = _parse_noaa_idx(idx_r.text, GEFS_AVG_PAIRS)
+        path = _fetch_byte_ranges(base_url, ranges, timeout=60, retries=2)
+        if path:
+            _inc_src("gefs_s3")
+            return path
     r = _get_with_retry(
         NOMADS_GEFS,
         {
@@ -138,13 +301,19 @@ def fetch_gefs_step(date_str: str, fhr: int) -> str | None:
     )
     if r is None or r.status_code != 200 or not r.content:
         return None
-    tmp = tempfile.NamedTemporaryFile(suffix=".grib2", delete=False)
-    tmp.write(r.content)
-    tmp.close()
-    return tmp.name
+    _inc_src("gefs_nomads")
+    return _write_temp_grib(r.content)
 
 
 def fetch_gefs_spread_step(date_str: str, fhr: int) -> str | None:
+    base_url = f"{S3_GEFS}/gefs.{date_str}/00/atmos/pgrb2ap5/gespr.t00z.pgrb2a.0p50.f{fhr:03d}"
+    idx_r = _get_with_retry(f"{base_url}.idx", timeout=20, retries=2)
+    if idx_r is not None and idx_r.status_code == 200:
+        ranges = _parse_noaa_idx(idx_r.text, GEFS_SPR_PAIRS)
+        path = _fetch_byte_ranges(base_url, ranges, timeout=60, retries=2)
+        if path:
+            _inc_src("gespr_s3")
+            return path
     r = _get_with_retry(
         NOMADS_GEFS,
         {
@@ -162,10 +331,51 @@ def fetch_gefs_spread_step(date_str: str, fhr: int) -> str | None:
     )
     if r is None or r.status_code != 200 or not r.content:
         return None
-    tmp = tempfile.NamedTemporaryFile(suffix=".grib2", delete=False)
-    tmp.write(r.content)
-    tmp.close()
-    return tmp.name
+    _inc_src("gespr_nomads")
+    return _write_temp_grib(r.content)
+
+
+def find_latest_ecmwf_cycle() -> tuple[str, str] | None:
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    seen = set()
+    for offset in (7, 19, 31):
+        dt = now_utc - datetime.timedelta(hours=offset)
+        c = "12" if dt.hour >= 12 else "00"
+        d = dt.strftime("%Y%m%d")
+        if (d, c) in seen:
+            continue
+        seen.add((d, c))
+        idx0 = f"{ECMWF_BASE}/{d}/{c}z/ifs/0p25/oper/{d}{c}0000-0h-oper-fc.index"
+        idx240 = f"{ECMWF_BASE}/{d}/{c}z/ifs/0p25/oper/{d}{c}0000-240h-oper-fc.index"
+        r0 = _get_with_retry(idx0, timeout=20, retries=2)
+        r240 = _get_with_retry(idx240, timeout=20, retries=2) if r0 is not None and r0.status_code == 200 else None
+        if r240 is not None and r240.status_code == 200:
+            return d, c
+    return None
+
+
+def fetch_ecmwf_step(date_str: str, cycle: str, fhr: int) -> str | None:
+    stem = f"{ECMWF_BASE}/{date_str}/{cycle}z/ifs/0p25/oper/{date_str}{cycle}0000-{fhr}h-oper-fc"
+    idx_r = _get_with_retry(f"{stem}.index", timeout=25, retries=3)
+    if idx_r is None or idx_r.status_code != 200:
+        return None
+    ranges: list[tuple[int, int | None]] = []
+    for ln in idx_r.text.splitlines():
+        if not ln.strip():
+            continue
+        obj = json.loads(ln)
+        param = obj.get("param")
+        if obj.get("levtype") != "sfc" or param not in ECMWF_PARAMS:
+            continue
+        if fhr == 0 and param in ("ssrd", "10fg", "tp"):
+            continue
+        off = int(obj["_offset"])
+        length = int(obj["_length"])
+        ranges.append((off, off + length - 1))
+    path = _fetch_byte_ranges(f"{stem}.grib2", _merge_ranges(ranges), timeout=60, retries=3)
+    if path:
+        _inc_src("ecmwf")
+    return path
 
 
 def _open_var(grib_path: str, var_name: str, filter_candidates: list[dict], fallback):
@@ -177,7 +387,7 @@ def _open_var(grib_path: str, var_name: str, filter_candidates: list[dict], fall
                 backend_kwargs={"filter_by_keys": fk, "indexpath": ""},
             )
             if var_name in ds:
-                arr = np.nan_to_num(ds[var_name].values, nan=0.0)
+                arr = np.nan_to_num(_crop_india(ds[var_name]).values, nan=0.0)
                 ds.close()
                 return arr
             ds.close()
@@ -196,7 +406,7 @@ def _open_var_opt(grib_path: str, filter_candidates: list[dict]):
             )
             if ds.data_vars:
                 vname = next(iter(ds.data_vars))
-                arr = np.asarray(ds[vname].values, dtype=float)
+                arr = np.asarray(_crop_india(ds[vname]).values, dtype=float)
                 ds.close()
                 return arr
             ds.close()
@@ -222,8 +432,8 @@ def _agg(steps, idx: int, i: int, j: int, fn, scale: float = 1.0, ndigits: int =
 
 
 def extract_arrays(grib_path: str):
-    ds_2m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""})
-    ds_10m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 10}, "indexpath": ""})
+    ds_2m = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""}))
+    ds_10m = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 10}, "indexpath": ""}))
     lats = [round(float(x), 2) for x in ds_2m.latitude.values]
     lons = [round(float(x), 2) for x in ds_2m.longitude.values]
     t2m = ds_2m["t2m"].values - 273.15
@@ -297,8 +507,8 @@ def extract_arrays(grib_path: str):
 
 
 def extract_gefs_arrays(grib_path: str):
-    ds_2m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""})
-    ds_10m = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 10}, "indexpath": ""})
+    ds_2m = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""}))
+    ds_10m = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 10}, "indexpath": ""}))
     lats = [round(float(x), 2) for x in ds_2m.latitude.values]
     lons = [round(float(x), 2) for x in ds_2m.longitude.values]
     t2m = np.nan_to_num(ds_2m["t2m"].values - 273.15, nan=0.0)
@@ -341,11 +551,37 @@ def extract_gefs_spread_arrays(grib_path: str):
         {"typeOfLevel": "meanSea", "shortName": "prmsl"},
         {"typeOfLevel": "meanSea", "shortName": "msl"},
     ])
-    ds_ref = xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""})
+    ds_ref = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"typeOfLevel": "heightAboveGround", "level": 2}, "indexpath": ""}))
     lats = [round(float(x), 2) for x in ds_ref.latitude.values]
     lons = [round(float(x), 2) for x in ds_ref.longitude.values]
     ds_ref.close()
     return lats, lons, t_spr, w_spr, dswrf_spr, prmsl_spr
+
+
+def extract_ecmwf_arrays(grib_path: str):
+    ds_ref = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"shortName": "2t"}, "indexpath": ""}))
+    lats = [round(float(x), 2) for x in ds_ref.latitude.values]
+    lons = [round(float(x), 2) for x in ds_ref.longitude.values]
+    t2m = np.asarray(ds_ref[next(iter(ds_ref.data_vars))].values, dtype=float) - 273.15
+    ds_ref.close()
+    d2m_k = _open_var_opt(grib_path, [{"shortName": "2d"}])
+    if d2m_k is not None:
+        td = d2m_k - 273.15
+        rh = np.clip(100.0 * np.exp(17.625 * td / (243.04 + td)) / np.exp(17.625 * t2m / (243.04 + t2m)), 0.0, 100.0)
+    else:
+        rh = None
+    u10 = _open_var_opt(grib_path, [{"shortName": "10u"}])
+    v10 = _open_var_opt(grib_path, [{"shortName": "10v"}])
+    w10 = np.sqrt(u10**2 + v10**2) * 3.6 if u10 is not None and v10 is not None else None
+    u100 = _open_var_opt(grib_path, [{"shortName": "100u"}])
+    v100 = _open_var_opt(grib_path, [{"shortName": "100v"}])
+    w100 = np.sqrt(u100**2 + v100**2) * 3.6 if u100 is not None and v100 is not None else None
+    gust_ms = _open_var_opt(grib_path, [{"shortName": "10fg"}])
+    gust = gust_ms * 3.6 if gust_ms is not None else None
+    prmsl = _open_var_opt(grib_path, [{"shortName": "msl"}])
+    tp_m = _open_var_opt(grib_path, [{"shortName": "tp"}])
+    ssrd_jm2 = _open_var_opt(grib_path, [{"shortName": "ssrd"}])
+    return lats, lons, t2m, rh, w10, w100, gust, prmsl, tp_m, ssrd_jm2
 
 
 def build_radar_png(lats, u10, v10, prate) -> bytes:
@@ -513,22 +749,16 @@ def _format_daily(daily_buckets, spread_buckets, i: int, j: int, si: int | None,
     return daily
 
 
-def build_airport_archive(
-    lats, lons, hourly_steps, daily_buckets, cycle_str: str, updated_at: str,
-    spread_buckets=None, spread_lats=None, spread_lons=None,
-) -> dict | None:
-    """Fetch active Indian ICAO airport coordinates from NOAA AWC and snapshot GFS forecasts for verification."""
+def _fetch_active_indian_airports() -> list[dict]:
     url = "https://aviationweather.gov/api/data/metar?bbox=6.5,68.0,35.5,97.5&format=json"
-    r = _get_with_retry(url, {}, timeout=20, retries=2)
+    r = _get_with_retry(url, timeout=20, retries=2)
     if r is None or r.status_code != 200:
-        return None
+        return []
     raw = r.json()
     if not isinstance(raw, list):
-        return None
-
+        return []
     seen = set()
-    stations = []
-    step0 = hourly_steps[0]
+    out = []
     for item in raw:
         icao = str(item.get("icaoId") or "").upper()
         if not re.match(r"^(VA|VE|VI|VO)[A-Z0-9]{2}$", icao) or icao in seen:
@@ -540,27 +770,103 @@ def build_airport_archive(
         if not (LAT_MIN <= lat <= LAT_MAX and LON_MIN <= lon <= LON_MAX):
             continue
         seen.add(icao)
+        out.append({"icaoId": icao, "lat": float(lat), "lon": float(lon)})
+    return out
 
+
+def build_airport_archive(
+    lats, lons, hourly_steps, daily_buckets, cycle_str: str, updated_at: str,
+    spread_buckets=None, spread_lats=None, spread_lons=None, airports: list[dict] | None = None,
+) -> dict | None:
+    """Snapshot GFS forecasts at active Indian ICAO airport coordinates for rolling verification."""
+    airports = airports if airports is not None else _fetch_active_indian_airports()
+    if not airports:
+        return None
+    stations = []
+    step0 = hourly_steps[0]
+    for ap in airports:
+        lat, lon = ap["lat"], ap["lon"]
         i = min(range(len(lats)), key=lambda k: abs(lats[k] - lat))
         j = min(range(len(lons)), key=lambda k: abs(lons[k] - lon))
         si = min(range(len(spread_lats)), key=lambda k: abs(spread_lats[k] - lat)) if spread_lats else None
         sj = min(range(len(spread_lons)), key=lambda k: abs(spread_lons[k] - lon)) if spread_lons else None
         stations.append({
-            "icaoId": icao,
-            "lat": round(float(lat), 4),
-            "lon": round(float(lon), 4),
+            "icaoId": ap["icaoId"],
+            "lat": round(lat, 4),
+            "lon": round(lon, 4),
             "gridLat": lats[i],
             "gridLon": lons[j],
             "live": _format_live(step0, i, j),
             "hourly_24h": _format_hourly(hourly_steps, i, j),
             "daily_16d": _format_daily(daily_buckets, spread_buckets, i, j, si, sj),
         })
-
-    if not stations:
-        return None
     return {
         "source": "NOAA-GFS-0.25",
         "license": "US Government Public Domain (17 USC 105)",
+        "cycle": cycle_str,
+        "updatedAt": updated_at,
+        "count": len(stations),
+        "stations": stations,
+    }
+
+
+def build_ecmwf_airports(lats, lons, ecmwf_steps: dict, cycle_str: str, updated_at: str, airports: list[dict]) -> dict | None:
+    if not airports or not ecmwf_steps:
+        return None
+    fhrs = sorted(ecmwf_steps.keys())
+    stations = []
+    for ap in airports:
+        lat, lon = ap["lat"], ap["lon"]
+        i = min(range(len(lats)), key=lambda k: abs(lats[k] - lat))
+        j = min(range(len(lons)), key=lambda k: abs(lons[k] - lon))
+        series = []
+        prev_h = prev_tp = prev_ssrd = None
+        for h in fhrs:
+            t2m, rh, w10, w100, gust, prmsl, tp_m, ssrd_jm2 = ecmwf_steps[h]
+            # ECMWF tp (m) and ssrd (J/m2) are cumulative from step=0; de-accumulate over step interval.
+            p_mm = dswrf = None
+            cur_tp = float(tp_m[i, j]) if tp_m is not None and np.isfinite(tp_m[i, j]) else None
+            cur_ssrd = float(ssrd_jm2[i, j]) if ssrd_jm2 is not None and np.isfinite(ssrd_jm2[i, j]) else None
+            if prev_h is not None and h > prev_h:
+                dt_s = (h - prev_h) * 3600.0
+                if cur_tp is not None and prev_tp is not None:
+                    p_mm = round(max(0.0, (cur_tp - prev_tp) * 1000.0), 2)
+                if cur_ssrd is not None and prev_ssrd is not None:
+                    dswrf = round(max(0.0, (cur_ssrd - prev_ssrd) / dt_s), 1)
+            if h == 0:
+                prev_tp = 0.0
+                prev_ssrd = 0.0
+                prev_h = 0
+            else:
+                if cur_tp is not None:
+                    prev_tp = cur_tp
+                if cur_ssrd is not None:
+                    prev_ssrd = cur_ssrd
+                if cur_tp is not None or cur_ssrd is not None:
+                    prev_h = h
+            series.append({
+                "fhr": h,
+                "t": _val(t2m, i, j, 1.0, 1),
+                "rh": _val(rh, i, j, 1.0, 0),
+                "w": _val(w10, i, j, 1.0, 1),
+                "w100": _val(w100, i, j, 1.0, 1),
+                "gust": _val(gust, i, j, 1.0, 1),
+                "prmsl": _val(prmsl, i, j, 0.01, 1),
+                "p_mm": p_mm,
+                "dswrf": dswrf,
+            })
+        stations.append({
+            "icaoId": ap["icaoId"],
+            "lat": round(lat, 4),
+            "lon": round(lon, 4),
+            "gridLat": lats[i],
+            "gridLon": lons[j],
+            "steps": series,
+        })
+    return {
+        "source": "ECMWF-IFS-0.25",
+        "license": "CC BY 4.0",
+        "attribution": "Copyright © 2026 ECMWF. Source: ECMWF Open Data (IFS 0.25°), licensed under CC BY 4.0",
         "cycle": cycle_str,
         "updatedAt": updated_at,
         "count": len(stations),
@@ -573,60 +879,59 @@ def main():
     cycle_dt = datetime.datetime.strptime(f"{date_str}{cycle}", "%Y%m%d%H").replace(tzinfo=datetime.timezone.utc)
     print(f"Syncing GFS cycle {date_str} {cycle}Z")
 
-    # 1. Live (f000) + 24h Hourly (f001..f024)
+    # 1. Live (f000) + 24h Hourly (f001..f024) — parallel S3 byte-range download, serial cfgrib decode
     hourly_steps = {}
     lats = lons = None
     radar_bytes = None
     layers_bytes = None
     f0_uv = None
-    for fhr in range(0, 25):
-        path = fetch_gfs_step(date_str, cycle, fhr)
-        if not path:
+    for fhr, parsed in _download_and_parse(
+        list(range(0, 25)),
+        lambda h: fetch_gfs_step(date_str, cycle, h),
+        extract_arrays,
+    ):
+        if parsed is None:
             print(f"Warning: GFS f{fhr:03d} unavailable, skipping")
             continue
-        try:
-            la, lo, t2m, rh2, u10, v10, wind, prate, tcc, cape, dswrf, gust, prmsl, vis, w80, w100 = extract_arrays(path)
-            if lats is None:
-                lats, lons = la, lo
-            if fhr == 0:
-                f0_uv = (u10, v10, cape)
-            if fhr == 1:
-                # f001 has valid accumulated PRATE & TCDC (f000 analysis step omits them)
-                u_use, v_use, cape_use = f0_uv if f0_uv is not None else (u10, v10, cape)
-                cape_max = np.maximum(cape_use, cape)
-                radar_bytes = build_radar_png(lats, u_use, v_use, prate)
-                layers_bytes = build_layers_png(lats, tcc, cape_max)
-                print(f"f001 stats: prate_max={float(np.max(prate)):.6f} tcc_max={float(np.max(tcc)):.1f}% cape_max={float(np.max(cape_max)):.1f}")
-                print(
-                    "f001 energy stats: "
-                    f"dswrf_max={float(np.nanmax(dswrf)) if dswrf is not None else None} "
-                    f"w80_max={round(float(np.nanmax(w80)), 1) if w80 is not None else None} "
-                    f"w100_max={round(float(np.nanmax(w100)), 1) if w100 is not None else None} "
-                    f"gust_max={round(float(np.nanmax(gust)), 1) if gust is not None else None} "
-                    f"prmsl_min_hpa={round(float(np.nanmin(prmsl)) * 0.01, 1) if prmsl is not None else None} "
-                    f"vis_min_km={round(float(np.nanmin(vis)) * 0.001, 2) if vis is not None else None}"
-                )
-            hourly_steps[fhr] = (t2m, rh2, wind, prate, dswrf, gust, prmsl, vis, w80, w100)
-        finally:
-            os.remove(path)
+        la, lo, t2m, rh2, u10, v10, wind, prate, tcc, cape, dswrf, gust, prmsl, vis, w80, w100 = parsed
+        if lats is None:
+            lats, lons = la, lo
+        if fhr == 0:
+            f0_uv = (u10, v10, cape)
+        if fhr == 1:
+            # f001 has valid accumulated PRATE & TCDC (f000 analysis step omits them)
+            u_use, v_use, cape_use = f0_uv if f0_uv is not None else (u10, v10, cape)
+            cape_max = np.maximum(cape_use, cape)
+            radar_bytes = build_radar_png(lats, u_use, v_use, prate)
+            layers_bytes = build_layers_png(lats, tcc, cape_max)
+            print(f"f001 stats: prate_max={float(np.max(prate)):.6f} tcc_max={float(np.max(tcc)):.1f}% cape_max={float(np.max(cape_max)):.1f}")
+            print(
+                "f001 energy stats: "
+                f"dswrf_max={float(np.nanmax(dswrf)) if dswrf is not None else None} "
+                f"w80_max={round(float(np.nanmax(w80)), 1) if w80 is not None else None} "
+                f"w100_max={round(float(np.nanmax(w100)), 1) if w100 is not None else None} "
+                f"gust_max={round(float(np.nanmax(gust)), 1) if gust is not None else None} "
+                f"prmsl_min_hpa={round(float(np.nanmin(prmsl)) * 0.01, 1) if prmsl is not None else None} "
+                f"vis_min_km={round(float(np.nanmin(vis)) * 0.001, 2) if vis is not None else None}"
+            )
+        hourly_steps[fhr] = (t2m, rh2, wind, prate, dswrf, gust, prmsl, vis, w80, w100)
 
     if 0 not in hourly_steps or lats is None or lons is None or radar_bytes is None:
         raise RuntimeError("Missing core GFS f000/f001 telemetry; aborting R2 update")
 
     # 2. Days 2..16 Daily (6-hourly steps f030..f384)
     daily_buckets = {}
-    for fhr in range(30, 385, 6):
-        valid_dt = cycle_dt + datetime.timedelta(hours=fhr)
-        day_key = valid_dt.strftime("%Y-%m-%d")
-        path = fetch_gfs_step(date_str, cycle, fhr)
-        if not path:
+    for fhr, parsed in _download_and_parse(
+        list(range(30, 385, 6)),
+        lambda h: fetch_gfs_step(date_str, cycle, h),
+        extract_arrays,
+    ):
+        if parsed is None:
             print(f"Warning: GFS f{fhr:03d} unavailable, skipping")
             continue
-        try:
-            _, _, t2m, rh2, _, _, wind, prate, _, _, dswrf, gust, prmsl, vis, w80, w100 = extract_arrays(path)
-            daily_buckets.setdefault(day_key, []).append((t2m, rh2, wind, prate, dswrf, gust, prmsl, vis, w80, w100))
-        finally:
-            os.remove(path)
+        day_key = (cycle_dt + datetime.timedelta(hours=fhr)).strftime("%Y-%m-%d")
+        _, _, t2m, rh2, _, _, wind, prate, _, _, dswrf, gust, prmsl, vis, w80, w100 = parsed
+        daily_buckets.setdefault(day_key, []).append((t2m, rh2, wind, prate, dswrf, gust, prmsl, vis, w80, w100))
 
     # 3. Days 17..30 Monthly (GEFS 0.5 deg 00z cycle, f408..f720) + Days 0..16 Ensemble Spread (gespr, f006..f372)
     monthly_buckets = {}
@@ -638,40 +943,38 @@ def main():
     if gefs_cycle_dt is not None:
         gefs_date = gefs_cycle_dt.strftime("%Y%m%d")
         last_gfs_day = max(daily_buckets.keys()) if daily_buckets else ""
-        for fhr in range(408, 721, 6):
+        monthly_fhrs = [
+            fhr for fhr in range(408, 721, 6)
+            if not (last_gfs_day and (gefs_cycle_dt + datetime.timedelta(hours=fhr)).strftime("%Y-%m-%d") <= last_gfs_day)
+        ]
+        for fhr, parsed in _download_and_parse(
+            monthly_fhrs,
+            lambda h: fetch_gefs_step(gefs_date, h),
+            extract_gefs_arrays,
+        ):
+            if parsed is None:
+                continue
+            gla, glo, t2m, wind, apcp = parsed
+            if gefs_lats is None:
+                gefs_lats, gefs_lons = gla, glo
             day_key = (gefs_cycle_dt + datetime.timedelta(hours=fhr)).strftime("%Y-%m-%d")
-            if last_gfs_day and day_key <= last_gfs_day:
-                continue
-            path = fetch_gefs_step(gefs_date, fhr)
-            if not path:
-                continue
-            try:
-                gla, glo, t2m, wind, apcp = extract_gefs_arrays(path)
-                if gefs_lats is None:
-                    gefs_lats, gefs_lons = gla, glo
-                monthly_buckets.setdefault(day_key, []).append((t2m, wind, apcp))
-            except Exception as exc:
-                print(f"Warning: GEFS f{fhr:03d} parse failed: {exc}")
-            finally:
-                os.remove(path)
+            monthly_buckets.setdefault(day_key, []).append((t2m, wind, apcp))
         print(f"GEFS cycle {gefs_date}_00Z monthly_days={len(monthly_buckets)}")
 
         # Non-fatal: GEFS gespr covers Days 0..16 only (f408+ returns 404). Sample 06Z & 12Z (Indian daytime peak solar + diurnal spread).
         spread_fhrs = [f for d in range(0, 16) for f in (d * 24 + 6, d * 24 + 12)]
-        for fhr in spread_fhrs:
-            day_key = (gefs_cycle_dt + datetime.timedelta(hours=fhr)).strftime("%Y-%m-%d")
-            path = fetch_gefs_spread_step(gefs_date, fhr)
-            if not path:
+        for fhr, parsed in _download_and_parse(
+            spread_fhrs,
+            lambda h: fetch_gefs_spread_step(gefs_date, h),
+            extract_gefs_spread_arrays,
+        ):
+            if parsed is None:
                 continue
-            try:
-                sla, slo, t_spr, w_spr, dswrf_spr, prmsl_spr = extract_gefs_spread_arrays(path)
-                if spread_lats is None:
-                    spread_lats, spread_lons = sla, slo
-                spread_buckets.setdefault(day_key, []).append((t_spr, w_spr, dswrf_spr, prmsl_spr))
-            except Exception as exc:
-                print(f"Warning: GEFS spread f{fhr:03d} parse failed: {exc}")
-            finally:
-                os.remove(path)
+            sla, slo, t_spr, w_spr, dswrf_spr, prmsl_spr = parsed
+            if spread_lats is None:
+                spread_lats, spread_lons = sla, slo
+            day_key = (gefs_cycle_dt + datetime.timedelta(hours=fhr)).strftime("%Y-%m-%d")
+            spread_buckets.setdefault(day_key, []).append((t_spr, w_spr, dswrf_spr, prmsl_spr))
         if spread_buckets:
             gefs_spread_cycle = f"{gefs_date}_00Z"
             sample_day = sorted(spread_buckets.keys())[0]
@@ -687,6 +990,8 @@ def main():
             print("Warning: No GEFS spread (gespr) steps available; spread fields omitted")
     else:
         print("Warning: No GEFS extended f408+ cycle available; monthly_30d and spread omitted")
+
+    print(f"NOAA source stats: {SRC_COUNTS}")
 
     # 4. Slice into 2x2 deg tiles
     tiles = {}
@@ -777,11 +1082,17 @@ def main():
         )
 
     # 6. Non-fatal append-only airport forecast snapshot for rolling verification archive
+    try:
+        airports = _fetch_active_indian_airports()
+    except Exception as exc:
+        print(f"Warning: active Indian airport fetch failed (non-fatal): {exc}")
+        airports = []
     archive_info = None
     try:
         archive = build_airport_archive(
             lats, lons, hourly_steps, daily_buckets, f"{date_str}_{cycle}Z", updated_at,
             spread_buckets=spread_buckets, spread_lats=spread_lats, spread_lons=spread_lons,
+            airports=airports,
         )
         if archive:
             archive_key = f"archive/gfs/{cycle_dt:%Y/%m/%d}/{date_str}_{cycle}Z_airports.json"
@@ -800,10 +1111,60 @@ def main():
     except Exception as exc:
         print(f"Warning: GFS airport archive failed (non-fatal): {exc}")
 
+    # 7. Non-fatal ECMWF Open Data (IFS 0.25 deg, CC BY 4.0) for multi-model blending & verification
+    ecmwf_cycle_str = None
+    try:
+        ec_cyc = find_latest_ecmwf_cycle() if airports else None
+        if ec_cyc is not None:
+            ec_date, ec_hr = ec_cyc
+            ec_dt = datetime.datetime.strptime(f"{ec_date}{ec_hr}", "%Y%m%d%H").replace(tzinfo=datetime.timezone.utc)
+            ec_steps = {}
+            ec_lats = ec_lons = None
+            for fhr, parsed in _download_and_parse(
+                ECMWF_STEPS,
+                lambda h: fetch_ecmwf_step(ec_date, ec_hr, h),
+                extract_ecmwf_arrays,
+                batch_size=8,
+            ):
+                if parsed is None:
+                    print(f"Warning: ECMWF f{fhr:03d} unavailable, skipping")
+                    continue
+                ela, elo, *rest = parsed
+                if ec_lats is None:
+                    ec_lats, ec_lons = ela, elo
+                ec_steps[fhr] = tuple(rest)
+            ec_payload = build_ecmwf_airports(ec_lats, ec_lons, ec_steps, f"{ec_date}_{ec_hr}Z", updated_at, airports) if ec_lats else None
+            if ec_payload:
+                ecmwf_cycle_str = f"{ec_date}_{ec_hr}Z"
+                ec_bytes = json.dumps(ec_payload, separators=(",", ":")).encode("utf-8")
+                r2.put_object(
+                    Bucket=bucket,
+                    Key="ecmwf/v1/airports.json",
+                    Body=ec_bytes,
+                    ContentType="application/json",
+                    CacheControl="public, max-age=1800, s-maxage=3600",
+                )
+                ec_arch_key = f"archive/ecmwf/{ec_dt:%Y/%m/%d}/{ecmwf_cycle_str}_airports.json"
+                r2.put_object(
+                    Bucket=bucket,
+                    Key=ec_arch_key,
+                    Body=ec_bytes,
+                    ContentType="application/json",
+                    CacheControl="public, max-age=86400, immutable",
+                )
+                print(f"Uploaded ECMWF {ecmwf_cycle_str}: {len(ec_steps)} steps, {ec_payload['count']} airports ({len(ec_bytes)} B) -> ecmwf/v1/airports.json + {ec_arch_key}")
+            else:
+                print("Warning: ECMWF Open Data payload empty; skipped")
+        else:
+            print("Warning: ECMWF Open Data cycle unavailable or no airports; skipped")
+    except Exception as exc:
+        print(f"Warning: ECMWF Open Data failed (non-fatal): {exc}")
+
     manifest = {
         "source": "NOAA-GFS-0.25",
         "cycle": f"{date_str}_{cycle}Z",
         "gefsSpreadCycle": gefs_spread_cycle,
+        "ecmwfCycle": ecmwf_cycle_str,
         "bounds": {"south": LAT_MIN, "north": LAT_MAX, "west": LON_MIN, "east": LON_MAX},
         "rows": len(lats),
         "cols": len(lons),
