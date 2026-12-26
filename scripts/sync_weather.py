@@ -310,6 +310,86 @@ def build_india_summary(cities, lats, lons, t0, rh0, w0, prate1, cycle_str: str,
     }
 
 
+def build_airport_archive(lats, lons, hourly_steps, daily_buckets, cycle_str: str, updated_at: str) -> dict | None:
+    """Fetch active Indian ICAO airport coordinates from NOAA AWC and snapshot GFS forecasts for verification."""
+    url = "https://aviationweather.gov/api/data/metar?bbox=6.5,68.0,35.5,97.5&format=json"
+    r = _get_with_retry(url, {}, timeout=20, retries=2)
+    if r is None or r.status_code != 200:
+        return None
+    raw = r.json()
+    if not isinstance(raw, list):
+        return None
+
+    seen = set()
+    stations = []
+    t0, rh0, w0, _ = hourly_steps[0]
+    for item in raw:
+        icao = str(item.get("icaoId") or "").upper()
+        if not re.match(r"^(VA|VE|VI|VO)[A-Z0-9]{2}$", icao) or icao in seen:
+            continue
+        lat = item.get("lat")
+        lon = item.get("lon")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            continue
+        if not (LAT_MIN <= lat <= LAT_MAX and LON_MIN <= lon <= LON_MAX):
+            continue
+        seen.add(icao)
+
+        i = min(range(len(lats)), key=lambda k: abs(lats[k] - lat))
+        j = min(range(len(lons)), key=lambda k: abs(lons[k] - lon))
+        hourly = [
+            {
+                "fhr": h,
+                "t": round(float(hourly_steps[h][0][i, j]), 1),
+                "rh": round(float(hourly_steps[h][1][i, j]), 0),
+                "w": round(float(hourly_steps[h][2][i, j]), 1),
+                "p": round(float(hourly_steps[h][3][i, j]) * 3600, 2),
+            }
+            for h in range(1, 25)
+            if h in hourly_steps
+        ]
+        daily = []
+        for day_key in sorted(daily_buckets.keys()):
+            steps = daily_buckets[day_key]
+            temps = [float(s[0][i, j]) for s in steps]
+            rhs = [float(s[1][i, j]) for s in steps]
+            winds = [float(s[2][i, j]) for s in steps]
+            prates = [float(s[3][i, j]) * 21600 for s in steps]
+            daily.append({
+                "date": day_key,
+                "t_min": round(min(temps), 1),
+                "t_max": round(max(temps), 1),
+                "rh_avg": round(sum(rhs) / len(rhs), 0),
+                "w_max": round(max(winds), 1),
+                "p_sum": round(sum(prates), 2),
+            })
+        stations.append({
+            "icaoId": icao,
+            "lat": round(float(lat), 4),
+            "lon": round(float(lon), 4),
+            "gridLat": lats[i],
+            "gridLon": lons[j],
+            "live": {
+                "t": round(float(t0[i, j]), 1),
+                "rh": round(float(rh0[i, j]), 0),
+                "w": round(float(w0[i, j]), 1),
+            },
+            "hourly_24h": hourly,
+            "daily_16d": daily,
+        })
+
+    if not stations:
+        return None
+    return {
+        "source": "NOAA-GFS-0.25",
+        "license": "US Government Public Domain (17 USC 105)",
+        "cycle": cycle_str,
+        "updatedAt": updated_at,
+        "count": len(stations),
+        "stations": stations,
+    }
+
+
 def main():
     date_str, cycle = find_latest_gfs_cycle()
     cycle_dt = datetime.datetime.strptime(f"{date_str}{cycle}", "%Y%m%d%H").replace(tzinfo=datetime.timezone.utc)
@@ -498,6 +578,29 @@ def main():
             ContentType="application/json",
             CacheControl="public, max-age=300, s-maxage=1800",
         )
+
+    # 6. Non-fatal append-only airport forecast snapshot for rolling verification archive
+    archive_info = None
+    try:
+        archive = build_airport_archive(
+            lats, lons, hourly_steps, daily_buckets, f"{date_str}_{cycle}Z", updated_at
+        )
+        if archive:
+            archive_key = f"archive/gfs/{cycle_dt:%Y/%m/%d}/{date_str}_{cycle}Z_airports.json"
+            archive_bytes = json.dumps(archive, separators=(",", ":")).encode("utf-8")
+            r2.put_object(
+                Bucket=bucket,
+                Key=archive_key,
+                Body=archive_bytes,
+                ContentType="application/json",
+                CacheControl="public, max-age=86400, immutable",
+            )
+            archive_info = f"{archive_key} ({len(archive_bytes)} B, {archive['count']} airports)"
+            print(f"Archived GFS airport snapshot: {archive_info}")
+        else:
+            print("Warning: GFS airport archive skipped (no active Indian ICAO stations returned)")
+    except Exception as exc:
+        print(f"Warning: GFS airport archive failed (non-fatal): {exc}")
 
     manifest = {
         "source": "NOAA-GFS-0.25",
