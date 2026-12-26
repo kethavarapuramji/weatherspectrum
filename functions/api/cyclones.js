@@ -1,6 +1,8 @@
 /**
- * /api/cyclones — Real-Time Synoptic Tropical Cyclone Telemetry Engine
- * Proprietary Synoptic Telemetry Matrix — Zero Stale / Zero Mock Data
+ * /api/cyclones — Active Tropical Cyclone Feed (Public Domain Sources)
+ * Upstream Sources: NOAA NHC CurrentStorms (Atlantic & E/C Pacific) + NASA EONET v3 severeStorms
+ * Note: North Indian Ocean (Bay of Bengal / Arabian Sea) coverage via EONET event feeds only
+ *       until direct JTWC / RSMC advisory ingestion is enabled. Always cross-check IMD RSMC New Delhi.
  * Freshness Threshold: < 24 Hours. Older or dissipated storms are strictly excluded.
  */
 
@@ -97,8 +99,10 @@ export async function onRequest() {
           movement: s.movement || 'Live advisory telemetry tracking',
           advisory: `${cat} ${name}. Active synoptic surveillance ongoing.`,
           forecastTrack: [{ time: 'Current Fix', lat, lon, wind: windKmh, p }],
-          source: 'Weather Spectrum Synoptic Telemetry',
-          updatedAt: s.lastUpdate || new Date().toISOString()
+          source: 'NOAA National Hurricane Center (NHC)',
+          sourceUrl: 'https://www.nhc.noaa.gov/CurrentStorms.json',
+          license: 'US Government Public Domain (17 USC 105)',
+          updatedAt: s.lastUpdate || null
         });
       }
     }
@@ -142,10 +146,11 @@ export async function onRequest() {
         const p = null;
 
         // Build track from actual historical geometry points rather than synthetic offsets
-        const actualTrack = geoms.slice(-5).map((g, idx) => {
-          const gTime = idx === geoms.length - 1 ? 'Current Fix' : `T-${(geoms.length - 1 - idx) * 6}h`;
+        const recentGeoms = geoms.slice(-5);
+        const actualTrack = recentGeoms.map((g, idx) => {
+          const isLatest = idx === recentGeoms.length - 1;
           return {
-            time: gTime,
+            time: isLatest ? 'Current Fix' : g.date,
             lat: parseFloat(g.coordinates[1].toFixed(2)),
             lon: parseFloat(g.coordinates[0].toFixed(2)),
             wind: windKmh,
@@ -163,10 +168,12 @@ export async function onRequest() {
           sustainedWind: windKmh !== null ? `${windKmh} km/h (Gales to ${Math.round(windKmh * 1.25)} km/h)` : 'Not reported',
           gusts: windKmh !== null ? `${Math.round(windKmh * 1.25)} km/h` : 'Not reported',
           category: cat,
-          movement: 'Observed track from satellite synoptic telemetry',
-          advisory: `${cat} ${cleanName}. High-resolution satellite & synoptic surveillance active.`,
+          movement: 'Observed track from NASA EONET event geometry',
+          advisory: `${cat} ${cleanName}. Cross-check official RSMC / IMD bulletins for local warnings.`,
           forecastTrack: actualTrack.length > 0 ? actualTrack : [{ time: 'Current Fix', lat, lon, wind: windKmh, p }],
-          source: 'Weather Spectrum Synoptic Telemetry',
+          source: 'NASA EONET v3 (severeStorms)',
+          sourceUrl: e.link || EONET_URL,
+          license: 'US Government Public Domain (17 USC 105)',
           updatedAt: latest.date
         });
       }
@@ -179,9 +186,24 @@ export async function onRequest() {
     cyclones,
     count: cyclones.length,
     status: cyclones.length === 0
-      ? 'All oceanic basins nominal. No active tropical cyclones detected in the past 24 hours.'
-      : `${cyclones.length} active tropical cyclone system(s) under real-time telemetry surveillance.`,
-    source: 'Weather Spectrum Synoptic Telemetry Matrix',
+      ? 'No active tropical cyclones reported by NOAA NHC or NASA EONET v3 in the past 24 hours. For North Indian Ocean (Bay of Bengal / Arabian Sea) official bulletins, cross-check IMD RSMC New Delhi (mausam.imd.gov.in).'
+      : `${cyclones.length} active tropical cyclone system(s) reported by upstream public-domain feeds within the past 24 hours.`,
+    sources: [
+      {
+        name: 'NOAA NHC CurrentStorms',
+        coverage: 'North Atlantic & Eastern/Central Pacific only',
+        license: 'US Government Public Domain (17 USC 105)',
+        url: NHC_URL
+      },
+      {
+        name: 'NASA EONET v3 (severeStorms)',
+        coverage: 'Global event feed (may lag or omit weak North Indian Ocean depressions)',
+        license: 'US Government Public Domain (17 USC 105)',
+        url: EONET_URL
+      }
+    ],
+    officialReference: 'https://rsmcnewdelhi.imd.gov.in/',
+    coverageNote: 'Direct JTWC and RSMC advisory ingestion for Bay of Bengal / Arabian Sea is planned; current Indian basin coverage relies on NASA EONET v3 event reports.',
     updatedAt: new Date().toISOString()
   }), { headers });
 }

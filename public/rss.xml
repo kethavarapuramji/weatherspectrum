@@ -5,16 +5,16 @@
     <link>https://weatherspectrum.in/</link>
     <description>Operational weather forecasts, live precipitation weather map, and daily synoptic meteorological briefings by veteran IAF Meteorologist Seetaramjee Kethavarapu.</description>
     <language>en-in</language>
-    <lastBuildDate>Fri, 25 Dec 2026 06:51:11 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:03:15 GMT</lastBuildDate>
     <atom:link href="https://weatherspectrum.in/rss.xml" rel="self" type="application/rss+xml"/>
     
     <item>
       <title><![CDATA[Today's Weather & Storm Check: Plain-Language India Forecast Guide]]></title>
       <link>https://weatherspectrum.in/#daily-meteorological-briefing</link>
-      <guid isPermaLink="true">https://weatherspectrum.in/#briefing-2026-12-25</guid>
+      <guid isPermaLink="true">https://weatherspectrum.in/#briefing-2026-12-26</guid>
       <description><![CDATA[Simple daily storm check, rain timing, and comfort guidance curated by Retd. Indian Air Force Meteorologist Seetaramjee Kethavarapu (headquartered in Chennai).]]></description>
       <category>Meteorology</category>
-      <pubDate>Fri, 25 Dec 2026 06:51:11 GMT</pubDate>
+      <pubDate>Sat, 26 Dec 2026 07:03:15 GMT</pubDate>
       <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
     </item>
 
@@ -39,10 +39,10 @@
     </item>
 
     <item>
-      <title><![CDATA[Numerical Monsoon Rainfall Forecasting: ECMWF IFS vs Global Models]]></title>
+      <title><![CDATA[Why Forecasting Tropical Monsoon Rain is So Difficult]]></title>
       <link>https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/</link>
       <guid isPermaLink="true">https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/</guid>
-      <description><![CDATA[Comparing high-resolution ECMWF 0.25° IFS numerical models against regional weather radars for monsoon precipitation forecasting.]]></description>
+      <description><![CDATA[Understanding why global 25 km NWP models struggle with 5 km convective monsoon thunderstorms and coastal sea-breeze convergence across India.]]></description>
       <category>Numerical Weather Prediction</category>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
       <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>

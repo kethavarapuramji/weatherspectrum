@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Live India Doppler Rain Radar | Weather Spectrum</title>
-  <meta name="description" content="Real-time Doppler weather radar across India with live rain loops, dBZ reflectivity, storm tracks, and high-resolution city nowcasts." />
+  <title>India Rain & Wind Forecast Map | Weather Spectrum</title>
+  <meta name="description" content="Interactive NOAA GFS 0.25° rain, cloud, CAPE, and wind streamline forecast map across India with optional EUMETSAT Meteosat-9 IR satellite overlay." />
   <meta name="keywords" content="All-India Network live weather map, All-India Network rain map, All-India Network 10 day forecast, All-India Network Indian NAQI, Bay of Bengal cyclone tracker, NOAA GFS rain accumulation" />
   <meta name="author" content="Seetaramjee Kethavarapu (IAF Retd. Meteorologist)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -14,8 +14,8 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://weatherspectrum.in/radar/" />
-  <meta property="og:title" content="Live India Doppler Rain Radar | Weather Spectrum" />
-  <meta property="og:description" content="Real-time Doppler weather radar across India with live rain loops, dBZ reflectivity, storm tracks, and high-resolution city nowcasts." />
+  <meta property="og:title" content="India Rain & Wind Forecast Map | Weather Spectrum" />
+  <meta property="og:description" content="Interactive NOAA GFS 0.25° rain, cloud, CAPE, and wind streamline forecast map across India with optional EUMETSAT Meteosat-9 IR satellite overlay." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,8 +25,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/radar/" />
-  <meta name="twitter:title" content="Live India Doppler Rain Radar | Weather Spectrum" />
-  <meta name="twitter:description" content="Real-time Doppler weather radar across India with live rain loops, dBZ reflectivity, storm tracks, and high-resolution city nowcasts." />
+  <meta name="twitter:title" content="India Rain & Wind Forecast Map | Weather Spectrum" />
+  <meta name="twitter:description" content="Interactive NOAA GFS 0.25° rain, cloud, CAPE, and wind streamline forecast map across India with optional EUMETSAT Meteosat-9 IR satellite overlay." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
@@ -59,10 +59,10 @@
         "@type": "WebPage",
         "@id": "https://weatherspectrum.in/radar/#webpage",
         "url": "https://weatherspectrum.in/radar/",
-        "name": "Live India Doppler Rain Radar | Weather Spectrum",
-        "description": "Inspect real-time Doppler weather radar across India. Live calibrated rain loops, dBZ precipitation reflectivity, storm tracks, and high-resolution nowcasts for major Indian cities.",
+        "name": "India Rain & Wind Forecast Map | Weather Spectrum",
+        "description": "Interactive NOAA GFS 0.25° rain, cloud, CAPE, and wind streamline forecast map across India with optional EUMETSAT Meteosat-9 IR satellite overlay.",
         "inLanguage": "en-IN",
-        "dateModified": "2026-12-24T06:40:21.925Z",
+        "dateModified": "2026-12-26T07:03:15.451Z",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://weatherspectrum.in/#website",
@@ -73,12 +73,12 @@
       {
         "@type": "WebApplication",
         "@id": "https://weatherspectrum.in/radar/#feature",
-        "name": "Live Weather Radar India — Real-Time Doppler Rain Tracker",
+        "name": "India Live Rain & Wind Forecast Map — NOAA GFS & EUMETSAT IR",
         "url": "https://weatherspectrum.in/radar/",
         
         "spatialCoverage": {
           "@type": "Place",
-          "name": "All-India Network, National Surveillance",
+          "name": "All-India Network, National Forecast Grid",
           "geo": {
             "@type": "GeoCoordinates",
             "latitude": 20.5937,
@@ -120,7 +120,7 @@
   {
     "@type": "ListItem",
     "position": 2,
-    "name": "Doppler Radar",
+    "name": "Rain & Wind Map",
     "item": "https://weatherspectrum.in/radar/"
   }
 ]
@@ -131,34 +131,26 @@
         "mainEntity": [
   {
     "@type": "Question",
-    "name": "How does live weather radar work in India?",
+    "name": "Is Weather Spectrum's interactive rain map a ground Doppler radar feed?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Doppler weather radars transmit high-frequency microwave pulses (S-band, C-band, or X-band) into the atmosphere. When these pulses strike raindrops or hail, part of the energy reflects back to the antenna. The system calculates precipitation intensity (reflectivity in dBZ) and uses the Doppler frequency shift to determine storm movement speed and direction."
+      "text": "No. It renders public-domain NOAA GFS 0.25° numerical precipitation, wind, and cloud/CAPE forecast fields on WebGL—plus an optional live EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay. For official ground S/C/X-band Doppler radar sweeps in India, visit mausam.imd.gov.in."
     }
   },
   {
     "@type": "Question",
-    "name": "Which Indian cities have operational Doppler weather radar?",
+    "name": "How often does the forecast map update?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Major Indian cities with Doppler weather radar include Chennai, Mumbai, Kolkata, New Delhi, Visakhapatnam, Machilipatnam, Paradip, Gopalpur, Hyderabad, Bengaluru, Ahmedabad, Pune, Nagpur, Patna, Lucknow, Srinagar, and Mohanbari, among others."
+      "text": "NOAA GFS 0.25° tiles sync every 6 hours (following the 00Z, 06Z, 12Z, and 18Z cycles) via GitHub Actions to Cloudflare R2. The multi-frame API (/api/radar) exposes +3h to +24h forecast steps interpolated to a 0.625° display grid."
     }
   },
   {
     "@type": "Question",
-    "name": "Why does radar show rain colors when it is dry at my street?",
+    "name": "Why does the model rain map sometimes miss a localized city thunderstorm?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Radar beams travel at an upward angle due to Earth's curvature and antenna elevation tilt. Over 50–100 km away, the radar beam inspects the sky 1 to 3 kilometers above ground. Rain detected aloft can evaporate before hitting the ground (virga), or strong low-level winds may blow the rainfall several kilometers away from the cloud core."
-    }
-  },
-  {
-    "@type": "Question",
-    "name": "How often does Weather Spectrum update its India radar maps?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Weather Spectrum refreshes Doppler radar mosaics every 10 minutes to match official IMD volumetric scan patterns. During severe cyclone or cloudburst events, rapid scan updates synchronize every 5 minutes."
+      "text": "Global 0.25° (~28 km) numerical weather models parameterize convection instead of resolving individual 3–8 km thunderclouds. Always cross-check active localized cells with satellite IR imagery and official IMD radar."
     }
   }
 ]
@@ -179,171 +171,146 @@
           <span>·</span>
           <span>GPS: 20.5937°N, 78.9629°E</span>
           <span>·</span>
-          <time datetime="2026-12-24T06:40:21.925Z" class="text-[#5f6368]">Thursday, 24 December 2026</time>
+          <time datetime="2026-12-26T07:03:15.451Z" class="text-[#5f6368]">Saturday, 26 December 2026</time>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
-          Live Weather Radar India — Real-Time Doppler Rain Tracker
+          India Live Rain & Wind Forecast Map — NOAA GFS & EUMETSAT IR
         </h1>
         <h2 class="text-base text-[#5f6368] font-medium">
-          Pan-India Doppler Radar Mosaics, Reflectivity Echoes (dBZ) & Severe Storm Surveillance
+          WebGL Numerical Precipitation & Wind Streamlines (Not Ground Doppler Radar)
         </h2>
         <p class="text-sm text-[#5f6368] max-w-3xl leading-relaxed">
-          Inspect real-time Doppler weather radar across India. Live calibrated rain loops, dBZ precipitation reflectivity, storm tracks, and high-resolution nowcasts for major Indian cities. Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
+          Interactive NOAA GFS 0.25° rain, cloud, CAPE, and wind streamline forecast map across India with optional EUMETSAT Meteosat-9 IR satellite overlay. Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
           veteran Indian Air Force (IAF) Meteorologist <strong class="text-[#1f1f1f]">Seetaramjee Kethavarapu</strong>.
         </p>
       </section>
 
       
   <section class="space-y-6">
-    <!-- Interactive Radar Launcher Card -->
+    <!-- Interactive Map Launcher Card -->
     <div class="p-6 rounded-2xl bg-[#020712] border border-cyan-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950 text-cyan-400 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>WebGL GPU Accelerated Radar</span>
+          <span>WebGL Forecast Map</span>
           <span>·</span>
-          <span>10-Minute Volumetric Loop</span>
+          <span>NOAA GFS 0.25° + EUMETSAT IR</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Live All-India Composite Doppler Rain Radar</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Interactive India Rain, Wind &amp; Satellite IR Map</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Real-time multi-radar mosaic combining 37+ IMD Doppler weather radar stations with high-resolution ECMWF numerical precipitation nowcasts. Track convective cloudbursts, monsoon squalls, and tropical cyclone rainbands down to street level.
+          GPU-accelerated <strong>NOAA GFS 0.25°</strong> forecast precipitation, cloud proxy, CAPE, and animated 10m wind streamlines with an optional live <strong>EUMETSAT Meteosat-9 IODC IR</strong> satellite overlay. Note: this is a numerical forecast grid and geostationary IR overlay—not raw ground Doppler radar reflectivity (dBZ).
         </p>
       </div>
-      <a href="/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition shadow-lg shadow-blue-900/30">
-        Launch Interactive Radar Scanner →
+      <a href="/weathermap/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition shadow-lg shadow-blue-900/30">
+        Open Interactive Weather Map →
       </a>
     </div>
 
-    <!-- Major City Doppler Radar Quick-Select Grid -->
+    <!-- Major City Weather Map Quick-Select Grid -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
         <div>
-          <h3 class="text-base font-bold text-[#1f1f1f]">Primary Regional Doppler Weather Radar Stations</h3>
-          <p class="text-xs text-[#5f6368]">Select your metropolitan area or coastal region for dedicated high-resolution radar surveillance</p>
+          <h3 class="text-base font-bold text-[#1f1f1f]">Regional Weather Map Shortcuts</h3>
+          <p class="text-xs text-[#5f6368]">Zoom directly into NOAA GFS 0.25° rain/wind forecast layers over major Indian regions</p>
         </div>
-        <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">37+ Active Stations</span>
+        <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">6-Hourly GFS Cycles</span>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs">
-        <a href="/radar/chennai/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Chennai Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/chennai/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Chennai Map</span>
+          <span class="text-[#5f6368] text-[11px]">Coromandel Coast</span>
         </a>
-        <a href="/radar/mumbai/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Mumbai Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/mumbai/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Mumbai Map</span>
+          <span class="text-[#5f6368] text-[11px]">Konkan Coast</span>
         </a>
-        <a href="/radar/kolkata/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Kolkata Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/kolkata/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Kolkata Map</span>
+          <span class="text-[#5f6368] text-[11px]">Gangetic Delta</span>
         </a>
-        <a href="/radar/delhi/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Delhi NCR Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C/X-Band · 250 km</span>
+        <a href="/weather/delhi/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Delhi NCR Map</span>
+          <span class="text-[#5f6368] text-[11px]">Northern Plains</span>
         </a>
-        <a href="/radar/vizag/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Visakhapatnam Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/vizag/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Visakhapatnam Map</span>
+          <span class="text-[#5f6368] text-[11px]">Coastal Andhra</span>
         </a>
-        <a href="/radar/bangalore/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Bengaluru Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/bangalore/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Bengaluru Map</span>
+          <span class="text-[#5f6368] text-[11px]">Deccan Plateau</span>
         </a>
-        <a href="/radar/hyderabad/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Hyderabad Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/hyderabad/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Hyderabad Map</span>
+          <span class="text-[#5f6368] text-[11px]">Telangana</span>
         </a>
-        <a href="/radar/ahmedabad/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Ahmedabad Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/ahmedabad/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Ahmedabad Map</span>
+          <span class="text-[#5f6368] text-[11px]">Gujarat</span>
         </a>
-        <a href="/radar/pune/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Pune Radar</span>
-          <span class="text-[#5f6368] text-[11px]">X-Band · 150 km</span>
+        <a href="/weather/pune/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Pune Map</span>
+          <span class="text-[#5f6368] text-[11px]">Western Ghats Lee</span>
         </a>
-        <a href="/radar/srinagar/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Srinagar Radar</span>
-          <span class="text-[#5f6368] text-[11px]">X-Band · 150 km</span>
+        <a href="/weather/srinagar/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Srinagar Map</span>
+          <span class="text-[#5f6368] text-[11px]">Western Himalaya</span>
         </a>
-        <a href="/radar/lucknow/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Lucknow Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/lucknow/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Lucknow Map</span>
+          <span class="text-[#5f6368] text-[11px]">Central UP</span>
         </a>
-        <a href="/radar/jaipur/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Jaipur Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/jaipur/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Jaipur Map</span>
+          <span class="text-[#5f6368] text-[11px]">Rajasthan</span>
         </a>
       </div>
     </section>
 
-    <!-- Doppler Radar dBZ Scale Guide -->
+    <!-- Rain Intensity Legend (Model mm/h vs Educational dBZ Reference) -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="border-b border-gray-200 pb-3">
-        <h3 class="text-base font-bold text-[#1f1f1f]">Calibrated dBZ Radar Reflectivity &amp; Rainfall Rate Scale</h3>
-        <p class="text-xs text-[#5f6368]">Standard Marshall-Palmer Z-R relation (Z = 200·R^1.6) used by Weather Spectrum to convert radar echoes into rainfall rates</p>
+        <h3 class="text-base font-bold text-[#1f1f1f]">Rain Rate Scale (mm/h) &amp; Educational Radar Reference</h3>
+        <p class="text-xs text-[#5f6368]">Weather Spectrum’s interactive map plots model precipitation directly in mm/h from NOAA GFS 0.25°. Equivalent radar reflectivity (dBZ) bands are shown strictly for educational comparison.</p>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs border border-gray-200 rounded-xl overflow-hidden">
           <thead class="bg-[#F4F5F7] font-bold text-[#1f1f1f]">
             <tr>
-              <th class="p-3 border-b">Radar Echo Color</th>
-              <th class="p-3 border-b">Reflectivity (dBZ)</th>
-              <th class="p-3 border-b">Rainfall Intensity</th>
-              <th class="p-3 border-b">Rain Rate (mm/h)</th>
-              <th class="p-3 border-b">Ground Conditions &amp; Commuter Impact</th>
+              <th class="p-3 border-b">Rain Intensity</th>
+              <th class="p-3 border-b">Model Rate (mm/h)</th>
+              <th class="p-3 border-b">Approx. dBZ (Ref.)</th>
+              <th class="p-3 border-b">Typical Ground Impact</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
             <tr>
-              <td class="p-3 font-bold text-cyan-600">Light Blue / Cyan</td>
-              <td class="p-3 font-mono font-bold">15 – 20 dBZ</td>
-              <td class="p-3">Drizzle / Mist</td>
+              <td class="p-3 font-bold text-cyan-600">Drizzle / Light</td>
               <td class="p-3 font-mono">0.2 – 1.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Roads get slightly slick; no accumulation.</td>
+              <td class="p-3 font-mono">~15 – 20 dBZ</td>
+              <td class="p-3 text-[#5f6368]">Damp pavements; minimal accumulation.</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-emerald-600">Green</td>
-              <td class="p-3 font-mono font-bold">20 – 30 dBZ</td>
-              <td class="p-3">Light Rain</td>
+              <td class="p-3 font-bold text-emerald-600">Light Rain</td>
               <td class="p-3 font-mono">1.0 – 4.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Steady drizzle; low wiper speed; pleasant monsoon showers.</td>
+              <td class="p-3 font-mono">~20 – 30 dBZ</td>
+              <td class="p-3 text-[#5f6368]">Steady showers; normal drainage.</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-amber-600">Yellow</td>
-              <td class="p-3 font-mono font-bold">30 – 40 dBZ</td>
-              <td class="p-3">Moderate Rain</td>
+              <td class="p-3 font-bold text-amber-600">Moderate Rain</td>
               <td class="p-3 font-mono">4.0 – 12.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Driving rain; umbrellas required; street gutters begin flowing.</td>
+              <td class="p-3 font-mono">~30 – 40 dBZ</td>
+              <td class="p-3 text-[#5f6368]">Umbrellas required; gutters flowing.</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-orange-600">Orange / Bright Red</td>
-              <td class="p-3 font-mono font-bold">40 – 50 dBZ</td>
-              <td class="p-3">Heavy Thunderstorm</td>
-              <td class="p-3 font-mono">12.0 – 50.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Reduced visibility (&lt;500m); rapid street waterlogging; wind gusts.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-rose-700">Crimson / Magenta</td>
-              <td class="p-3 font-mono font-bold">&gt; 55 – 65+ dBZ</td>
-              <td class="p-3">Severe Cloudburst / Hail</td>
-              <td class="p-3 font-mono">&gt; 50.0 – 100+ mm/h</td>
-              <td class="p-3 text-[#5f6368]">Extreme flood hazard; hail core aloft; take immediate shelter.</td>
+              <td class="p-3 font-bold text-orange-600">Heavy Rain</td>
+              <td class="p-3 font-mono">12.0 – 18+ mm/h</td>
+              <td class="p-3 font-mono">~40+ dBZ</td>
+              <td class="p-3 text-[#5f6368]">Reduced visibility; localized ponding risk (map scale saturates at 18 mm/h).</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <!-- Meteorological Authority Field Notes -->
-    <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
-      <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Operational Meteorology Insights</span>
-        <span>·</span>
-        <span>Chief Meteorologist Notes</span>
-      </div>
-      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Why Weather Spectrum Live Radar Beats Static Phone Apps</h3>
-      <p class="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-        Standard consumer weather apps display pre-computed forecast icons generated by numerical weather prediction (NWP) models running 12 hours earlier. A convective cloudburst in India typically forms, intensifies, and precipitates within a 45-to-90-minute window across a 10-kilometer footprint. Only active Doppler Weather Radar with real-time microwave reflectivity loops (dBZ) can capture these localized storm cells as they develop. Weather Spectrum processes raw radar echoes with continuous WebGL rendering to give Indian citizens, farmers, and commuters uncompromised, zero-delay precipitation nowcasts.
-      </p>
     </section>
   </section>
 
@@ -359,41 +326,31 @@
           
             <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
-                <span>How does live weather radar work in India?</span>
+                <span>Is Weather Spectrum's interactive rain map a ground Doppler radar feed?</span>
                 <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
               </summary>
               <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Doppler weather radars transmit high-frequency microwave pulses (S-band, C-band, or X-band) into the atmosphere. When these pulses strike raindrops or hail, part of the energy reflects back to the antenna. The system calculates precipitation intensity (reflectivity in dBZ) and uses the Doppler frequency shift to determine storm movement speed and direction.
+                No. It renders public-domain NOAA GFS 0.25° numerical precipitation, wind, and cloud/CAPE forecast fields on WebGL—plus an optional live EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay. For official ground S/C/X-band Doppler radar sweeps in India, visit mausam.imd.gov.in.
               </div>
             </details>
           
             <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
-                <span>Which Indian cities have operational Doppler weather radar?</span>
+                <span>How often does the forecast map update?</span>
                 <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
               </summary>
               <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Major Indian cities with Doppler weather radar include Chennai, Mumbai, Kolkata, New Delhi, Visakhapatnam, Machilipatnam, Paradip, Gopalpur, Hyderabad, Bengaluru, Ahmedabad, Pune, Nagpur, Patna, Lucknow, Srinagar, and Mohanbari, among others.
+                NOAA GFS 0.25° tiles sync every 6 hours (following the 00Z, 06Z, 12Z, and 18Z cycles) via GitHub Actions to Cloudflare R2. The multi-frame API (/api/radar) exposes +3h to +24h forecast steps interpolated to a 0.625° display grid.
               </div>
             </details>
           
             <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
-                <span>Why does radar show rain colors when it is dry at my street?</span>
+                <span>Why does the model rain map sometimes miss a localized city thunderstorm?</span>
                 <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
               </summary>
               <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Radar beams travel at an upward angle due to Earth's curvature and antenna elevation tilt. Over 50–100 km away, the radar beam inspects the sky 1 to 3 kilometers above ground. Rain detected aloft can evaporate before hitting the ground (virga), or strong low-level winds may blow the rainfall several kilometers away from the cloud core.
-              </div>
-            </details>
-          
-            <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
-              <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
-                <span>How often does Weather Spectrum update its India radar maps?</span>
-                <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
-              </summary>
-              <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Weather Spectrum refreshes Doppler radar mosaics every 10 minutes to match official IMD volumetric scan patterns. During severe cyclone or cloudburst events, rapid scan updates synchronize every 5 minutes.
+                Global 0.25° (~28 km) numerical weather models parameterize convection instead of resolving individual 3–8 km thunderclouds. Always cross-check active localized cells with satellite IR imagery and official IMD radar.
               </div>
             </details>
           
@@ -438,16 +395,19 @@
 
       <!-- Authoritative Open Data Sources & Methodology Summary -->
       <section class="p-5 rounded-2xl bg-[#F4F5F7] border border-gray-200 space-y-2 text-xs text-[#4B5563] leading-relaxed">
-        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Verification</h2>
+        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Attribution</h2>
         <p>
-          Forecasts and atmospheric telemetry on this page are derived from public-domain numerical models and open scientific feeds:
-          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25°</a> (6-hourly rain, wind, and pressure fields),
-          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (hourly and 10-day surface forecasts),
-          <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> &amp; <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> (satellite precipitation and cloud cover), and
-          <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> / NASA GEOS-CF v2 (hourly air quality indices).
-          For official severe weather warnings, cyclones, and disaster advisories, always cross-reference bulletins from the
-          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
-          Coverage spans 350+ Indian cities for numerical weather forecasts and 97+ cities for CPCB air quality monitoring, updated continuously in Indian Standard Time (IST).
+          Forecasts and atmospheric data on this page are derived from public-domain numerical models and permissive open-license feeds:
+          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25° &amp; GEFS 0.5°</a> (US Public Domain — 6-hourly rain, wind, cloud, CAPE &amp; extended mean),
+          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (CC BY 4.0 — point forecast fallback, pressure &amp; wind direction),
+          <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC IR WMS</a> (optional live satellite cloud-top overlay),
+          <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GMAO GEOS-CF v2</a> (US Public Domain — 0.25° hourly chemistry model scored on India’s official CPCB NAQI scale),
+          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (30 Indian ICAO airports), and
+          NOAA NHC / NASA EONET v3 storm feeds.
+          For official severe weather warnings, Doppler radar sweeps, and disaster advisories, always consult the
+          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>
+          and <a href="https://rsmcnewdelhi.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">RSMC New Delhi</a>.
+          Headquartered in Chennai, Tamil Nadu · Coverage spans 350+ Indian cities.
         </p>
       </section>
     </main>

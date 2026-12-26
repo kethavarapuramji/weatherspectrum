@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Weather Spectrum",
   "url": "https://weatherspectrum.in/",
-  "description": "Real-time Indian meteorological telemetry, WebGL Doppler rain radar, Bay of Bengal cyclone tracking, and CPCB Air Quality Index (AQI) across 350+ Indian cities.",
+  "description": "Indian meteorological intelligence platform serving NOAA GFS/GEFS forecast maps, MET Norway CC BY 4.0 city forecasts, EUMETSAT Meteosat-9 IR overlays, 30 Indian airport METARs, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.",
   "provider": {
     "name": "Weather Spectrum",
     "founder": "Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)",
@@ -14,22 +14,22 @@
     {
       "name": "City Weather Forecast",
       "url_template": "https://weatherspectrum.in/weather/{city}/",
-      "description": "10-day forecast, hourly outlook, and synoptic weather telemetry for 350+ Indian cities."
+      "description": "10-day forecast, hourly outlook, and 17-30 day GEFS mean guidance for 350+ Indian cities (NOAA GFS/GEFS + MET Norway CC BY 4.0)."
     },
     {
-      "name": "City Doppler Rain Radar",
-      "url_template": "https://weatherspectrum.in/radar/{city}/",
-      "description": "Live WebGL Doppler precipitation reflectivity and storm tracker."
+      "name": "Interactive Rain, Wind & IR Weather Map",
+      "url_template": "https://weatherspectrum.in/radar/",
+      "description": "WebGL NOAA GFS 0.25° precipitation and wind forecast map with optional EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay (not ground Doppler radar)."
     },
     {
-      "name": "City CPCB Air Quality Index",
-      "url_template": "https://weatherspectrum.in/aqi/{city}/",
-      "description": "Live CPCB PM2.5, PM10, NO2, and NAQI health advisory telemetry."
+      "name": "Air Quality Index (GEOS-CF v2 / NAQI)",
+      "url_template": "https://weatherspectrum.in/aqi/",
+      "description": "NASA GMAO GEOS-CF v2 0.25° hourly atmospheric chemistry model scored on India's official CPCB NAQI breakpoints."
     },
     {
-      "name": "Bay of Bengal Cyclone Tracker",
+      "name": "Bay of Bengal Cyclone & Storm Tracker",
       "url": "https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/",
-      "description": "Active tropical cyclone trajectories and Indian port warning signals."
+      "description": "Public-domain storm feeds (NOAA NHC & NASA EONET v3) with IMD port signal reference. Always cross-check IMD RSMC New Delhi."
     }
   ]
 }

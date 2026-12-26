@@ -390,16 +390,19 @@ function renderPageHtml({
 
       <!-- Authoritative Open Data Sources & Methodology Summary -->
       <section class="p-5 rounded-2xl bg-[#F4F5F7] border border-gray-200 space-y-2 text-xs text-[#4B5563] leading-relaxed">
-        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Verification</h2>
+        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Attribution</h2>
         <p>
-          Forecasts and atmospheric telemetry on this page are derived from public-domain numerical models and open scientific feeds:
-          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25°</a> (6-hourly rain, wind, and pressure fields),
-          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (hourly and 10-day surface forecasts),
-          <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> &amp; <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> (satellite precipitation and cloud cover), and
-          <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> / NASA GEOS-CF v2 (hourly air quality indices).
-          For official severe weather warnings, cyclones, and disaster advisories, always cross-reference bulletins from the
-          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
-          Coverage spans 350+ Indian cities for numerical weather forecasts and 97+ cities for CPCB air quality monitoring, updated continuously in Indian Standard Time (IST).
+          Forecasts and atmospheric data on this page are derived from public-domain numerical models and permissive open-license feeds:
+          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25° &amp; GEFS 0.5°</a> (US Public Domain — 6-hourly rain, wind, cloud, CAPE &amp; extended mean),
+          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (CC BY 4.0 — point forecast fallback, pressure &amp; wind direction),
+          <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC IR WMS</a> (optional live satellite cloud-top overlay),
+          <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GMAO GEOS-CF v2</a> (US Public Domain — 0.25° hourly chemistry model scored on India’s official CPCB NAQI scale),
+          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (30 Indian ICAO airports), and
+          NOAA NHC / NASA EONET v3 storm feeds.
+          For official severe weather warnings, Doppler radar sweeps, and disaster advisories, always consult the
+          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>
+          and <a href="https://rsmcnewdelhi.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">RSMC New Delhi</a>.
+          Headquartered in Chennai, Tamil Nadu · Coverage spans 350+ Indian cities.
         </p>
       </section>
     </main>
@@ -544,32 +547,33 @@ const cycloneTrackerContent = `
       <div class="md:col-span-1 p-6 rounded-2xl bg-[#020712] border border-[#00f2fe]/30 text-white flex flex-col justify-between shadow-xl">
         <div>
           <div class="flex items-center justify-between text-xs text-[#00f2fe] font-semibold mb-2">
-            <span>BAY OF BENGAL TELEMETRY</span>
-            <span class="inline-flex items-center gap-1.5 text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ACTIVE SURVEILLANCE
+            <span>PUBLIC-DOMAIN STORM FEED</span>
+            <span id="cyclone-feed-badge" class="inline-flex items-center gap-1.5 text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span> CHECKING
             </span>
           </div>
-          <div class="text-lg font-bold text-white">Tropical Cyclone Surveillance & Eye Tracker</div>
+          <div class="text-lg font-bold text-white">Active Tropical Storm Feed (NHC &amp; EONET)</div>
           <div class="my-4 p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5 text-xs">
-            <div class="flex justify-between"><span class="text-gray-400">Basin:</span><span class="font-semibold text-white">North Indian Ocean (Bay of Bengal)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Telemetry Feeds:</span><span class="font-semibold text-cyan-300">NOAA NHC &amp; NASA EONET Live</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Active Check:</span><span class="font-semibold text-emerald-400">24h Synoptic Filter</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Basin Scope:</span><span class="font-semibold text-white">Global / Indian Ocean Reference</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Active Sources:</span><span class="font-semibold text-cyan-300">NOAA NHC &amp; NASA EONET v3</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Freshness Cutoff:</span><span class="font-semibold text-emerald-400">24h Max Age</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Reported Systems:</span><span id="cyclone-count-val" class="font-semibold text-white">--</span></div>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
-            Multi-model consensus monitoring integrating IMD synoptic charts, ECMWF IFS 0.1° wind vectors, and coastal Doppler radar surveillance.
+          <p id="cyclone-status-note" class="text-xs text-gray-300 leading-relaxed">
+            Loading live status from <code>/api/cyclones</code>. Note: NOAA NHC covers Atlantic &amp; E/C Pacific only; North Indian Ocean coverage relies on NASA EONET v3 event reports pending direct JTWC / RSMC ingestion. Always cross-check <a href="https://rsmcnewdelhi.imd.gov.in/" class="underline text-cyan-300" rel="noopener noreferrer">IMD RSMC New Delhi</a>.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-white/10 flex gap-2">
-          <a href="/radar/chennai/" class="w-full py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">Inspect Chennai Radar</a>
-          <a href="/radar/vizag/" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold text-center transition">Vizag Radar</a>
+          <a href="/weather/chennai/?tab=radar" class="w-full py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">Chennai Rain/Wind Map</a>
+          <a href="/weather/vizag/?tab=radar" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold text-center transition">Vizag Map</a>
         </div>
       </div>
 
       <div class="md:col-span-2 p-6 rounded-2xl bg-white border border-gray-200 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
           <div>
-            <h3 class="text-base font-bold text-[#1f1f1f]">Coastal Distance & Storm Surge Vulnerability Matrix</h3>
-            <p class="text-xs text-[#5f6368]">Live maritime distance indicators from active depression vortex to key coastal hubs</p>
+            <h3 class="text-base font-bold text-[#1f1f1f]">East Coast Port Reference &amp; Weather Map Links</h3>
+            <p class="text-xs text-[#5f6368]">Direct links to NOAA GFS 0.25° wind/rain maps and optional EUMETSAT IR overlay for key Bay of Bengal corridors</p>
           </div>
           <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">5 Coastal Ports</span>
         </div>
@@ -577,9 +581,6 @@ const cycloneTrackerContent = `
           <table class="w-full text-left text-sm text-[#1f1f1f]">
             <thead class="bg-[#F4F5F7] text-xs uppercase text-[#5f6368] border-b border-gray-200">
               <tr>
-                <th class="py-2.5 px-3">Coastal Port / City</th>
-                <th class="py-2.5 px-3">State</th>
-                <th class="py-2.5 px-3">Radar Station</th>
                 <th class="py-2.5 px-3">Port / Coastal Hub</th>
                 <th class="py-2.5 px-3">State</th>
                 <th class="py-2.5 px-3">Synoptic Corridor</th>
@@ -591,31 +592,31 @@ const cycloneTrackerContent = `
                 <td class="py-2.5 px-3 font-bold">Chennai Port</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Tamil Nadu</td>
                 <td class="py-2.5 px-3">Coromandel Basin</td>
-                <td class="py-2.5 px-3"><a href="/radar/chennai/" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/chennai/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Visakhapatnam (Vizag)</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Andhra Pradesh</td>
                 <td class="py-2.5 px-3">Northern Circars</td>
-                <td class="py-2.5 px-3"><a href="/radar/vizag/" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/vizag/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Paradip Port</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Odisha</td>
                 <td class="py-2.5 px-3">North Odisha Coast</td>
-                <td class="py-2.5 px-3"><a href="/radar/bhubaneswar/" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/bhubaneswar/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Machilipatnam</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Andhra Pradesh</td>
                 <td class="py-2.5 px-3">Krishna-Godavari Coast</td>
-                <td class="py-2.5 px-3"><a href="/radar/vijayawada/" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/vijayawada/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Kolkata / Haldia</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">West Bengal</td>
                 <td class="py-2.5 px-3">Head Bay of Bengal</td>
-                <td class="py-2.5 px-3"><a href="/radar/kolkata/" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/kolkata/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">View Weather Map →</a></td>
               </tr>
             </tbody>
           </table>
@@ -623,24 +624,59 @@ const cycloneTrackerContent = `
       </div>
     </div>
 
+    <div id="cyclone-live-list" class="p-4 rounded-2xl bg-white border border-gray-200 text-xs text-[#5f6368]">
+      Querying live public-domain storm feeds (<code>/api/cyclones</code>)...
+    </div>
+
     <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
       <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Military Meteorology Field Notes</span>
+        <span>Meteorological Field Notes</span>
         <span>·</span>
-        <span>IAF Synoptic Analysis</span>
+        <span>Educational Reference</span>
       </div>
-      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Bay of Bengal Cyclogenesis &amp; Sea Surface Temperature Dynamics</h3>
+      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Bay of Bengal Cyclogenesis &amp; Official Monitoring</h3>
       <p class="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-        The Bay of Bengal acts as an incubator for intense cyclonic storms due to sustained sea surface temperatures (SST) exceeding 28°C–29°C, high upper-level divergence, and low vertical wind shear (&lt;10 knots). As deep depressions traverse westward or north-northwestward toward the Tamil Nadu, Andhra Pradesh, or Odisha coastlines, coastal Doppler Weather Radars (S-Band 10cm wavelength) track spiral rainbands and eye-wall formation up to 400 km offshore.
+        The Bay of Bengal is prone to intense cyclonic storms due to warm sea surface temperatures (often exceeding 28°C–29°C), high upper-level divergence, and periods of low vertical wind shear (&lt;10 knots). Official operational tracks, coastal S-band Doppler radar sweeps, and statutory landfall warnings for the North Indian Ocean are issued by <strong>IMD / RSMC New Delhi</strong> (<a href="https://rsmcnewdelhi.imd.gov.in/" class="text-[#1B4DE4] underline" rel="noopener noreferrer">rsmcnewdelhi.imd.gov.in</a>).
       </p>
     </section>
   </section>
+  <script>
+    (function() {
+      fetch('/api/cyclones', { headers: { Accept: 'application/json' } })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d) {
+          var badge = document.getElementById('cyclone-feed-badge');
+          var countEl = document.getElementById('cyclone-count-val');
+          var noteEl = document.getElementById('cyclone-status-note');
+          var listEl = document.getElementById('cyclone-live-list');
+          var count = typeof d.count === 'number' ? d.count : 0;
+          if (badge) badge.textContent = count > 0 ? '● ' + count + ' ACTIVE' : '● LIVE (0 REPORTED)';
+          if (countEl) countEl.textContent = String(count);
+          if (noteEl && d.status) noteEl.textContent = d.status;
+          if (listEl) {
+            if (!Array.isArray(d.cyclones) || d.cyclones.length === 0) {
+              listEl.textContent = 'No active tropical storms reported by NOAA NHC or NASA EONET v3 within the past 24 hours. Cross-check IMD RSMC New Delhi for official Bay of Bengal / Arabian Sea depressions.';
+            } else {
+              listEl.innerHTML = d.cyclones.map(function(c) {
+                return '<div class="py-2 border-b border-gray-100 last:border-0"><strong>' + c.name + '</strong> (' + c.basin + ' · ' + c.category + ') — Source: ' + (c.source || 'Unknown') + ' · Lat ' + c.currentLat + ', Lon ' + c.currentLon + '</div>';
+              }).join('');
+            }
+          }
+        })
+        .catch(function() {
+          var badge = document.getElementById('cyclone-feed-badge');
+          var listEl = document.getElementById('cyclone-live-list');
+          if (badge) badge.textContent = '● UNAVAILABLE';
+          if (listEl) listEl.textContent = 'Live storm feed temporarily unreachable. Check official bulletins at rsmcnewdelhi.imd.gov.in.';
+        });
+    })();
+  </script>
 `;
 
 const cycloneTrackerFaqs = [
   {
-    question: "How does Weather Spectrum track Bay of Bengal cyclones in real time?",
-    answer: "Weather Spectrum combines multi-model numerical tracks (ECMWF, GFS) with live INSAT-3D/3DR satellite imagery and coastal Doppler Weather Radar composite reflectivity. This enables real-time monitoring of spiral rainbands, central barometric pressure drops, and wind radius telemetry."
+    question: "Which live data sources power Weather Spectrum's storm tracker today?",
+    answer: "Our /api/cyclones endpoint currently aggregates two US Government public-domain feeds with a 24-hour freshness filter: NOAA NHC CurrentStorms (covering Atlantic and Eastern/Central Pacific) and NASA EONET v3 severeStorms (global event geometry). Direct JTWC and RSMC New Delhi ingestion for the North Indian Ocean is planned; always cross-check IMD RSMC New Delhi for official Bay of Bengal and Arabian Sea bulletins."
   },
   {
     question: "What is the difference between a Depression, Deep Depression, and Cyclonic Storm?",
@@ -652,160 +688,179 @@ const cycloneTrackerFaqs = [
   }
 ];
 
-// 1b. IMD Radar Status Content & FAQs
+// 1b. Live Feed & Network Status Content & FAQs
 const radarStatusContent = `
   <section class="space-y-6">
     <div class="p-6 rounded-2xl bg-[#020712] border border-cyan-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950 text-cyan-400 text-xs font-semibold">
-          <span>● National Radar Diagnostics</span>
+          <span>● Live Endpoint Probes</span>
           <span>·</span>
-          <span>37+ DWR Stations Monitored</span>
+          <span>Honest Status Monitoring</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Is Official IMD Doppler Weather Radar Down?</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Weather Spectrum Feed &amp; API Endpoint Status</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Official IMD radar servers often experience high traffic congestion or calibration timeouts during peak cyclone and monsoon squall events. Weather Spectrum provides an automated zero-downtime composite radar fallback merging multi-source satellite and radar telemetry.
+          This page checks Weather Spectrum’s actual runtime endpoints directly from your browser. We do <strong>not</strong> fabricate or redistribute live IMD Doppler Weather Radar (DWR) station uptime; for official IMD DWR status, visit <a href="https://mausam.imd.gov.in/" class="underline text-cyan-300" rel="noopener noreferrer">mausam.imd.gov.in</a>.
         </p>
       </div>
-      <a href="/" class="px-5 py-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition">
-        Launch Live Fallback Scanner →
+      <a href="/weathermap/" class="px-5 py-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition">
+        Open Forecast Weather Map →
       </a>
     </div>
 
-    <!-- National DWR Station Health Grid -->
+    <!-- Live Weather Spectrum Endpoint Probes -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
         <div>
-          <h3 class="text-base font-bold text-[#1f1f1f]">National Doppler Weather Radar Network Health Grid</h3>
-          <p class="text-xs text-[#5f6368]">Operational frequency bands, surveillance ranges, and live composite availability</p>
+          <h3 class="text-base font-bold text-[#1f1f1f]">Live Runtime Feed Diagnostics</h3>
+          <p class="text-xs text-[#5f6368]">Real HTTP probe status, measured round-trip latency, and R2 GFS cycle age</p>
         </div>
-        <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">All Stations Assimilated</span>
+        <span id="status-probe-summary" class="text-[11px] font-semibold text-gray-600 bg-gray-100 px-3 py-1 rounded-full border border-gray-200">Probing endpoints…</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm text-[#1f1f1f]">
           <thead class="bg-[#F4F5F7] text-xs uppercase text-[#5f6368] border-b border-gray-200">
             <tr>
-              <th class="py-2.5 px-3">Station Name</th>
-              <th class="py-2.5 px-3">State / Region</th>
-              <th class="py-2.5 px-3">Radar Band</th>
-              <th class="py-2.5 px-3">Operating Range</th>
-              <th class="py-2.5 px-3">Network Status</th>
-              <th class="py-2.5 px-3">Active Scanner</th>
+              <th class="py-2.5 px-3">Feed / Endpoint</th>
+              <th class="py-2.5 px-3">Upstream &amp; License</th>
+              <th class="py-2.5 px-3">Live Status</th>
+              <th class="py-2.5 px-3">Latency</th>
+              <th class="py-2.5 px-3">Details</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100 text-xs">
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Chennai (Port Trust)</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Tamil Nadu</td>
-              <td class="py-2.5 px-3">S-Band (10 cm)</td>
-              <td class="py-2.5 px-3">400 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/chennai/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
+            <tr data-probe-id="r2">
+              <td class="py-2.5 px-3 font-bold">R2 GFS/GEFS Manifest</td>
+              <td class="py-2.5 px-3 text-[#5f6368]">NOAA NCEP (Public Domain)</td>
+              <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
+              <td class="probe-lat py-2.5 px-3 font-mono">--</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">manifest.json</td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Mumbai (Colaba / Veravali)</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Maharashtra</td>
-              <td class="py-2.5 px-3">S-Band (10 cm)</td>
-              <td class="py-2.5 px-3">400 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/mumbai/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
+            <tr data-probe-id="radar">
+              <td class="py-2.5 px-3 font-bold">/api/radar (GFS Grid)</td>
+              <td class="py-2.5 px-3 text-[#5f6368]">NOAA GFS 0.25° IDW Forecast</td>
+              <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
+              <td class="probe-lat py-2.5 px-3 font-mono">--</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">+3h to +24h forecast grid</td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Kolkata (Alipore)</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">West Bengal</td>
-              <td class="py-2.5 px-3">S-Band (10 cm)</td>
-              <td class="py-2.5 px-3">400 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/kolkata/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
+            <tr data-probe-id="weather">
+              <td class="py-2.5 px-3 font-bold">/api/weather (Fallback)</td>
+              <td class="py-2.5 px-3 text-[#5f6368]">MET Norway 2.0 (CC BY 4.0)</td>
+              <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
+              <td class="probe-lat py-2.5 px-3 font-mono">--</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">Chennai point probe</td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Delhi NCR (Palam & Mausam Bhawan)</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Delhi</td>
-              <td class="py-2.5 px-3">C-Band / X-Band</td>
-              <td class="py-2.5 px-3">250 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/delhi/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
+            <tr data-probe-id="aqi">
+              <td class="py-2.5 px-3 font-bold">/api/aqi (NAQI Model)</td>
+              <td class="py-2.5 px-3 text-[#5f6368]">NASA GEOS-CF v2 (Public Domain)</td>
+              <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
+              <td class="probe-lat py-2.5 px-3 font-mono">--</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">Delhi grid point probe</td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Visakhapatnam (Kailasagiri)</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Andhra Pradesh</td>
-              <td class="py-2.5 px-3">S-Band (10 cm)</td>
-              <td class="py-2.5 px-3">400 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/vizag/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
+            <tr data-probe-id="metar">
+              <td class="py-2.5 px-3 font-bold">/api/metar (30 Airports)</td>
+              <td class="py-2.5 px-3 text-[#5f6368]">WMO GTS / NOAA AviationWeather</td>
+              <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
+              <td class="probe-lat py-2.5 px-3 font-mono">--</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">VOMM station probe</td>
             </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Machilipatnam</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Andhra Pradesh</td>
-              <td class="py-2.5 px-3">S-Band (10 cm)</td>
-              <td class="py-2.5 px-3">400 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/vijayawada/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Paradip Port</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Odisha</td>
-              <td class="py-2.5 px-3">S-Band (10 cm)</td>
-              <td class="py-2.5 px-3">400 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/bhubaneswar/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Hyderabad (Begumpet)</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Telangana</td>
-              <td class="py-2.5 px-3">C-Band (5 cm)</td>
-              <td class="py-2.5 px-3">250 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/hyderabad/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Bengaluru</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Karnataka</td>
-              <td class="py-2.5 px-3">C-Band (5 cm)</td>
-              <td class="py-2.5 px-3">250 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/bangalore/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
-            </tr>
-            <tr>
-              <td class="py-2.5 px-3 font-bold">Srinagar</td>
-              <td class="py-2.5 px-3 text-[#5f6368]">Jammu & Kashmir</td>
-              <td class="py-2.5 px-3">X-Band (3 cm)</td>
-              <td class="py-2.5 px-3">150 km</td>
-              <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">🟢 Active Telemetry</span></td>
-              <td class="py-2.5 px-3"><a href="/radar/srinagar/" class="text-[#1B4DE4] font-semibold hover:underline">Open Radar →</a></td>
+            <tr data-probe-id="cyclones">
+              <td class="py-2.5 px-3 font-bold">/api/cyclones</td>
+              <td class="py-2.5 px-3 text-[#5f6368]">NOAA NHC &amp; NASA EONET v3</td>
+              <td class="py-2.5 px-3"><span class="probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-700">Checking…</span></td>
+              <td class="probe-lat py-2.5 px-3 font-mono">--</td>
+              <td class="probe-note py-2.5 px-3 text-[#5f6368]">24h active storm filter</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Radar Engineering Technical Field Notes -->
+    <!-- Official IMD DWR External Reference -->
     <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
       <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Meteorological Radar Engineering</span>
+        <span>Official External Reference</span>
         <span>·</span>
-        <span>Operational Diagnostics</span>
+        <span>Not Redistributed</span>
       </div>
-      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Why Do Official Doppler Radars Go Down During Heavy Rain?</h3>
+      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Checking Official IMD Doppler Weather Radars</h3>
       <p class="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-        Doppler weather radar outages during severe weather usually stem from three factors: (1) <strong>Server Concurrency Spikes:</strong> Public traffic spikes by 50x during active storms, overwhelming web serving nodes; (2) <strong>Heavy Rain Attenuation:</strong> In high-intensity cloudbursts (>50 mm/hr), microwave energy suffers severe path attenuation, necessitating automated diagnostic sweep pauses; (3) <strong>Power Grid Transients:</strong> Lightning strikes near radar pedestals often trigger automated uninterruptible power supply (UPS) safety interlocks.
+        Live operational status and raw S/C/X-band reflectivity sweeps for India’s national Doppler Weather Radar stations (Chennai, Mumbai, Kolkata, Delhi, Visakhapatnam, Machilipatnam, Paradip, Hyderabad, Bengaluru, Srinagar, and others) are published exclusively by the India Meteorological Department at <a href="https://mausam.imd.gov.in/" class="text-[#1B4DE4] font-semibold underline" rel="noopener noreferrer">mausam.imd.gov.in</a>. Weather Spectrum does not scrape or mirror restricted IMD radar feeds.
       </p>
     </section>
   </section>
+  <script>
+    (function() {
+      var probes = [
+        { id: 'r2', url: 'https://radar-data.weatherspectrum.in/manifest.json', isManifest: true },
+        { id: 'radar', url: '/api/radar' },
+        { id: 'weather', url: '/api/weather?lat=13.0827&lon=80.2707' },
+        { id: 'aqi', url: '/api/aqi?lat=28.6139&lon=77.2090' },
+        { id: 'metar', url: '/api/metar?ids=VOMM' },
+        { id: 'cyclones', url: '/api/cyclones' }
+      ];
+      var okCount = 0;
+      Promise.all(probes.map(function(p) {
+        var row = document.querySelector('[data-probe-id="' + p.id + '"]');
+        var badge = row && row.querySelector('.probe-badge');
+        var latEl = row && row.querySelector('.probe-lat');
+        var noteEl = row && row.querySelector('.probe-note');
+        var t0 = performance.now();
+        return fetch(p.url, { headers: { Accept: 'application/json' } })
+          .then(function(r) {
+            var ms = Math.round(performance.now() - t0);
+            if (latEl) latEl.textContent = ms + ' ms';
+            if (!r.ok) {
+              if (badge) { badge.textContent = 'Unavailable'; badge.className = 'probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800'; }
+              if (noteEl) noteEl.textContent = 'HTTP ' + r.status;
+              return;
+            }
+            return r.json().then(function(d) {
+              var status = 'Live';
+              var cls = 'bg-emerald-100 text-emerald-800';
+              if (p.isManifest && d && d.cycle) {
+                var m = String(d.cycle).match(/^(\\d{4})(\\d{2})(\\d{2})_(\\d{2})Z$/i);
+                var note = 'Cycle ' + d.cycle;
+                if (m) {
+                  var msCycle = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], 0, 0);
+                  var ageH = Math.max(0, (Date.now() - msCycle) / 3600000);
+                  note += ' (' + ageH.toFixed(1) + 'h old)';
+                  if (ageH > 18) { status = 'Stale'; cls = 'bg-amber-100 text-amber-800'; }
+                }
+                if (noteEl) noteEl.textContent = note;
+              } else if (noteEl) {
+                noteEl.textContent = 'HTTP 200 OK';
+              }
+              if (status === 'Live') okCount += 1;
+              if (badge) { badge.textContent = status; badge.className = 'probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold ' + cls; }
+            });
+          })
+          .catch(function() {
+            var ms = Math.round(performance.now() - t0);
+            if (latEl) latEl.textContent = ms + ' ms';
+            if (badge) { badge.textContent = 'Unreachable'; badge.className = 'probe-badge px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800'; }
+            if (noteEl) noteEl.textContent = 'Network error';
+          });
+      })).then(function() {
+        var sum = document.getElementById('status-probe-summary');
+        if (sum) sum.textContent = okCount + '/' + probes.length + ' Endpoints Live';
+      });
+    })();
+  </script>
 `;
 
 const radarStatusFaqs = [
   {
-    question: "Why is the IMD weather radar not working today?",
-    answer: "Official radar stations may be undergoing antenna calibration, routine maintenance, or experiencing server congestion during high-traffic storms. Heavy rainfall can also cause microwave beam attenuation, triggering safety and calibration recalibrations."
+    question: "Why does Weather Spectrum not display live status badges for IMD DWR antennas?",
+    answer: "Weather Spectrum uses strictly public-domain and permissive open-license feeds and does not scrape or redistribute restricted IMD radar telemetry. To avoid misleading users with static badges, this page probes only our live operational endpoints and links directly to IMD at mausam.imd.gov.in for official DWR status."
   },
   {
-    question: "How does Weather Spectrum provide a continuous radar fallback?",
-    answer: "Weather Spectrum synthesizes multiple raw radar feeds with real-time INSAT-3D/3DR geostationary satellite telemetry and numerical nowcast algorithms. When a single ground radar station pauses transmission, the surrounding stations and satellite composite bridge the coverage gap seamlessly."
+    question: "What does Weather Spectrum show when an upstream feed is offline?",
+    answer: "Endpoints return honest HTTP error codes (such as 503 Service Unavailable) instead of synthetic fallback weather. For the forecast map, clients can fail over between Cloudflare R2 NOAA GFS tiles, /api/weather (MET Norway CC BY 4.0), and the optional EUMETSAT Meteosat-9 IR satellite WMS overlay."
   },
   {
     question: "What is the difference between S-Band, C-Band, and X-Band radars?",
-    answer: "S-Band radars (10 cm wavelength) penetrate heavy torrential rain and cyclones without beam attenuation, making them standard for coastal India (Chennai, Vizag, Mumbai, Kolkata). C-Band radars (5 cm) balance cost and range for inland plains, while X-Band radars (3 cm) offer ultra-high resolution for mountainous terrain (Himalayas)."
+    answer: "As an educational reference: S-Band radars (10 cm wavelength) penetrate heavy tropical rain and cyclones with lower attenuation, making them standard for coastal stations. C-Band radars (5 cm) balance cost and range for inland plains, while X-Band radars (3 cm) provide high local resolution for complex mountainous terrain."
   }
 ];
 
@@ -816,82 +871,72 @@ const delhiFogContent = `
       <div class="md:col-span-1 p-6 rounded-2xl bg-[#020712] border border-cyan-500/30 text-white flex flex-col justify-between shadow-xl">
         <div>
           <div class="flex items-center justify-between text-xs text-cyan-400 font-semibold mb-2">
-            <span>IGI AIRPORT (DEL/VIDP) RVR</span>
-            <span class="inline-flex items-center gap-1.5 text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> CAT-III ACTIVE
+            <span>IGI AIRPORT (DEL / VIDP)</span>
+            <span id="vidp-cat-badge" class="inline-flex items-center gap-1.5 text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span> LOADING METAR
             </span>
           </div>
-          <div class="text-lg font-bold text-white">Delhi Airport Runway Visual Range (RVR)</div>
+          <div class="text-lg font-bold text-white">Live VIDP Airport METAR Observation</div>
           <div class="my-4 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs">
-            <div class="flex justify-between"><span class="text-gray-400">RWY 28 Touchdown:</span><span class="font-semibold text-emerald-400">450m (Safe)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">RWY 29 Midpoint:</span><span class="font-semibold text-emerald-400">400m (Safe)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">RWY 11L/29R Rollout:</span><span class="font-semibold text-amber-300">350m (Moderate Fog)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Flight Delay Risk:</span><span class="font-semibold text-cyan-300">Low (Minor Slot Delays)</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Visibility:</span><span id="vidp-vis" class="font-semibold text-white">--</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Temp / Dewpoint:</span><span id="vidp-temp" class="font-semibold text-white">--</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Wind:</span><span id="vidp-wind" class="font-semibold text-white">--</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">QNH Altimeter:</span><span id="vidp-qnh" class="font-semibold text-white">--</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Weather Code:</span><span id="vidp-wx" class="font-semibold text-cyan-300">--</span></div>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
-            CAT-III Instrument Landing System (ILS) operates when visibility drops below 200m down to 50m. Flight diversions occur when RVR falls below 50m.
+          <p id="vidp-raw" class="text-[11px] font-mono text-emerald-300 bg-black/40 p-2 rounded-lg break-words">Fetching /api/metar?ids=VIDP…</p>
+          <p class="text-[11px] text-gray-400 mt-2 leading-relaxed">
+            Source: WMO GTS / NOAA AviationWeather METAR. Note: Live runway-specific transmissometer RVR values (TDZ/MID/RO) are not ingested here; check official aviation/IMD briefings for active CAT-III RVR operations.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-white/10">
-          <a href="/weather/delhi/" class="w-full block py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">View Delhi Weather & AQI</a>
+          <a href="/weather/delhi/" class="w-full block py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">View Delhi Weather &amp; NAQI</a>
         </div>
       </div>
 
-      <!-- Highway Visibility Corridor Matrix -->
+      <!-- Highway Visibility Reference Matrix (Static Educational Guide) -->
       <div class="md:col-span-2 p-6 rounded-2xl bg-white border border-gray-200 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
           <div>
-            <h3 class="text-base font-bold text-[#1f1f1f]">Northern Expressway Fog &amp; Visibility Corridors</h3>
-            <p class="text-xs text-[#5f6368]">Real-time road surface visibility & safe speed advisories for inter-city commuters</p>
+            <h3 class="text-base font-bold text-[#1f1f1f]">Typical Winter Fog Hazard Reference (Not Live Road Sensor Data)</h3>
+            <p class="text-xs text-[#5f6368]">Static IMD/safety visibility category thresholds for northern expressway corridors — verify live airport conditions on the VIDP METAR card</p>
           </div>
-          <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">5 Key Expressways</span>
+          <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full self-start sm:self-auto">Reference Only</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm text-[#1f1f1f]">
             <thead class="bg-[#F4F5F7] text-xs uppercase text-[#5f6368] border-b border-gray-200">
               <tr>
-                <th class="py-2.5 px-3">Expressway / Highway</th>
-                <th class="py-2.5 px-3">Route Corridor</th>
-                <th class="py-2.5 px-3">Fog Category</th>
-                <th class="py-2.5 px-3">Est. Visibility</th>
-                <th class="py-2.5 px-3">Max Safe Speed</th>
+                <th class="py-2.5 px-3">Fog Category (IMD)</th>
+                <th class="py-2.5 px-3">Visibility Range</th>
+                <th class="py-2.5 px-3">Commonly Affected Corridors</th>
+                <th class="py-2.5 px-3">Driving Precaution</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 text-xs">
               <tr>
-                <td class="py-2.5 px-3 font-bold">NH-44 (Grand Trunk)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Delhi – Panipat – Ambala – Chandigarh</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Dense Fog</span></td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">80m – 150m</td>
-                <td class="py-2.5 px-3 text-[#E86C1F] font-bold">45 km/h</td>
+                <td class="py-2.5 px-3 font-bold">Shallow Fog</td>
+                <td class="py-2.5 px-3 font-mono">500m – 999m</td>
+                <td class="py-2.5 px-3 text-[#5f6368]">Delhi – Meerut, NH-48 (Gurugram–Jaipur)</td>
+                <td class="py-2.5 px-3 text-emerald-700 font-semibold">Low-beam lights; reduce speed</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold">Yamuna Expressway</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Greater Noida – Mathura – Agra</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Dense Fog</span></td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">60m – 120m</td>
-                <td class="py-2.5 px-3 text-[#E86C1F] font-bold">40 km/h</td>
+                <td class="py-2.5 px-3 font-bold">Moderate Fog</td>
+                <td class="py-2.5 px-3 font-mono">200m – 499m</td>
+                <td class="py-2.5 px-3 text-[#5f6368]">NH-44, Yamuna Expressway, EPE</td>
+                <td class="py-2.5 px-3 text-amber-800 font-semibold">Keep generous following distance</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold">Eastern Peripheral (EPE)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Kundli – Ghaziabad – Palwal</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Dense Fog</span></td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">50m – 100m</td>
-                <td class="py-2.5 px-3 text-rose-600 font-bold">35 km/h</td>
+                <td class="py-2.5 px-3 font-bold">Dense Fog</td>
+                <td class="py-2.5 px-3 font-mono">50m – 199m</td>
+                <td class="py-2.5 px-3 text-[#5f6368]">Open plains &amp; river-basin stretches</td>
+                <td class="py-2.5 px-3 text-[#E86C1F] font-semibold">Use fog lamps; avoid overtaking</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-bold">NH-48 (Delhi-Jaipur)</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Gurugram – Manesar – Rewari – Jaipur</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Moderate Fog</span></td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">180m – 300m</td>
-                <td class="py-2.5 px-3 text-emerald-700 font-bold">60 km/h</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-3 font-bold">Delhi – Meerut Expressway</td>
-                <td class="py-2.5 px-3 text-[#5f6368]">Sarai Kale Khan – Dasna – Meerut</td>
-                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Moderate Fog</span></td>
-                <td class="py-2.5 px-3 font-semibold text-[#1f1f1f]">150m – 250m</td>
-                <td class="py-2.5 px-3 text-emerald-700 font-bold">55 km/h</td>
+                <td class="py-2.5 px-3 font-bold">Very Dense Fog</td>
+                <td class="py-2.5 px-3 font-mono">&lt; 50m</td>
+                <td class="py-2.5 px-3 text-[#5f6368]">Nocturnal radiation-inversion pockets</td>
+                <td class="py-2.5 px-3 text-rose-700 font-semibold">Delay non-essential highway travel</td>
               </tr>
             </tbody>
           </table>
@@ -902,7 +947,7 @@ const delhiFogContent = `
     <!-- Atmospheric Boundary Inversion Guide -->
     <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
       <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Aviation & Highway Synoptic Notes</span>
+        <span>Aviation &amp; Highway Synoptic Notes</span>
         <span>·</span>
         <span>IAF Boundary Layer Physics</span>
       </div>
@@ -912,16 +957,43 @@ const delhiFogContent = `
       </p>
     </section>
   </section>
+  <script>
+    (function() {
+      fetch('/api/metar?ids=VIDP', { headers: { Accept: 'application/json' } })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d) {
+          var st = d && Array.isArray(d.stations) ? d.stations[0] : null;
+          if (!st) throw new Error('No VIDP report');
+          var badge = document.getElementById('vidp-cat-badge');
+          if (badge) badge.textContent = '● ' + (st.fltCat || 'METAR LIVE');
+          var visKm = typeof st.visib === 'number' ? (st.visib * 1.60934).toFixed(1) + ' km' : 'Not reported';
+          document.getElementById('vidp-vis').textContent = visKm;
+          document.getElementById('vidp-temp').textContent =
+            (typeof st.temp === 'number' ? st.temp + '°C' : '--') + ' / ' +
+            (typeof st.dewp === 'number' ? st.dewp + '°C' : '--');
+          document.getElementById('vidp-wind').textContent =
+            typeof st.wspd === 'number' ? Math.round(st.wspd * 1.852) + ' km/h (' + (st.wdir != null ? st.wdir + '°' : 'VRB') + ')' : 'Not reported';
+          document.getElementById('vidp-qnh').textContent = typeof st.altim === 'number' ? Math.round(st.altim) + ' hPa' : 'Not reported';
+          document.getElementById('vidp-wx').textContent = st.wxString || st.cover || 'NSW';
+          document.getElementById('vidp-raw').textContent = st.rawOb || 'Raw telegram unavailable';
+        })
+        .catch(function() {
+          var badge = document.getElementById('vidp-cat-badge');
+          if (badge) badge.textContent = '● FEED UNAVAILABLE';
+          document.getElementById('vidp-raw').textContent = 'Live VIDP METAR temporarily unavailable. Check official aviation/IMD briefings.';
+        });
+    })();
+  </script>
 `;
 
 const delhiFogFaqs = [
   {
-    question: "What is Runway Visual Range (RVR) at Delhi Airport?",
-    answer: "Runway Visual Range (RVR) is the distance over which a pilot on the runway centerline can see runway surface markings or lights. It is measured continuously by transmissometers stationed at the touchdown, midpoint, and rollout sections of Delhi IGI Airport runways."
+    question: "Does this page show live runway-specific RVR transmissometer values?",
+    answer: "No. This page loads live surface METAR observations for Delhi IGI Airport (VIDP) via WMO GTS / NOAA AviationWeather. Runway-specific transmissometer RVR values (touchdown, midpoint, rollout) and highway fog sensors are not ingested; always consult official IMD/DGCA aviation briefings."
   },
   {
     question: "At what visibility level do flights get delayed or cancelled in Delhi?",
-    answer: "Delhi Airport is CAT-III compliant, meaning specially equipped aircraft and trained pilots can land in visibility as low as 50 meters. However, when RVR falls below 50m, all landings halt, leading to diversions and extensive flight delays."
+    answer: "Delhi Airport is CAT-III compliant, meaning specially equipped aircraft and trained pilots can land in low visibility down to 50 meters RVR. When RVR drops below 50m, landings halt, leading to diversions and extensive flight delays."
   },
   {
     question: "What are safe driving rules on Yamuna Expressway during dense winter fog?",
@@ -929,31 +1001,30 @@ const delhiFogFaqs = [
   }
 ];
 
-// 1e. Metro Waterlogging & Commuter Flash Flood Risk Content & FAQs
+// 1e. Metro Waterlogging & Commuter Flash Flood Risk Reference (/waterlogging-risk/)
 const waterloggingRiskContent = `
   <section class="space-y-6">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="md:col-span-1 p-6 rounded-2xl bg-[#020712] border border-cyan-500/30 text-white flex flex-col justify-between shadow-xl">
         <div>
           <div class="flex items-center justify-between text-xs text-cyan-400 font-semibold mb-2">
-            <span>URBAN DRAINAGE NOWCAST</span>
-            <span class="inline-flex items-center gap-1.5 text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 3-HOUR PREDICTOR
+            <span>RAIN-RATE THRESHOLD GUIDE</span>
+            <span class="inline-flex items-center gap-1.5 text-amber-300">
+              <span class="w-2 h-2 rounded-full bg-amber-300"></span> REFERENCE ONLY
             </span>
           </div>
-          <div class="text-lg font-bold text-white">Metro Commuter Waterlogging Predictor</div>
+          <div class="text-lg font-bold text-white">Metro Waterlogging Risk Reference</div>
           <div class="my-4 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs">
-            <div class="flex justify-between"><span class="text-gray-400">Monitored Metros:</span><span class="font-semibold text-white">BLR, BOM, DEL/GGN, MAA, HYD</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Threshold Reflectivity:</span><span class="font-semibold text-amber-300">&gt; 45 dBZ (Heavy Downpour)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Rain Rate Alert:</span><span class="font-semibold text-rose-400">&gt; 30 mm/hr (Flash Inundation)</span></div>
-            <div class="flex justify-between"><span class="text-gray-400">Underpass Warning:</span><span class="font-semibold text-cyan-300">Real-Time Risk Rating</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Reference Metros:</span><span class="font-semibold text-white">BLR, BOM, DEL/GGN, MAA, HYD</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Indicative Rain Rate:</span><span class="font-semibold text-amber-300">&gt; 25–30 mm/hr</span></div>
+            <div class="flex justify-between"><span class="text-gray-400">Live Forecast Check:</span><span class="font-semibold text-cyan-300">NOAA GFS 0.25° Map</span></div>
           </div>
           <p class="text-xs text-gray-300 leading-relaxed">
-            Correlates live Doppler radar precipitation reflectivity (dBZ) with urban road elevation models and historical municipal waterlogging blackspots.
+            Conceptual urban runoff thresholds based on known drainage bottlenecks. Check forecast rain rates on our NOAA GFS map and verify active convective cells on official IMD Doppler radar (<a href="https://mausam.imd.gov.in/" class="underline text-cyan-300" rel="noopener noreferrer">mausam.imd.gov.in</a>).
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-white/10">
-          <a href="/radar/bangalore/" class="w-full block py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">Inspect Live Rain Radar</a>
+          <a href="/weathermap/" class="w-full block py-2.5 px-3 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white text-xs font-bold text-center transition">Open Forecast Rain Map</a>
         </div>
       </div>
 
@@ -961,8 +1032,8 @@ const waterloggingRiskContent = `
       <div class="md:col-span-2 p-6 rounded-2xl bg-white border border-gray-200 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
           <div>
-            <h3 class="text-base font-bold text-[#1f1f1f]">Critical Transit Chokepoints &amp; Flood Inundation Index</h3>
-            <p class="text-xs text-[#5f6368]">High-vulnerability road corridors that inundate during sustained convective rain</p>
+            <h3 class="text-base font-bold text-[#1f1f1f]">Historical Metro Waterlogging Chokepoints (Reference Guide)</h3>
+            <p class="text-xs text-[#5f6368]">Indicative rainfall rates where low-lying underpasses often accumulate water — not live street-sensor alerts</p>
           </div>
           <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">5 Metro Hubs</span>
         </div>
@@ -972,9 +1043,9 @@ const waterloggingRiskContent = `
               <tr>
                 <th class="py-2.5 px-3">City</th>
                 <th class="py-2.5 px-3">High-Risk Transit Corridor</th>
-                <th class="py-2.5 px-3">Trigger Rain Rate</th>
-                <th class="py-2.5 px-3">Inundation Lead Time</th>
-                <th class="py-2.5 px-3">Live City Radar</th>
+                <th class="py-2.5 px-3">Indicative Rain Rate</th>
+                <th class="py-2.5 px-3">Typical Response Window</th>
+                <th class="py-2.5 px-3">Forecast Map</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 text-xs">
@@ -983,35 +1054,35 @@ const waterloggingRiskContent = `
                 <td class="py-2.5 px-3 text-[#5f6368]">Silk Board, Bellandur ORR, Hebbal Flyover</td>
                 <td class="py-2.5 px-3">&gt; 25 mm/hr</td>
                 <td class="py-2.5 px-3 font-semibold text-rose-600">20–30 Minutes</td>
-                <td class="py-2.5 px-3"><a href="/radar/bangalore/" class="text-[#1B4DE4] font-semibold hover:underline">BLR Radar →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/bangalore/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">BLR Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Gurgaon (NCR)</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Cyber City Underpass, Subhash Chowk, IFFCO</td>
                 <td class="py-2.5 px-3">&gt; 20 mm/hr</td>
                 <td class="py-2.5 px-3 font-semibold text-rose-600">15–25 Minutes</td>
-                <td class="py-2.5 px-3"><a href="/radar/delhi/" class="text-[#1B4DE4] font-semibold hover:underline">Delhi Radar →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/delhi/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">Delhi Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Mumbai</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Hindmata (Dadar), Milan Subway, Andheri Subway</td>
                 <td class="py-2.5 px-3">&gt; 30 mm/hr</td>
                 <td class="py-2.5 px-3 font-semibold text-rose-600">15–20 Minutes</td>
-                <td class="py-2.5 px-3"><a href="/radar/mumbai/" class="text-[#1B4DE4] font-semibold hover:underline">BOM Radar →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/mumbai/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">BOM Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Chennai</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Velachery MRTS, Kathipara Junction, Vyasarpadi</td>
                 <td class="py-2.5 px-3">&gt; 30 mm/hr</td>
                 <td class="py-2.5 px-3 font-semibold text-rose-600">30–45 Minutes</td>
-                <td class="py-2.5 px-3"><a href="/radar/chennai/" class="text-[#1B4DE4] font-semibold hover:underline">MAA Radar →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/chennai/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">MAA Map →</a></td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold">Hyderabad</td>
                 <td class="py-2.5 px-3 text-[#5f6368]">Gachibowli Bio-Diversity, Tolichowki, Ameerpet</td>
                 <td class="py-2.5 px-3">&gt; 25 mm/hr</td>
                 <td class="py-2.5 px-3 font-semibold text-rose-600">25–35 Minutes</td>
-                <td class="py-2.5 px-3"><a href="/radar/hyderabad/" class="text-[#1B4DE4] font-semibold hover:underline">HYD Radar →</a></td>
+                <td class="py-2.5 px-3"><a href="/weather/hyderabad/?tab=radar" class="text-[#1B4DE4] font-semibold hover:underline">HYD Map →</a></td>
               </tr>
             </tbody>
           </table>
@@ -1019,16 +1090,16 @@ const waterloggingRiskContent = `
       </div>
     </div>
 
-    <!-- dBZ Reflectivity to Waterlogging Conversion -->
+    <!-- Educational Context -->
     <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
       <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Urban Hydrology & Radar Science</span>
+        <span>Urban Hydrology Reference</span>
         <span>·</span>
-        <span>Commuter Guidelines</span>
+        <span>Commuter Safety Guide</span>
       </div>
-      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">How Radar Reflectivity (dBZ) Predicts Urban Street Flooding</h3>
+      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Why Short Cloudbursts Trigger Urban Waterlogging</h3>
       <p class="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-        Doppler radar detects microwave energy scattered back by hydrometeors (raindrops). Echo reflectivity is measured in logarithmic decibels of Z (dBZ). When radar echoes hover below 35 dBZ (light/moderate rain &lt; 10 mm/hr), municipal storm drains typically handle the runoff. However, when echo reflectivity exceeds 45–50 dBZ (yellow to red cores on our radar), rain rates surpass 30–50 mm/hr. This exceeds the intake capacity of urban storm sewers, causing rapid water accumulation in underpasses and low-lying arterial transit roads within 15–30 minutes.
+        When rainfall intensity exceeds 25–30 mm/hr over largely impervious urban surfaces, storm drains can fill rapidly within 15–30 minutes. Note that global 0.25° NWP grids smooth out neighborhood-scale cloudburst peaks—always pair forecast rain maps with official IMD radar scans and local municipal advisories during heavy monsoon spells.
       </p>
     </section>
   </section>
@@ -1036,8 +1107,8 @@ const waterloggingRiskContent = `
 
 const waterloggingRiskFaqs = [
   {
-    question: "How does Doppler radar predict street waterlogging before it happens?",
-    answer: "Doppler radar measures the volume and downward velocity of precipitation in the clouds up to 30–45 minutes before it reaches the ground. By detecting heavy convective cores (>45 dBZ), commuters receive early warning of impending downpours over specific city neighborhoods."
+    question: "Does this page provide live street-level flood alerts?",
+    answer: "No. This page is a static rain-rate threshold reference guide covering well-known metro drainage chokepoints. Use the interactive NOAA GFS forecast rain map for broad synoptic rain risk and verify active storm cells on official IMD radar and municipal bulletins."
   },
   {
     question: "What should you do if your car gets trapped in an urban underpass flood?",
@@ -1049,178 +1120,149 @@ const waterloggingRiskFaqs = [
   }
 ];
 
-// 1d. Core National Radar Hub Content & FAQs (/radar/)
+// 1d. Core National Weather Map Hub Content & FAQs (/radar/)
 const radarMainHubContent = `
   <section class="space-y-6">
-    <!-- Interactive Radar Launcher Card -->
+    <!-- Interactive Map Launcher Card -->
     <div class="p-6 rounded-2xl bg-[#020712] border border-cyan-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950 text-cyan-400 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>WebGL GPU Accelerated Radar</span>
+          <span>WebGL Forecast Map</span>
           <span>·</span>
-          <span>10-Minute Volumetric Loop</span>
+          <span>NOAA GFS 0.25° + EUMETSAT IR</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Live All-India Composite Doppler Rain Radar</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Interactive India Rain, Wind &amp; Satellite IR Map</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Real-time multi-radar mosaic combining 37+ IMD Doppler weather radar stations with high-resolution ECMWF numerical precipitation nowcasts. Track convective cloudbursts, monsoon squalls, and tropical cyclone rainbands down to street level.
+          GPU-accelerated <strong>NOAA GFS 0.25°</strong> forecast precipitation, cloud proxy, CAPE, and animated 10m wind streamlines with an optional live <strong>EUMETSAT Meteosat-9 IODC IR</strong> satellite overlay. Note: this is a numerical forecast grid and geostationary IR overlay—not raw ground Doppler radar reflectivity (dBZ).
         </p>
       </div>
-      <a href="/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition shadow-lg shadow-blue-900/30">
-        Launch Interactive Radar Scanner →
+      <a href="/weathermap/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition shadow-lg shadow-blue-900/30">
+        Open Interactive Weather Map →
       </a>
     </div>
 
-    <!-- Major City Doppler Radar Quick-Select Grid -->
+    <!-- Major City Weather Map Quick-Select Grid -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-3">
         <div>
-          <h3 class="text-base font-bold text-[#1f1f1f]">Primary Regional Doppler Weather Radar Stations</h3>
-          <p class="text-xs text-[#5f6368]">Select your metropolitan area or coastal region for dedicated high-resolution radar surveillance</p>
+          <h3 class="text-base font-bold text-[#1f1f1f]">Regional Weather Map Shortcuts</h3>
+          <p class="text-xs text-[#5f6368]">Zoom directly into NOAA GFS 0.25° rain/wind forecast layers over major Indian regions</p>
         </div>
-        <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">37+ Active Stations</span>
+        <span class="text-[11px] font-semibold text-[#1B4DE4] bg-[#EEF2FF] px-3 py-1 rounded-full self-start sm:self-auto">6-Hourly GFS Cycles</span>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs">
-        <a href="/radar/chennai/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Chennai Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/chennai/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Chennai Map</span>
+          <span class="text-[#5f6368] text-[11px]">Coromandel Coast</span>
         </a>
-        <a href="/radar/mumbai/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Mumbai Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/mumbai/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Mumbai Map</span>
+          <span class="text-[#5f6368] text-[11px]">Konkan Coast</span>
         </a>
-        <a href="/radar/kolkata/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Kolkata Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/kolkata/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Kolkata Map</span>
+          <span class="text-[#5f6368] text-[11px]">Gangetic Delta</span>
         </a>
-        <a href="/radar/delhi/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Delhi NCR Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C/X-Band · 250 km</span>
+        <a href="/weather/delhi/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Delhi NCR Map</span>
+          <span class="text-[#5f6368] text-[11px]">Northern Plains</span>
         </a>
-        <a href="/radar/vizag/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Visakhapatnam Radar</span>
-          <span class="text-[#5f6368] text-[11px]">S-Band · 400 km</span>
+        <a href="/weather/vizag/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Visakhapatnam Map</span>
+          <span class="text-[#5f6368] text-[11px]">Coastal Andhra</span>
         </a>
-        <a href="/radar/bangalore/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Bengaluru Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/bangalore/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Bengaluru Map</span>
+          <span class="text-[#5f6368] text-[11px]">Deccan Plateau</span>
         </a>
-        <a href="/radar/hyderabad/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Hyderabad Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/hyderabad/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Hyderabad Map</span>
+          <span class="text-[#5f6368] text-[11px]">Telangana</span>
         </a>
-        <a href="/radar/ahmedabad/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Ahmedabad Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/ahmedabad/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Ahmedabad Map</span>
+          <span class="text-[#5f6368] text-[11px]">Gujarat</span>
         </a>
-        <a href="/radar/pune/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Pune Radar</span>
-          <span class="text-[#5f6368] text-[11px]">X-Band · 150 km</span>
+        <a href="/weather/pune/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Pune Map</span>
+          <span class="text-[#5f6368] text-[11px]">Western Ghats Lee</span>
         </a>
-        <a href="/radar/srinagar/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Srinagar Radar</span>
-          <span class="text-[#5f6368] text-[11px]">X-Band · 150 km</span>
+        <a href="/weather/srinagar/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Srinagar Map</span>
+          <span class="text-[#5f6368] text-[11px]">Western Himalaya</span>
         </a>
-        <a href="/radar/lucknow/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Lucknow Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/lucknow/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Lucknow Map</span>
+          <span class="text-[#5f6368] text-[11px]">Central UP</span>
         </a>
-        <a href="/radar/jaipur/" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
-          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Jaipur Radar</span>
-          <span class="text-[#5f6368] text-[11px]">C-Band · 250 km</span>
+        <a href="/weather/jaipur/?tab=radar" class="p-3 rounded-xl border border-gray-200 hover:border-[#1B4DE4] hover:bg-[#EEF2FF]/40 transition group">
+          <span class="font-bold text-[#1f1f1f] group-hover:text-[#1B4DE4] block">Jaipur Map</span>
+          <span class="text-[#5f6368] text-[11px]">Rajasthan</span>
         </a>
       </div>
     </section>
 
-    <!-- Doppler Radar dBZ Scale Guide -->
+    <!-- Rain Intensity Legend (Model mm/h vs Educational dBZ Reference) -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="border-b border-gray-200 pb-3">
-        <h3 class="text-base font-bold text-[#1f1f1f]">Calibrated dBZ Radar Reflectivity &amp; Rainfall Rate Scale</h3>
-        <p class="text-xs text-[#5f6368]">Standard Marshall-Palmer Z-R relation (Z = 200·R^1.6) used by Weather Spectrum to convert radar echoes into rainfall rates</p>
+        <h3 class="text-base font-bold text-[#1f1f1f]">Rain Rate Scale (mm/h) &amp; Educational Radar Reference</h3>
+        <p class="text-xs text-[#5f6368]">Weather Spectrum’s interactive map plots model precipitation directly in mm/h from NOAA GFS 0.25°. Equivalent radar reflectivity (dBZ) bands are shown strictly for educational comparison.</p>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs border border-gray-200 rounded-xl overflow-hidden">
           <thead class="bg-[#F4F5F7] font-bold text-[#1f1f1f]">
             <tr>
-              <th class="p-3 border-b">Radar Echo Color</th>
-              <th class="p-3 border-b">Reflectivity (dBZ)</th>
-              <th class="p-3 border-b">Rainfall Intensity</th>
-              <th class="p-3 border-b">Rain Rate (mm/h)</th>
-              <th class="p-3 border-b">Ground Conditions &amp; Commuter Impact</th>
+              <th class="p-3 border-b">Rain Intensity</th>
+              <th class="p-3 border-b">Model Rate (mm/h)</th>
+              <th class="p-3 border-b">Approx. dBZ (Ref.)</th>
+              <th class="p-3 border-b">Typical Ground Impact</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
             <tr>
-              <td class="p-3 font-bold text-cyan-600">Light Blue / Cyan</td>
-              <td class="p-3 font-mono font-bold">15 – 20 dBZ</td>
-              <td class="p-3">Drizzle / Mist</td>
+              <td class="p-3 font-bold text-cyan-600">Drizzle / Light</td>
               <td class="p-3 font-mono">0.2 – 1.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Roads get slightly slick; no accumulation.</td>
+              <td class="p-3 font-mono">~15 – 20 dBZ</td>
+              <td class="p-3 text-[#5f6368]">Damp pavements; minimal accumulation.</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-emerald-600">Green</td>
-              <td class="p-3 font-mono font-bold">20 – 30 dBZ</td>
-              <td class="p-3">Light Rain</td>
+              <td class="p-3 font-bold text-emerald-600">Light Rain</td>
               <td class="p-3 font-mono">1.0 – 4.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Steady drizzle; low wiper speed; pleasant monsoon showers.</td>
+              <td class="p-3 font-mono">~20 – 30 dBZ</td>
+              <td class="p-3 text-[#5f6368]">Steady showers; normal drainage.</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-amber-600">Yellow</td>
-              <td class="p-3 font-mono font-bold">30 – 40 dBZ</td>
-              <td class="p-3">Moderate Rain</td>
+              <td class="p-3 font-bold text-amber-600">Moderate Rain</td>
               <td class="p-3 font-mono">4.0 – 12.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Driving rain; umbrellas required; street gutters begin flowing.</td>
+              <td class="p-3 font-mono">~30 – 40 dBZ</td>
+              <td class="p-3 text-[#5f6368]">Umbrellas required; gutters flowing.</td>
             </tr>
             <tr>
-              <td class="p-3 font-bold text-orange-600">Orange / Bright Red</td>
-              <td class="p-3 font-mono font-bold">40 – 50 dBZ</td>
-              <td class="p-3">Heavy Thunderstorm</td>
-              <td class="p-3 font-mono">12.0 – 50.0 mm/h</td>
-              <td class="p-3 text-[#5f6368]">Reduced visibility (&lt;500m); rapid street waterlogging; wind gusts.</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-bold text-rose-700">Crimson / Magenta</td>
-              <td class="p-3 font-mono font-bold">&gt; 55 – 65+ dBZ</td>
-              <td class="p-3">Severe Cloudburst / Hail</td>
-              <td class="p-3 font-mono">&gt; 50.0 – 100+ mm/h</td>
-              <td class="p-3 text-[#5f6368]">Extreme flood hazard; hail core aloft; take immediate shelter.</td>
+              <td class="p-3 font-bold text-orange-600">Heavy Rain</td>
+              <td class="p-3 font-mono">12.0 – 18+ mm/h</td>
+              <td class="p-3 font-mono">~40+ dBZ</td>
+              <td class="p-3 text-[#5f6368]">Reduced visibility; localized ponding risk (map scale saturates at 18 mm/h).</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <!-- Meteorological Authority Field Notes -->
-    <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
-      <div class="flex items-center gap-2 text-[#1B4DE4] font-semibold text-xs uppercase tracking-wider">
-        <span>Operational Meteorology Insights</span>
-        <span>·</span>
-        <span>Chief Meteorologist Notes</span>
-      </div>
-      <h3 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Why Weather Spectrum Live Radar Beats Static Phone Apps</h3>
-      <p class="text-xs sm:text-sm text-[#5f6368] leading-relaxed">
-        Standard consumer weather apps display pre-computed forecast icons generated by numerical weather prediction (NWP) models running 12 hours earlier. A convective cloudburst in India typically forms, intensifies, and precipitates within a 45-to-90-minute window across a 10-kilometer footprint. Only active Doppler Weather Radar with real-time microwave reflectivity loops (dBZ) can capture these localized storm cells as they develop. Weather Spectrum processes raw radar echoes with continuous WebGL rendering to give Indian citizens, farmers, and commuters uncompromised, zero-delay precipitation nowcasts.
-      </p>
     </section>
   </section>
 `;
 
 const radarMainHubFaqs = [
   {
-    question: "How does live weather radar work in India?",
-    answer: "Doppler weather radars transmit high-frequency microwave pulses (S-band, C-band, or X-band) into the atmosphere. When these pulses strike raindrops or hail, part of the energy reflects back to the antenna. The system calculates precipitation intensity (reflectivity in dBZ) and uses the Doppler frequency shift to determine storm movement speed and direction."
+    question: "Is Weather Spectrum's interactive rain map a ground Doppler radar feed?",
+    answer: "No. It renders public-domain NOAA GFS 0.25° numerical precipitation, wind, and cloud/CAPE forecast fields on WebGL—plus an optional live EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay. For official ground S/C/X-band Doppler radar sweeps in India, visit mausam.imd.gov.in."
   },
   {
-    question: "Which Indian cities have operational Doppler weather radar?",
-    answer: "Major Indian cities with Doppler weather radar include Chennai, Mumbai, Kolkata, New Delhi, Visakhapatnam, Machilipatnam, Paradip, Gopalpur, Hyderabad, Bengaluru, Ahmedabad, Pune, Nagpur, Patna, Lucknow, Srinagar, and Mohanbari, among others."
+    question: "How often does the forecast map update?",
+    answer: "NOAA GFS 0.25° tiles sync every 6 hours (following the 00Z, 06Z, 12Z, and 18Z cycles) via GitHub Actions to Cloudflare R2. The multi-frame API (/api/radar) exposes +3h to +24h forecast steps interpolated to a 0.625° display grid."
   },
   {
-    question: "Why does radar show rain colors when it is dry at my street?",
-    answer: "Radar beams travel at an upward angle due to Earth's curvature and antenna elevation tilt. Over 50–100 km away, the radar beam inspects the sky 1 to 3 kilometers above ground. Rain detected aloft can evaporate before hitting the ground (virga), or strong low-level winds may blow the rainfall several kilometers away from the cloud core."
-  },
-  {
-    question: "How often does Weather Spectrum update its India radar maps?",
-    answer: "Weather Spectrum refreshes Doppler radar mosaics every 10 minutes to match official IMD volumetric scan patterns. During severe cyclone or cloudburst events, rapid scan updates synchronize every 5 minutes."
+    question: "Why does the model rain map sometimes miss a localized city thunderstorm?",
+    answer: "Global 0.25° (~28 km) numerical weather models parameterize convection instead of resolving individual 3–8 km thunderclouds. Always cross-check active localized cells with satellite IR imagery and official IMD radar."
   }
 ];
 
@@ -1232,11 +1274,11 @@ const weatherMainHubContent = `
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950 text-blue-400 text-xs font-semibold">
           <span>● Numerical Weather Prediction (NWP)</span>
           <span>·</span>
-          <span>ECMWF IFS &amp; GFS Ensembles</span>
+          <span>NOAA GFS / GEFS &amp; MET Norway</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">India 10-Day Localized Weather Forecasts</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">India 10-Day Forecasts &amp; 30-Day Extended Outlook</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Precision 10-day meteorological forecasts downscaled for Indian microclimates and topography. Explore hourly temperatures, precipitation probabilities, wind vectors, and CPCB air quality indices across 97+ Indian cities.
+          Open-data forecasts across 350+ Indian cities powered by NOAA GFS 0.25° (R2 tiles), GEFS 0.5° mean (days 17–30), and MET Norway Locationforecast 2.0 (CC BY 4.0 fallback, pressure &amp; wind direction).
         </p>
       </div>
       <a href="/weather/delhi/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition">
@@ -1315,11 +1357,11 @@ const weatherMainHubContent = `
 const weatherMainHubFaqs = [
   {
     question: "Where does Weather Spectrum get its forecast data?",
-    answer: "Weather Spectrum assimilates numerical model outputs from the European Centre for Medium-Range Weather Forecasts (ECMWF IFS 0.25°) and NOAA GFS, downscaled with local Indian topography, land-sea boundary layers, and real-time IMD surface observatory telemetry."
+    answer: "Weather Spectrum serves public-domain NOAA GFS 0.25° (days 1–16) and GEFS 0.5° mean (days 17–30) tiles stored on Cloudflare R2, paired with MET Norway Locationforecast 2.0 (CC BY 4.0) for pressure, wind direction, and automatic fallback. Direct ECMWF Open Data ingestion and live METAR verification scorecards are planned."
   },
   {
     question: "How reliable are 10-day weather forecasts in India?",
-    answer: "Days 1 to 3 have high predictability (85–90% accuracy for synoptic patterns). Days 4 to 7 capture broad pressure systems, monsoonal troughs, and depression trajectories with moderate confidence (~70%). Beyond Day 7, chaotic atmospheric dynamics mean forecasts represent probability distributions rather than exact hourly timing."
+    answer: "Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision. Weather Spectrum is preparing an automated verification scorecard against 30 Indian airport METARs."
   },
   {
     question: "Why do forecasts differ between Indian cities and coastal regions?",
@@ -1333,17 +1375,17 @@ const aqiMainHubContent = `
     <div class="p-6 rounded-2xl bg-[#020712] border border-amber-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950 text-amber-400 text-xs font-semibold">
-          <span>● Central Pollution Control Board (CPCB)</span>
+          <span>● NASA GMAO GEOS-CF v2</span>
           <span>·</span>
-          <span>Indian NAAQS Telemetry</span>
+          <span>Indian CPCB NAQI Scale</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">India Air Quality Index (AQI) Live Telemetry</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">India Air Quality Index (Modelled GEOS-CF v2)</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Real-time Continuous Ambient Air Quality Monitoring (CAAQMS) stations across Indian cities. Track PM2.5, PM10, Nitrogen Dioxide (NO2), Sulfur Dioxide (SO2), Ozone (O3), and Carbon Monoxide (CO) with health advisories.
+          Hourly 0.25° global atmospheric chemistry forecasts from NASA GMAO GEOS-CF v2 (US Public Domain), scored on India’s official CPCB NAQI breakpoints for PM2.5, PM10, NO2, SO2, O3, and CO. <strong>Note:</strong> These are modelled gridded estimates, not direct CAAQMS ground sensor readings.
         </p>
       </div>
-      <a href="/aqi/delhi/" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs uppercase tracking-wider shrink-0 transition">
-        Inspect Delhi Live AQI →
+      <a href="/weather/delhi/?tab=aqi" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs uppercase tracking-wider shrink-0 transition">
+        Inspect Delhi Air Quality →
       </a>
     </div>
 
@@ -1408,41 +1450,41 @@ const aqiMainHubContent = `
     <!-- City AQI Hub Quick Links -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="border-b border-gray-200 pb-3">
-        <h3 class="text-base font-bold text-[#1f1f1f]">Key City CAAQMS Telemetry Stations</h3>
-        <p class="text-xs text-[#5f6368]">Select a city to inspect continuous PM2.5 sensors and sub-index values</p>
+        <h3 class="text-base font-bold text-[#1f1f1f]">Major City NAQI Model Views (0.25° GEOS-CF v2 Grid)</h3>
+        <p class="text-xs text-[#5f6368]">Select a city to view modelled PM2.5, PM10, and gas sub-indices graded on CPCB NAQI breakpoints</p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs">
-        <a href="/aqi/delhi/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/delhi/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Delhi NCR AQI</span>
-          <span class="text-[#5f6368] text-[11px]">39 CAAQMS Stations</span>
+          <span class="text-[#5f6368] text-[11px]">Indo-Gangetic Airshed</span>
         </a>
-        <a href="/aqi/mumbai/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/mumbai/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Mumbai AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Coastal Urban CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Coastal Urban Grid</span>
         </a>
-        <a href="/aqi/kolkata/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/kolkata/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Kolkata AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Ganges Valley Basin</span>
+          <span class="text-[#5f6368] text-[11px]">Gangetic Delta Grid</span>
         </a>
-        <a href="/aqi/lucknow/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/lucknow/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Lucknow AQI</span>
-          <span class="text-[#5f6368] text-[11px]">UP Central CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Central UP Grid</span>
         </a>
-        <a href="/aqi/patna/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/patna/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Patna AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Bihar Valley Basin</span>
+          <span class="text-[#5f6368] text-[11px]">Bihar Valley Grid</span>
         </a>
-        <a href="/aqi/bangalore/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/bangalore/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Bengaluru AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Deccan Plateau CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Deccan Plateau Grid</span>
         </a>
-        <a href="/aqi/hyderabad/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/hyderabad/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Hyderabad AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Telangana CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Telangana Grid</span>
         </a>
-        <a href="/aqi/chennai/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/chennai/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Chennai AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Coromandel Marine Air</span>
+          <span class="text-[#5f6368] text-[11px]">Coromandel Coast Grid</span>
         </a>
       </div>
     </section>
@@ -1459,8 +1501,8 @@ const aqiMainHubFaqs = [
     answer: "During winter (November to February), meteorological radiation inversions trap cool surface air beneath a warm upper layer. Combined with weak horizontal surface winds (<5 km/h) in the Indo-Gangetic basin and local agricultural/industrial emissions, pollutants become trapped in a sealed atmospheric chamber."
   },
   {
-    question: "How often does CPCB update air quality readings?",
-    answer: "Continuous Ambient Air Quality Monitoring Stations (CAAQMS) record pollutant concentrations continuously and compute 24-hour rolling average sub-indices every hour."
+    question: "How is Weather Spectrum's AQI produced?",
+    answer: "Our /api/aqi endpoint decodes NASA GMAO GEOS-CF v2 0.25° hourly global atmospheric chemistry forecasts (AWS S3 Zarr with OPeNDAP fallback) and grades them using India's official CPCB NAQI sub-index breakpoints. For official ground station CAAQMS measurements, visit cpcb.nic.in."
   }
 ];
 
@@ -1468,17 +1510,17 @@ const aqiMainHubFaqs = [
 const priorityHubs = [
   {
     route: '/radar/',
-    title: 'Live India Doppler Rain Radar | Weather Spectrum',
-    description: 'Real-time Doppler weather radar across India with live rain loops, dBZ reflectivity, storm tracks, and high-resolution city nowcasts.',
-    h1: 'Live Weather Radar India — Real-Time Doppler Rain Tracker',
-    h2: 'Pan-India Doppler Radar Mosaics, Reflectivity Echoes (dBZ) & Severe Storm Surveillance',
+    title: 'India Rain & Wind Forecast Map | Weather Spectrum',
+    description: 'Interactive NOAA GFS 0.25° rain, cloud, CAPE, and wind streamline forecast map across India with optional EUMETSAT Meteosat-9 IR satellite overlay.',
+    h1: 'India Live Rain & Wind Forecast Map — NOAA GFS & EUMETSAT IR',
+    h2: 'WebGL Numerical Precipitation & Wind Streamlines (Not Ground Doppler Radar)',
     cityName: 'All-India Network',
-    stateName: 'National Surveillance',
+    stateName: 'National Forecast Grid',
     lat: 20.5937,
     lon: 78.9629,
     schemaType: 'WebApplication',
     breadcrumbs: [
-      { name: 'Doppler Radar', url: `${HOST}/radar/` }
+      { name: 'Rain & Wind Map', url: `${HOST}/radar/` }
     ],
     extraContent: radarMainHubContent,
     faqs: radarMainHubFaqs
@@ -1486,9 +1528,9 @@ const priorityHubs = [
   {
     route: '/weather/',
     title: 'India Weather & 10-Day Forecast | Weather Spectrum',
-    description: 'High-resolution India weather forecasts: 10-day rain probability, temperature, wind vectors, and CPCB AQI across 350+ cities.',
+    description: 'Open-data India weather forecasts: 10-day outlook, hourly guidance, and 30-day GEFS mean across 350+ cities (NOAA GFS/GEFS & MET Norway CC BY 4.0).',
     h1: 'India Weather Forecast Today: 10-Day Regional Outlooks',
-    h2: 'ECMWF & GFS Multi-Model Ensembles Downscaled for Indian Microclimates',
+    h2: 'NOAA GFS 0.25°, GEFS 0.5° Mean & MET Norway Locationforecast 2.0 (CC BY 4.0)',
     cityName: 'All-India Cities',
     stateName: 'National Forecast',
     lat: 20.5937,
@@ -1502,12 +1544,12 @@ const priorityHubs = [
   },
   {
     route: '/aqi/',
-    title: 'India Live AQI & PM2.5 Telemetry | Weather Spectrum',
-    description: 'Real-time CPCB Air Quality Index (AQI) across 97+ Indian cities: live PM2.5, PM10 levels, health advisories, and smog tracking.',
-    h1: 'India Air Quality Index (AQI) Live: National CPCB Telemetry Grid',
-    h2: 'Continuous Ambient Air Quality Monitoring (CAAQMS) PM2.5 & Health Advisories',
-    cityName: 'All-India Stations',
-    stateName: 'National CAAQMS Network',
+    title: 'India Air Quality (GEOS-CF / NAQI) | Weather Spectrum',
+    description: 'Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO.',
+    h1: 'India Air Quality Index (NAQI Scale): NASA GEOS-CF v2 Model',
+    h2: 'Modelled 0.25° Gridded PM2.5, PM10 & Trace Gases (Not Direct CAAQMS Sensors)',
+    cityName: 'All-India Grid',
+    stateName: '0.25° Chemistry Model',
     lat: 20.5937,
     lon: 78.9629,
     schemaType: 'Dataset',
@@ -1519,10 +1561,10 @@ const priorityHubs = [
   },
   {
     route: '/bay-of-bengal-cyclone-tracker/',
-    title: 'Bay of Bengal Cyclone Tracker | Weather Spectrum',
-    description: 'Live Bay of Bengal and Arabian Sea tropical cyclone tracking, storm depression paths, coastal pressure drops, and calibrated Doppler rain radar on Weather Spectrum.',
-    h1: 'Bay of Bengal Cyclone Tracker & Live Doppler Radar',
-    h2: 'Tropical Cyclogenesis, Coastal Pressure Telemetry & Landfall Trajectories',
+    title: 'Bay of Bengal Storm & Cyclone Feed | Weather Spectrum',
+    description: 'Active public-domain tropical storm feeds (NOAA NHC & NASA EONET v3) with IMD port signal reference. Cross-check IMD RSMC New Delhi for official Indian Ocean bulletins.',
+    h1: 'Bay of Bengal Cyclone & Active Storm Feed',
+    h2: 'NOAA NHC & NASA EONET v3 Public-Domain Feeds · IMD RSMC Reference',
     cityName: 'Bay of Bengal Basin',
     stateName: 'Indian Ocean',
     lat: 15.0,
@@ -1536,51 +1578,51 @@ const priorityHubs = [
   },
   {
     route: '/radar-status/',
-    title: 'IMD Doppler Radar Status Today | Weather Spectrum',
-    description: 'Live operational uptime and status for 37+ IMD Doppler Weather Radar (DWR) stations in India, with composite fallback and alerts.',
-    h1: 'IMD Radar Status Today: Real-Time Network Uptime & Fallback Scanner',
-    h2: 'National Doppler Weather Radar Station Operational Grid & Live Reflectivity Fallback',
+    title: 'Weather Spectrum Feed & API Status | Weather Spectrum',
+    description: 'Live browser probes of Weather Spectrum runtime endpoints (R2 manifest, /api/radar, /api/weather, /api/aqi, /api/metar, /api/cyclones) plus official IMD radar links.',
+    h1: 'Weather Spectrum Live Feed & Endpoint Status',
+    h2: 'Real-Time HTTP Probe Diagnostics & Measured Latency (IMD DWR Reference Links)',
     cityName: 'All-India Network',
-    stateName: 'National Telemetry',
+    stateName: 'Runtime Diagnostics',
     lat: 20.5937,
     lon: 78.9629,
     schemaType: 'WebApplication',
     breadcrumbs: [
-      { name: 'Radar Network Status', url: `${HOST}/radar-status/` }
+      { name: 'Feed Status', url: `${HOST}/radar-status/` }
     ],
     extraContent: radarStatusContent,
     faqs: radarStatusFaqs
   },
   {
     route: '/delhi-fog/',
-    title: 'Delhi Fog & IGI Runway RVR Today | Weather Spectrum',
-    description: 'Real-time Delhi NCR fog tracker, Indira Gandhi International Airport (DEL/VIDP) CAT-III runway visual range (RVR), NH-44 highway visibility, and winter smog index.',
-    h1: 'Delhi NCR & Highway Fog Live Tracker: Airport RVR & Road Visibility',
-    h2: 'Indira Gandhi International Airport (VIDP) Runway Visibility & Highway Corridor Alerts',
+    title: 'Delhi VIDP METAR & Fog Reference | Weather Spectrum',
+    description: 'Live Delhi IGI Airport (VIDP) METAR observations via WMO GTS / NOAA AviationWeather plus static IMD winter fog visibility threshold reference.',
+    h1: 'Delhi IGI Airport (VIDP) Live METAR & Fog Reference',
+    h2: 'Live Airport Visibility Observations & Static Highway Fog Thresholds',
     cityName: 'Delhi NCR',
     stateName: 'Delhi & Northern Plains',
     lat: 28.6139,
     lon: 77.2090,
     schemaType: 'WebApplication',
     breadcrumbs: [
-      { name: 'Delhi Fog & Highway Visibility', url: `${HOST}/delhi-fog/` }
+      { name: 'Delhi Fog Reference', url: `${HOST}/delhi-fog/` }
     ],
     extraContent: delhiFogContent,
     faqs: delhiFogFaqs
   },
   {
     route: '/waterlogging-risk/',
-    title: 'Metro Waterlogging & Flood Risk | Weather Spectrum',
-    description: 'Real-time 3-hour commuter waterlogging and urban flash flood risk index for Bengaluru, Mumbai, Gurgaon, Chennai, and Hyderabad arterial transit chokepoints.',
-    h1: 'Metro Commuter Waterlogging & Urban Flash Flood Risk Index',
-    h2: 'High-Risk Transit Chokepoint Alerts Mapped Against Doppler Rain Rate (dBZ)',
+    title: 'Metro Waterlogging Risk Reference | Weather Spectrum',
+    description: 'Static indicative rain-rate threshold guide for waterlogging-prone metro transit corridors in Bengaluru, Mumbai, Gurgaon, Chennai, and Hyderabad.',
+    h1: 'Metro Waterlogging Rain-Rate Reference Guide',
+    h2: 'Historical Transit Chokepoints & Indicative Rainfall Thresholds (Not Live Sensors)',
     cityName: 'Metro Transit Corridors',
     stateName: 'Bangalore, Mumbai, Gurgaon, Chennai, Hyderabad',
     lat: 12.9716,
     lon: 77.5946,
     schemaType: 'WebApplication',
     breadcrumbs: [
-      { name: 'Waterlogging & Flood Risk', url: `${HOST}/waterlogging-risk/` }
+      { name: 'Waterlogging Risk Reference', url: `${HOST}/waterlogging-risk/` }
     ],
     extraContent: waterloggingRiskContent,
     faqs: waterloggingRiskFaqs
@@ -1588,9 +1630,9 @@ const priorityHubs = [
   {
     route: '/privacy/',
     title: 'Privacy Policy | Weather Spectrum',
-    description: 'Privacy Policy and data protection terms for Weather Spectrum live meteorological forecasting and Doppler radar telemetry services.',
-    h1: 'Privacy Policy — Weather Spectrum Telemetry',
-    h2: 'User Privacy, GPS Geolocation Safeguards & Data Ethics',
+    description: 'Privacy Policy and data protection terms for Weather Spectrum open-data meteorological services headquartered in Chennai, Tamil Nadu.',
+    h1: 'Privacy Policy — Weather Spectrum',
+    h2: 'User Privacy, GPS Geolocation Safeguards & Data Ethics (Chennai HQ)',
     cityName: 'India',
     stateName: 'India',
     lat: 20.5937,
@@ -1599,14 +1641,14 @@ const priorityHubs = [
     breadcrumbs: [
       { name: 'Privacy Policy', url: `${HOST}/privacy/` }
     ],
-    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">If you have questions about how Weather Spectrum handles browser-side preferences, geolocation requests, or server logs, please reach out through our <a href="/contact/" class="text-[#003399] underline">Contact page</a>. We review and update this policy whenever platform capabilities or applicable Indian data protection standards evolve.</p>'
+    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">If you have questions about how Weather Spectrum (headquartered in Chennai, Tamil Nadu) handles browser-side preferences, optional geolocation requests, or server logs, please reach out through our <a href="/contact/" class="text-[#003399] underline">Contact page</a>. We review and update this policy whenever platform capabilities or applicable Indian data protection standards evolve.</p>'
   },
   {
     route: '/terms/',
     title: 'Terms of Service | Weather Spectrum',
-    description: 'Terms of Service, open meteorological data attribution (NOAA, NASA, MET Norway CC BY 4.0, EUMETSAT), and operational guidelines for Weather Spectrum.',
-    h1: 'Terms of Service — Weather Spectrum Operations',
-    h2: 'Public Safety Telemetry, Meteorological Attribution & Guidelines',
+    description: 'Terms of Service, commercial-safe open-data attribution (NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC, WMO GTS METAR, NHC/EONET), and disclaimers.',
+    h1: 'Terms of Service — Weather Spectrum',
+    h2: 'Open-Data Attribution, Operational Limitations & Guidelines (Chennai HQ)',
     cityName: 'India',
     stateName: 'India',
     lat: 20.5937,
@@ -1615,7 +1657,7 @@ const priorityHubs = [
     breadcrumbs: [
       { name: 'Terms of Service', url: `${HOST}/terms/` }
     ],
-    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">By continuing to use Weather Spectrum, you acknowledge that numerical weather forecasts and satellite layers carry inherent uncertainty. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p>'
+    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">Weather Spectrum (headquartered in Chennai, Tamil Nadu) distributes information adapted from public-domain and permissive open-license sources: NOAA NCEP GFS/GEFS, MET Norway Locationforecast 2.0 (CC BY 4.0), NASA GMAO GEOS-CF v2 (scored on Indian CPCB NAQI breakpoints), EUMETSAT Meteosat-9 IODC IR WMS, WMO GTS Aviation METARs (30 Indian airports), and NOAA NHC / NASA EONET v3. Numerical forecasts and modelled grids carry inherent uncertainty and are not statutory warnings. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p>'
   }
 ];
 

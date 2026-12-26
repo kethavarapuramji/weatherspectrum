@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>India Live AQI & PM2.5 Telemetry | Weather Spectrum</title>
-  <meta name="description" content="Real-time CPCB Air Quality Index (AQI) across 97+ Indian cities: live PM2.5, PM10 levels, health advisories, and smog tracking." />
-  <meta name="keywords" content="All-India Stations live weather map, All-India Stations rain map, All-India Stations 10 day forecast, All-India Stations Indian NAQI, Bay of Bengal cyclone tracker, NOAA GFS rain accumulation" />
+  <title>India Air Quality (GEOS-CF / NAQI) | Weather Spectrum</title>
+  <meta name="description" content="Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO." />
+  <meta name="keywords" content="All-India Grid live weather map, All-India Grid rain map, All-India Grid 10 day forecast, All-India Grid Indian NAQI, Bay of Bengal cyclone tracker, NOAA GFS rain accumulation" />
   <meta name="author" content="Seetaramjee Kethavarapu (IAF Retd. Meteorologist)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#020712" />
@@ -14,8 +14,8 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://weatherspectrum.in/aqi/" />
-  <meta property="og:title" content="India Live AQI & PM2.5 Telemetry | Weather Spectrum" />
-  <meta property="og:description" content="Real-time CPCB Air Quality Index (AQI) across 97+ Indian cities: live PM2.5, PM10 levels, health advisories, and smog tracking." />
+  <meta property="og:title" content="India Air Quality (GEOS-CF / NAQI) | Weather Spectrum" />
+  <meta property="og:description" content="Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,8 +25,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/aqi/" />
-  <meta name="twitter:title" content="India Live AQI & PM2.5 Telemetry | Weather Spectrum" />
-  <meta name="twitter:description" content="Real-time CPCB Air Quality Index (AQI) across 97+ Indian cities: live PM2.5, PM10 levels, health advisories, and smog tracking." />
+  <meta name="twitter:title" content="India Air Quality (GEOS-CF / NAQI) | Weather Spectrum" />
+  <meta name="twitter:description" content="Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
@@ -59,10 +59,10 @@
         "@type": "WebPage",
         "@id": "https://weatherspectrum.in/aqi/#webpage",
         "url": "https://weatherspectrum.in/aqi/",
-        "name": "India Live AQI & PM2.5 Telemetry | Weather Spectrum",
-        "description": "Real-time CPCB Air Quality Index (AQI) monitoring across 97+ Indian cities. Live PM2.5, PM10 pollutant concentrations, health risk advisories, and winter smog tracking.",
+        "name": "India Air Quality (GEOS-CF / NAQI) | Weather Spectrum",
+        "description": "Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO.",
         "inLanguage": "en-IN",
-        "dateModified": "2026-12-24T06:40:21.925Z",
+        "dateModified": "2026-12-26T07:03:15.451Z",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://weatherspectrum.in/#website",
@@ -73,7 +73,7 @@
       {
         "@type": "Dataset",
         "@id": "https://weatherspectrum.in/aqi/#feature",
-        "name": "India Air Quality Index (AQI) Live: National CPCB Telemetry Grid",
+        "name": "India Air Quality Index (NAQI Scale): NASA GEOS-CF v2 Model",
         "url": "https://weatherspectrum.in/aqi/",
         
         "license": "https://weatherspectrum.in/terms/",
@@ -89,7 +89,7 @@
         ],
         "spatialCoverage": {
           "@type": "Place",
-          "name": "All-India Stations, National CAAQMS Network",
+          "name": "All-India Grid, 0.25° Chemistry Model",
           "geo": {
             "@type": "GeoCoordinates",
             "latitude": 20.5937,
@@ -158,10 +158,10 @@
   },
   {
     "@type": "Question",
-    "name": "How often does CPCB update air quality readings?",
+    "name": "How is Weather Spectrum's AQI produced?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Continuous Ambient Air Quality Monitoring Stations (CAAQMS) record pollutant concentrations continuously and compute 24-hour rolling average sub-indices every hour."
+      "text": "Our /api/aqi endpoint decodes NASA GMAO GEOS-CF v2 0.25° hourly global atmospheric chemistry forecasts (AWS S3 Zarr with OPeNDAP fallback) and grades them using India's official CPCB NAQI sub-index breakpoints. For official ground station CAAQMS measurements, visit cpcb.nic.in."
     }
   }
 ]
@@ -182,16 +182,16 @@
           <span>·</span>
           <span>GPS: 20.5937°N, 78.9629°E</span>
           <span>·</span>
-          <time datetime="2026-12-24T06:40:21.925Z" class="text-[#5f6368]">Thursday, 24 December 2026</time>
+          <time datetime="2026-12-26T07:03:15.451Z" class="text-[#5f6368]">Saturday, 26 December 2026</time>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
-          India Air Quality Index (AQI) Live: National CPCB Telemetry Grid
+          India Air Quality Index (NAQI Scale): NASA GEOS-CF v2 Model
         </h1>
         <h2 class="text-base text-[#5f6368] font-medium">
-          Continuous Ambient Air Quality Monitoring (CAAQMS) PM2.5 & Health Advisories
+          Modelled 0.25° Gridded PM2.5, PM10 & Trace Gases (Not Direct CAAQMS Sensors)
         </h2>
         <p class="text-sm text-[#5f6368] max-w-3xl leading-relaxed">
-          Real-time CPCB Air Quality Index (AQI) monitoring across 97+ Indian cities. Live PM2.5, PM10 pollutant concentrations, health risk advisories, and winter smog tracking. Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
+          Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO. Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
           veteran Indian Air Force (IAF) Meteorologist <strong class="text-[#1f1f1f]">Seetaramjee Kethavarapu</strong>.
         </p>
       </section>
@@ -201,17 +201,17 @@
     <div class="p-6 rounded-2xl bg-[#020712] border border-amber-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
       <div class="space-y-2 max-w-2xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950 text-amber-400 text-xs font-semibold">
-          <span>● Central Pollution Control Board (CPCB)</span>
+          <span>● NASA GMAO GEOS-CF v2</span>
           <span>·</span>
-          <span>Indian NAAQS Telemetry</span>
+          <span>Indian CPCB NAQI Scale</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">India Air Quality Index (AQI) Live Telemetry</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">India Air Quality Index (Modelled GEOS-CF v2)</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Real-time Continuous Ambient Air Quality Monitoring (CAAQMS) stations across Indian cities. Track PM2.5, PM10, Nitrogen Dioxide (NO2), Sulfur Dioxide (SO2), Ozone (O3), and Carbon Monoxide (CO) with health advisories.
+          Hourly 0.25° global atmospheric chemistry forecasts from NASA GMAO GEOS-CF v2 (US Public Domain), scored on India’s official CPCB NAQI breakpoints for PM2.5, PM10, NO2, SO2, O3, and CO. <strong>Note:</strong> These are modelled gridded estimates, not direct CAAQMS ground sensor readings.
         </p>
       </div>
-      <a href="/aqi/delhi/" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs uppercase tracking-wider shrink-0 transition">
-        Inspect Delhi Live AQI →
+      <a href="/weather/delhi/?tab=aqi" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs uppercase tracking-wider shrink-0 transition">
+        Inspect Delhi Air Quality →
       </a>
     </div>
 
@@ -276,41 +276,41 @@
     <!-- City AQI Hub Quick Links -->
     <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <div class="border-b border-gray-200 pb-3">
-        <h3 class="text-base font-bold text-[#1f1f1f]">Key City CAAQMS Telemetry Stations</h3>
-        <p class="text-xs text-[#5f6368]">Select a city to inspect continuous PM2.5 sensors and sub-index values</p>
+        <h3 class="text-base font-bold text-[#1f1f1f]">Major City NAQI Model Views (0.25° GEOS-CF v2 Grid)</h3>
+        <p class="text-xs text-[#5f6368]">Select a city to view modelled PM2.5, PM10, and gas sub-indices graded on CPCB NAQI breakpoints</p>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs">
-        <a href="/aqi/delhi/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/delhi/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Delhi NCR AQI</span>
-          <span class="text-[#5f6368] text-[11px]">39 CAAQMS Stations</span>
+          <span class="text-[#5f6368] text-[11px]">Indo-Gangetic Airshed</span>
         </a>
-        <a href="/aqi/mumbai/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/mumbai/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Mumbai AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Coastal Urban CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Coastal Urban Grid</span>
         </a>
-        <a href="/aqi/kolkata/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/kolkata/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Kolkata AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Ganges Valley Basin</span>
+          <span class="text-[#5f6368] text-[11px]">Gangetic Delta Grid</span>
         </a>
-        <a href="/aqi/lucknow/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/lucknow/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Lucknow AQI</span>
-          <span class="text-[#5f6368] text-[11px]">UP Central CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Central UP Grid</span>
         </a>
-        <a href="/aqi/patna/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/patna/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Patna AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Bihar Valley Basin</span>
+          <span class="text-[#5f6368] text-[11px]">Bihar Valley Grid</span>
         </a>
-        <a href="/aqi/bangalore/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/bangalore/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Bengaluru AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Deccan Plateau CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Deccan Plateau Grid</span>
         </a>
-        <a href="/aqi/hyderabad/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/hyderabad/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Hyderabad AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Telangana CAAQMS</span>
+          <span class="text-[#5f6368] text-[11px]">Telangana Grid</span>
         </a>
-        <a href="/aqi/chennai/" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
+        <a href="/weather/chennai/?tab=aqi" class="p-3 rounded-xl border border-gray-200 hover:border-amber-500 hover:bg-amber-50/30 transition group">
           <span class="font-bold text-[#1f1f1f] group-hover:text-amber-700 block">Chennai AQI</span>
-          <span class="text-[#5f6368] text-[11px]">Coromandel Marine Air</span>
+          <span class="text-[#5f6368] text-[11px]">Coromandel Coast Grid</span>
         </a>
       </div>
     </section>
@@ -348,11 +348,11 @@
           
             <details class="group border border-gray-200 rounded-xl p-4 bg-[#F8F9FA] transition">
               <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-[#1f1f1f]">
-                <span>How often does CPCB update air quality readings?</span>
+                <span>How is Weather Spectrum's AQI produced?</span>
                 <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
               </summary>
               <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Continuous Ambient Air Quality Monitoring Stations (CAAQMS) record pollutant concentrations continuously and compute 24-hour rolling average sub-indices every hour.
+                Our /api/aqi endpoint decodes NASA GMAO GEOS-CF v2 0.25° hourly global atmospheric chemistry forecasts (AWS S3 Zarr with OPeNDAP fallback) and grades them using India's official CPCB NAQI sub-index breakpoints. For official ground station CAAQMS measurements, visit cpcb.nic.in.
               </div>
             </details>
           
@@ -397,16 +397,19 @@
 
       <!-- Authoritative Open Data Sources & Methodology Summary -->
       <section class="p-5 rounded-2xl bg-[#F4F5F7] border border-gray-200 space-y-2 text-xs text-[#4B5563] leading-relaxed">
-        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Verification</h2>
+        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Attribution</h2>
         <p>
-          Forecasts and atmospheric telemetry on this page are derived from public-domain numerical models and open scientific feeds:
-          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25°</a> (6-hourly rain, wind, and pressure fields),
-          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (hourly and 10-day surface forecasts),
-          <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> &amp; <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> (satellite precipitation and cloud cover), and
-          <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> / NASA GEOS-CF v2 (hourly air quality indices).
-          For official severe weather warnings, cyclones, and disaster advisories, always cross-reference bulletins from the
-          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
-          Coverage spans 350+ Indian cities for numerical weather forecasts and 97+ cities for CPCB air quality monitoring, updated continuously in Indian Standard Time (IST).
+          Forecasts and atmospheric data on this page are derived from public-domain numerical models and permissive open-license feeds:
+          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25° &amp; GEFS 0.5°</a> (US Public Domain — 6-hourly rain, wind, cloud, CAPE &amp; extended mean),
+          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (CC BY 4.0 — point forecast fallback, pressure &amp; wind direction),
+          <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC IR WMS</a> (optional live satellite cloud-top overlay),
+          <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GMAO GEOS-CF v2</a> (US Public Domain — 0.25° hourly chemistry model scored on India’s official CPCB NAQI scale),
+          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (30 Indian ICAO airports), and
+          NOAA NHC / NASA EONET v3 storm feeds.
+          For official severe weather warnings, Doppler radar sweeps, and disaster advisories, always consult the
+          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>
+          and <a href="https://rsmcnewdelhi.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">RSMC New Delhi</a>.
+          Headquartered in Chennai, Tamil Nadu · Coverage spans 350+ Indian cities.
         </p>
       </section>
     </main>

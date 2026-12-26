@@ -44,13 +44,17 @@ export interface LiveWeatherSourceItem {
   name: string;
   agency: string;
   flag: string;
-  category: 'Aviation Surface' | 'Atmospheric Model' | 'Precipitation Map' | 'Air Quality' | 'Marine & Ocean' | 'Seismic & Geohazard' | 'Thermal & Satellite';
+  category: 'Aviation Surface' | 'Atmospheric Model' | 'Precipitation Map' | 'Air Quality' | 'Marine & Ocean' | 'Cyclone Tracking' | 'Thermal & Satellite';
   updateFrequency: string;
+  license: string;
   dataPoints: string[];
-  status: 'operational' | 'live';
-  latencyMs: number;
+  status: 'operational' | 'degraded' | 'unavailable' | 'checking';
+  latencyMs?: number;
+  detailNote?: string;
+  lastCheckedUtc?: string;
   costTier: '100% Free & Open Access';
   description: string;
   endpoint: string;
+  probeUrl?: string;
 }
 

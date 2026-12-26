@@ -93,15 +93,15 @@ export const MetarCard: React.FC<MetarCardProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4DE4]">
-                IMD Aviation METAR
+                Aviation METAR (WMO GTS)
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live GTS
+                NOAA Feed
               </span>
             </div>
             <div className="text-[15px] font-bold text-[#1f1f1f] flex items-center gap-2 mt-0.5">
-              <span>{metar?.stationName || 'Loading IMD Airport Station...'}</span>
+              <span>{metar?.stationName || 'Loading Airport Station...'}</span>
               <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-[#F4F5F7] text-[#1f1f1f] font-bold">
                 {metar?.icaoId || '----'}
               </span>
@@ -200,7 +200,7 @@ export const MetarCard: React.FC<MetarCardProps> = ({
             </span>
           </div>
           <div className="text-[11px] text-[#5f6368] mt-0.5">
-            Humidity: <strong className="text-[#1f1f1f]">{metar?.relativeHumidity ?? 65}%</strong>
+            Humidity: <strong className="text-[#1f1f1f]">{metar?.relativeHumidity !== undefined ? `${metar.relativeHumidity}%` : '--'}</strong>
           </div>
         </div>
 
@@ -226,9 +226,9 @@ export const MetarCard: React.FC<MetarCardProps> = ({
             <span>QNH Altimeter</span>
           </div>
           <div className="text-lg font-bold text-[#1f1f1f] tabular-nums">
-            {metar?.altimHpa ?? 1013} <span className="text-xs font-normal text-[#5f6368]">hPa</span>
+            {metar?.altimHpa !== undefined ? metar.altimHpa : '--'} <span className="text-xs font-normal text-[#5f6368]">hPa</span>
           </div>
-          <div className="text-[11px] text-emerald-700 font-medium mt-0.5">IMD Barometer</div>
+          <div className="text-[11px] text-emerald-700 font-medium mt-0.5">WMO GTS Observation</div>
         </div>
 
         <div className="bg-[#F4F5F7] rounded-xl p-3">
@@ -237,7 +237,7 @@ export const MetarCard: React.FC<MetarCardProps> = ({
             <span>Flight Visibility</span>
           </div>
           <div className="text-lg font-bold text-[#1f1f1f] tabular-nums">
-            {metar?.visibilityKm !== undefined ? `${metar.visibilityKm} km` : '10 km'}
+            {metar?.visibilityKm !== undefined ? `${metar.visibilityKm} km` : '--'}
           </div>
           <div className="text-[11px] text-[#5f6368] mt-0.5 truncate">
             {metar?.clouds?.length

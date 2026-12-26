@@ -107,7 +107,7 @@ export function updateSeoMetadata(opts: SeoMetadataOptions): void {
   let description = opts.description;
   if (!description) {
     if (cleanPath.includes('data-sources')) {
-      description = 'Official meteorological data attribution and telemetry sources utilized by Weather Spectrum, including NOAA GFS, MET Norway, JAXA, EUMETSAT, and CPCB AQI standards.';
+      description = 'Open meteorological data attribution and commercial-use licensing matrix: NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC, WMO GTS METARs, and NHC/EONET.';
     } else if (cleanPath.includes('methodology')) {
       description = 'Discover our meteorological forecasting methodology, precipitation mapping calibrations, and rigorous verification systems engineered by veteran IAF meteorologist.';
     } else if (cleanPath.includes('editorial-policy')) {
@@ -123,17 +123,17 @@ export function updateSeoMetadata(opts: SeoMetadataOptions): void {
     } else if (cleanPath === '/radar/') {
       description = 'Inspect real-time live rain and wind weather map across India. WebGL satellite precipitation loops, cloud cover, and convective storm tracks for major Indian cities.';
     } else if (cleanPath === '/aqi/') {
-      description = 'Real-time CPCB Air Quality Index (AQI) monitoring across 350+ Indian cities. PM2.5, PM10 pollutant thresholds, health risk advisories, and winter smog tracking.';
+      description = 'Modelled NASA GMAO GEOS-CF v2 air quality index (scored on India CPCB NAQI breakpoints) across 350+ Indian cities with PM2.5, PM10, and gas sub-indices.';
     } else if (pageType === 'about' || cleanPath.includes('about')) {
       description = 'Meet founder Seetaramjee Kethavarapu, veteran Indian Air Force (IAF) Meteorologist with over 20 years of operational forecasting experience, headquartered in Chennai.';
     } else if (pageType === 'contact' || cleanPath.includes('contact')) {
       description = 'Contact Weather Spectrum meteorological operations and forecasting center headquartered in Chennai, Tamil Nadu, India.';
     } else if (cleanPath === '/' || pageType === 'home' || cityName === 'India') {
-      description = 'Live India rain and wind weather map, national 10-day weather forecast, Bay of Bengal cyclone tracking, and CPCB AQI guidance across 350+ Indian cities.';
+      description = 'Live India rain and wind forecast map (NOAA GFS 0.25°), 10-day forecasts, active storm feeds, 30 Indian METAR stations, and NASA GEOS-CF v2 air quality (CPCB NAQI scale).';
     } else if (pageType === 'radar' || cleanPath.includes('radar')) {
       description = `Inspect live high-resolution rain, wind vectors, and cloud cover across ${cityName}, ${stateName} with WebGL GPU acceleration.`;
     } else if (pageType === 'aqi' || cleanPath.includes('aqi')) {
-      description = `Central Pollution Control Board (CPCB) air quality index guidance for ${cityName}, ${stateName}. PM2.5, PM10 thresholds and health advisories.`;
+      description = `NASA GMAO GEOS-CF v2 air quality forecast scored on India's CPCB NAQI scale for ${cityName}, ${stateName}. Modelled PM2.5, PM10, NO2, O3, SO2, and CO sub-indices.`;
     } else {
       description = `Live ${cityName} (${stateName}) weather telemetry, 10-day numerical forecast, and 24h hourly outlook. Assimilated by veteran IAF meteorologist.`;
     }

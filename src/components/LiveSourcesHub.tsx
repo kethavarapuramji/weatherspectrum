@@ -10,8 +10,10 @@ import {
 import {
   FREE_LIVE_WEATHER_SOURCES,
   fetchLiveMarineTelemetry,
+  probeLiveSourceStatuses,
   MarineData,
 } from '../services/freeLiveWeatherSources';
+import { LiveWeatherSourceItem } from '../types/metar';
 
 interface CoastalPoint {
   id: string;
@@ -40,8 +42,24 @@ export const LiveSourcesHub: React.FC<LiveSourcesHubProps> = ({
   onOpenRadar,
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<'sources' | 'marine'>('sources');
+  const [sources, setSources] = useState<LiveWeatherSourceItem[]>(FREE_LIVE_WEATHER_SOURCES);
+  const [isProbing, setIsProbing] = useState<boolean>(false);
   const [marineDataMap, setMarineDataMap] = useState<Record<string, MarineData>>({});
   const [isLoadingMarine, setIsLoadingMarine] = useState<boolean>(false);
+
+  const runLiveProbes = async () => {
+    setIsProbing(true);
+    try {
+      const updated = await probeLiveSourceStatuses(FREE_LIVE_WEATHER_SOURCES);
+      setSources(updated);
+    } finally {
+      setIsProbing(false);
+    }
+  };
+
+  useEffect(() => {
+    runLiveProbes();
+  }, []);
 
   const loadMarineData = async () => {
     setIsLoadingMarine(true);
@@ -95,9 +113,17 @@ export const LiveSourcesHub: React.FC<LiveSourcesHubProps> = ({
 
         <div className="flex items-center gap-3 shrink-0">
           <div className="bg-white rounded-xl px-4 py-3 text-center border border-gray-200">
-            <div className="text-xl font-bold text-[#1f1f1f] tabular-nums">{FREE_LIVE_WEATHER_SOURCES.length}</div>
-            <div className="text-[11px] text-[#5f6368]">Open Feeds</div>
+            <div className="text-xl font-bold text-[#1f1f1f] tabular-nums">{sources.length}</div>
+            <div className="text-[11px] text-[#5f6368]">Active Feeds</div>
           </div>
+          <button
+            onClick={runLiveProbes}
+            disabled={isProbing}
+            className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-xs font-semibold text-[#1f1f1f] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+          >
+            <RotateCw className={`w-3.5 h-3.5 ${isProbing ? 'animate-spin text-[#1B4DE4]' : ''}`} />
+            <span>{isProbing ? 'Probing...' : 'Re-check Status'}</span>
+          </button>
         </div>
       </div>
 
@@ -141,7 +167,24 @@ export const LiveSourcesHub: React.FC<LiveSourcesHubProps> = ({
       {/* Open Data Sources Tab */}
       {activeSubTab === 'sources' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {FREE_LIVE_WEATHER_SOURCES.map((src) => (
+          {sources.map((src) => {
+            const badgeClass =
+              src.status === 'operational'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : src.status === 'degraded'
+                  ? 'bg-amber-50 text-amber-800 border-amber-200'
+                  : src.status === 'unavailable'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-gray-100 text-gray-600 border-gray-200';
+            const statusLabel =
+              src.status === 'operational'
+                ? 'Live'
+                : src.status === 'degraded'
+                  ? 'Stale / Degraded'
+                  : src.status === 'unavailable'
+                    ? 'Unavailable'
+                    : 'Checking…';
+            return (
             <div key={src.id} className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-start justify-between gap-3 pb-3 border-b border-gray-100">
@@ -152,9 +195,9 @@ export const LiveSourcesHub: React.FC<LiveSourcesHubProps> = ({
                       <p className="text-xs text-[#5f6368]">{src.agency}</p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeClass}`}>
                     <CheckCircle2 className="w-3 h-3" />
-                    Operational
+                    {statusLabel}
                   </span>
                 </div>
 
@@ -170,17 +213,24 @@ export const LiveSourcesHub: React.FC<LiveSourcesHubProps> = ({
                 </ul>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-[#5f6368]">
+              <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5f6368]">
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
                   {src.updateFrequency}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#F4F5F7] text-[#1f1f1f] font-semibold text-[11px]">
-                  {src.costTier}
+                  {src.license}
                 </span>
               </div>
+              {(src.latencyMs !== undefined || src.detailNote) && (
+                <div className="mt-2 text-[11px] font-mono text-[#5f6368] flex flex-wrap justify-between gap-2">
+                  <span>{src.detailNote || ''}</span>
+                  {src.latencyMs !== undefined && <span>Probe RTT: {src.latencyMs} ms</span>}
+                </div>
+              )}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -245,7 +295,9 @@ export const LiveSourcesHub: React.FC<LiveSourcesHubProps> = ({
 
                   <div className="mt-3 pt-2 border-t border-gray-100 text-[11px] text-[#5f6368] flex items-center justify-between">
                     <span>Heading: {m ? `${m.waveDirection}°` : '--'}</span>
-                    <span className="text-emerald-700 font-semibold">Normal</span>
+                    <span className={m ? 'text-emerald-700 font-semibold' : 'text-amber-700 font-semibold'}>
+                      {m ? 'Live' : 'Feed Pending'}
+                    </span>
                   </div>
                 </div>
               );

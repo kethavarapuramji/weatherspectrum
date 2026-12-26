@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>India Weather & 10-Day Forecast | Weather Spectrum</title>
-  <meta name="description" content="High-resolution India weather forecasts: 10-day rain probability, temperature, wind vectors, and CPCB AQI across 350+ cities." />
+  <meta name="description" content="Open-data India weather forecasts: 10-day outlook, hourly guidance, and 30-day GEFS mean across 350+ cities (NOAA GFS/GEFS & MET Norway CC BY 4.0)." />
   <meta name="keywords" content="All-India Cities live weather map, All-India Cities rain map, All-India Cities 10 day forecast, All-India Cities Indian NAQI, Bay of Bengal cyclone tracker, NOAA GFS rain accumulation" />
   <meta name="author" content="Seetaramjee Kethavarapu (IAF Retd. Meteorologist)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://weatherspectrum.in/weather/" />
   <meta property="og:title" content="India Weather & 10-Day Forecast | Weather Spectrum" />
-  <meta property="og:description" content="High-resolution India weather forecasts: 10-day rain probability, temperature, wind vectors, and CPCB AQI across 350+ cities." />
+  <meta property="og:description" content="Open-data India weather forecasts: 10-day outlook, hourly guidance, and 30-day GEFS mean across 350+ cities (NOAA GFS/GEFS & MET Norway CC BY 4.0)." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/weather/" />
   <meta name="twitter:title" content="India Weather & 10-Day Forecast | Weather Spectrum" />
-  <meta name="twitter:description" content="High-resolution India weather forecasts: 10-day rain probability, temperature, wind vectors, and CPCB AQI across 350+ cities." />
+  <meta name="twitter:description" content="Open-data India weather forecasts: 10-day outlook, hourly guidance, and 30-day GEFS mean across 350+ cities (NOAA GFS/GEFS & MET Norway CC BY 4.0)." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
@@ -60,9 +60,9 @@
         "@id": "https://weatherspectrum.in/weather/#webpage",
         "url": "https://weatherspectrum.in/weather/",
         "name": "India Weather & 10-Day Forecast | Weather Spectrum",
-        "description": "High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities.",
+        "description": "Open-data India weather forecasts: 10-day outlook, hourly guidance, and 30-day GEFS mean across 350+ cities (NOAA GFS/GEFS & MET Norway CC BY 4.0).",
         "inLanguage": "en-IN",
-        "dateModified": "2026-12-24T06:40:21.925Z",
+        "dateModified": "2026-12-26T07:03:15.451Z",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://weatherspectrum.in/#website",
@@ -134,7 +134,7 @@
     "name": "Where does Weather Spectrum get its forecast data?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Weather Spectrum assimilates numerical model outputs from the European Centre for Medium-Range Weather Forecasts (ECMWF IFS 0.25°) and NOAA GFS, downscaled with local Indian topography, land-sea boundary layers, and real-time IMD surface observatory telemetry."
+      "text": "Weather Spectrum serves public-domain NOAA GFS 0.25° (days 1–16) and GEFS 0.5° mean (days 17–30) tiles stored on Cloudflare R2, paired with MET Norway Locationforecast 2.0 (CC BY 4.0) for pressure, wind direction, and automatic fallback. Direct ECMWF Open Data ingestion and live METAR verification scorecards are planned."
     }
   },
   {
@@ -142,7 +142,7 @@
     "name": "How reliable are 10-day weather forecasts in India?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Days 1 to 3 have high predictability (85–90% accuracy for synoptic patterns). Days 4 to 7 capture broad pressure systems, monsoonal troughs, and depression trajectories with moderate confidence (~70%). Beyond Day 7, chaotic atmospheric dynamics mean forecasts represent probability distributions rather than exact hourly timing."
+      "text": "Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision. Weather Spectrum is preparing an automated verification scorecard against 30 Indian airport METARs."
     }
   },
   {
@@ -171,16 +171,16 @@
           <span>·</span>
           <span>GPS: 20.5937°N, 78.9629°E</span>
           <span>·</span>
-          <time datetime="2026-12-24T06:40:21.925Z" class="text-[#5f6368]">Thursday, 24 December 2026</time>
+          <time datetime="2026-12-26T07:03:15.451Z" class="text-[#5f6368]">Saturday, 26 December 2026</time>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
           India Weather Forecast Today: 10-Day Regional Outlooks
         </h1>
         <h2 class="text-base text-[#5f6368] font-medium">
-          ECMWF & GFS Multi-Model Ensembles Downscaled for Indian Microclimates
+          NOAA GFS 0.25°, GEFS 0.5° Mean & MET Norway Locationforecast 2.0 (CC BY 4.0)
         </h2>
         <p class="text-sm text-[#5f6368] max-w-3xl leading-relaxed">
-          High-resolution numerical weather forecasts across India. 10-day rainfall probability, temperature, humidity, wind vectors, and CPCB air quality index across 97+ Indian cities. Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
+          Open-data India weather forecasts: 10-day outlook, hourly guidance, and 30-day GEFS mean across 350+ cities (NOAA GFS/GEFS & MET Norway CC BY 4.0). Real-time meteorological telemetry assimilated by Weather Spectrum, founded by 
           veteran Indian Air Force (IAF) Meteorologist <strong class="text-[#1f1f1f]">Seetaramjee Kethavarapu</strong>.
         </p>
       </section>
@@ -192,11 +192,11 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950 text-blue-400 text-xs font-semibold">
           <span>● Numerical Weather Prediction (NWP)</span>
           <span>·</span>
-          <span>ECMWF IFS &amp; GFS Ensembles</span>
+          <span>NOAA GFS / GEFS &amp; MET Norway</span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-white">India 10-Day Localized Weather Forecasts</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">India 10-Day Forecasts &amp; 30-Day Extended Outlook</h2>
         <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          Precision 10-day meteorological forecasts downscaled for Indian microclimates and topography. Explore hourly temperatures, precipitation probabilities, wind vectors, and CPCB air quality indices across 97+ Indian cities.
+          Open-data forecasts across 350+ Indian cities powered by NOAA GFS 0.25° (R2 tiles), GEFS 0.5° mean (days 17–30), and MET Norway Locationforecast 2.0 (CC BY 4.0 fallback, pressure &amp; wind direction).
         </p>
       </div>
       <a href="/weather/delhi/" class="px-6 py-3.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shrink-0 transition">
@@ -287,7 +287,7 @@
                 <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
               </summary>
               <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Weather Spectrum assimilates numerical model outputs from the European Centre for Medium-Range Weather Forecasts (ECMWF IFS 0.25°) and NOAA GFS, downscaled with local Indian topography, land-sea boundary layers, and real-time IMD surface observatory telemetry.
+                Weather Spectrum serves public-domain NOAA GFS 0.25° (days 1–16) and GEFS 0.5° mean (days 17–30) tiles stored on Cloudflare R2, paired with MET Norway Locationforecast 2.0 (CC BY 4.0) for pressure, wind direction, and automatic fallback. Direct ECMWF Open Data ingestion and live METAR verification scorecards are planned.
               </div>
             </details>
           
@@ -297,7 +297,7 @@
                 <span class="ml-2 text-[#1B4DE4] transition-transform group-open:rotate-180">▼</span>
               </summary>
               <div class="mt-3 text-xs sm:text-sm text-[#5f6368] leading-relaxed border-t border-gray-200 pt-3">
-                Days 1 to 3 have high predictability (85–90% accuracy for synoptic patterns). Days 4 to 7 capture broad pressure systems, monsoonal troughs, and depression trajectories with moderate confidence (~70%). Beyond Day 7, chaotic atmospheric dynamics mean forecasts represent probability distributions rather than exact hourly timing.
+                Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision. Weather Spectrum is preparing an automated verification scorecard against 30 Indian airport METARs.
               </div>
             </details>
           
@@ -352,16 +352,19 @@
 
       <!-- Authoritative Open Data Sources & Methodology Summary -->
       <section class="p-5 rounded-2xl bg-[#F4F5F7] border border-gray-200 space-y-2 text-xs text-[#4B5563] leading-relaxed">
-        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Verification</h2>
+        <h2 class="text-sm font-bold text-[#1f1f1f]">Open Meteorological Data Sources &amp; Attribution</h2>
         <p>
-          Forecasts and atmospheric telemetry on this page are derived from public-domain numerical models and open scientific feeds:
-          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25°</a> (6-hourly rain, wind, and pressure fields),
-          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (hourly and 10-day surface forecasts),
-          <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> &amp; <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> (satellite precipitation and cloud cover), and
-          <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> / NASA GEOS-CF v2 (hourly air quality indices).
-          For official severe weather warnings, cyclones, and disaster advisories, always cross-reference bulletins from the
-          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
-          Coverage spans 350+ Indian cities for numerical weather forecasts and 97+ cities for CPCB air quality monitoring, updated continuously in Indian Standard Time (IST).
+          Forecasts and atmospheric data on this page are derived from public-domain numerical models and permissive open-license feeds:
+          <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS 0.25° &amp; GEFS 0.5°</a> (US Public Domain — 6-hourly rain, wind, cloud, CAPE &amp; extended mean),
+          <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a> (CC BY 4.0 — point forecast fallback, pressure &amp; wind direction),
+          <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC IR WMS</a> (optional live satellite cloud-top overlay),
+          <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GMAO GEOS-CF v2</a> (US Public Domain — 0.25° hourly chemistry model scored on India’s official CPCB NAQI scale),
+          <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS Aviation METAR</a> (30 Indian ICAO airports), and
+          NOAA NHC / NASA EONET v3 storm feeds.
+          For official severe weather warnings, Doppler radar sweeps, and disaster advisories, always consult the
+          <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>
+          and <a href="https://rsmcnewdelhi.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">RSMC New Delhi</a>.
+          Headquartered in Chennai, Tamil Nadu · Coverage spans 350+ Indian cities.
         </p>
       </section>
     </main>

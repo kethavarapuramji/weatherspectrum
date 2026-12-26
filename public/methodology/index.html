@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Forecasting Methodology & NWP | Weather Spectrum</title>
-  <meta name="description" content="Weather Spectrum methodology: NOAA GFS & ECMWF IFS 0.25° models, radar reflectivity calibration, and topographic downscaling across India." />
+  <title>Forecasting Methodology & Open NWP | Weather Spectrum</title>
+  <meta name="description" content="Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and 30 Indian METAR stations." />
   <meta name="author" content="Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#020712" />
@@ -13,8 +13,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://weatherspectrum.in/methodology/" />
-  <meta property="og:title" content="Forecasting Methodology & NWP | Weather Spectrum" />
-  <meta property="og:description" content="Weather Spectrum methodology: NOAA GFS & ECMWF IFS 0.25° models, radar reflectivity calibration, and topographic downscaling across India." />
+  <meta property="og:title" content="Forecasting Methodology & Open NWP | Weather Spectrum" />
+  <meta property="og:description" content="Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and 30 Indian METAR stations." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,8 +24,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/methodology/" />
-  <meta name="twitter:title" content="Forecasting Methodology & NWP | Weather Spectrum" />
-  <meta name="twitter:description" content="Weather Spectrum methodology: NOAA GFS & ECMWF IFS 0.25° models, radar reflectivity calibration, and topographic downscaling across India." />
+  <meta name="twitter:title" content="Forecasting Methodology & Open NWP | Weather Spectrum" />
+  <meta name="twitter:description" content="Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and 30 Indian METAR stations." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
@@ -45,8 +45,8 @@
         "@type": "Article",
         "@id": "https://weatherspectrum.in/methodology/#article",
         "url": "https://weatherspectrum.in/methodology/",
-        "headline": "Weather Spectrum Meteorological Forecasting Methodology & NWP Architecture",
-        "description": "Weather Spectrum methodology: NOAA GFS & ECMWF IFS 0.25° models, radar reflectivity calibration, and topographic downscaling across India.",
+        "headline": "Weather Spectrum Production Forecasting Methodology & Architecture",
+        "description": "Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and 30 Indian METAR stations.",
         "inLanguage": "en-IN",
         "datePublished": "2026-11-01T00:00:00+05:30",
         "dateModified": "2026-11-21T10:00:00+05:30",
@@ -125,12 +125,12 @@
         
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#003399]">
             <span>📖</span>
-            <span>Scientific Architecture</span>
+            <span>Scientific Architecture & Transparency</span>
             <span>·</span><span class="text-gray-500 font-normal">6 min read</span>
           </div>
         
         <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1a202c] tracking-tight leading-tight">
-          Weather Spectrum Meteorological Forecasting Methodology & NWP Architecture
+          Weather Spectrum Production Forecasting Methodology & Architecture
         </h1>
         <div class="flex items-center gap-3 text-xs text-gray-500 pt-1">
           <span class="font-semibold text-gray-800">By Seetaramjee Kethavarapu</span>
@@ -145,34 +145,47 @@
       <article class="prose max-w-none space-y-6">
         
       <section class="space-y-6 text-base text-[#2d3748] leading-relaxed">
-        <h2 class="text-xl font-bold text-[#1f1f1f]">1. Numerical Weather Prediction (NWP) Model Ingestion</h2>
-        <p>
-          Weather Spectrum operates on a multi-model ensemble framework that ingests continuous gridded binary (GRIB2) telemetry from the world's premier operational meteorological supercomputing centers. The primary synoptic foundation is provided by the European Centre for Medium-Range Weather Forecasts (ECMWF) Integrated Forecasting System (IFS) at 0.25° resolution (~28 km grid spacing), cross-referenced with NOAA's National Centers for Environmental Prediction (NCEP) Global Forecast System (GFS) 0.25° deterministic run.
-        </p>
-        <p>
-          Model cycles (00Z, 06Z, 12Z, and 18Z) are ingested via high-throughput edge workers, unpackaging geopotential height fields (500 hPa and 850 hPa levels), convective available potential energy (CAPE), lifted index (LI), vertical wind shear, and multi-layer relative humidity.
-        </p>
-
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. Doppler Radar Reflectivity & Marshall-Palmer Equation</h2>
-        <p>
-          Real-time precipitation surveillance utilizes calibrated Doppler weather radar mosaics. Raw radar reflectivity factor (Z) measured in decibels (dBZ) is converted into instantaneous rainfall rate (R in mm/h) using empirical Z-R relationships derived from droplet size distributions (DSD).
-        </p>
-        <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs font-mono text-gray-800 space-y-1">
-          <div class="font-bold text-[#003399]">Standard Stratiform Convective Equation:</div>
-          <div>Z = 200 · R<sup>1.6</sup> &nbsp;⟺&nbsp; R = (10<sup>dBZ / 10</sup> / 200)<sup>(1 / 1.6)</sup></div>
-          <div class="text-gray-500 text-[11px] mt-1">Tropical Monsoon Convective Regimes: Z = 300 · R<sup>1.4</sup> applied during active monsoon depressions and tropical cyclones.</div>
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-[#1a202c]">
+          <strong>Production Accuracy Disclosure:</strong> This page describes <em>only</em> the algorithms and data pipelines actively running in Weather Spectrum today. Planned upgrades (such as automated forecast-vs-METAR verification archives and direct ECMWF Open Data ingestion) are labeled explicitly as roadmap items.
         </div>
+
+        <h2 class="text-xl font-bold text-[#1f1f1f]">1. Numerical Weather Prediction (NWP) Ingestion Pipeline</h2>
         <p>
-          Doppler nowcasting employs high-speed advection vector cross-correlation across consecutive 10-minute radar frames, projecting storm cell displacement, rotation signatures, and precipitation centroids up to 60 minutes into the future with zero artificial hallucination.
+          Weather Spectrum runs automated 6-hourly ingestion workflows via GitHub Actions pulling GRIB2 subsets from <strong>NOAA NCEP NOMADS</strong> (US Government Public Domain):
+        </p>
+        <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
+          <li><strong>NOAA GFS 0.25° Deterministic (~28 km):</strong> Live analysis (<code>f000</code>), hourly forecast steps <code>f001–f024</code>, and 6-hourly daily aggregations through Day 16 (<code>f030–f384</code>). Variables extracted: 2m temperature, 2m relative humidity, 10m U/V wind components, surface precipitation rate, total cloud cover, and surface CAPE.</li>
+          <li><strong>NOAA GEFS 0.5° Ensemble Mean (00Z):</strong> Extended outlook for Days 17–30 (<code>f408–f720</code>) covering temperature extremes, max wind, and 6-hourly accumulated precipitation.</li>
+          <li><strong>Atomic R2 Storage:</strong> Data is partitioned into 2°×2° JSON tiles plus RGBA rasters (<code>radar.png</code>, <code>layers.png</code>) and <code>india-summary.json</code> on Cloudflare R2, with <code>manifest.json</code> written last so clients never read half-updated cycles.</li>
+          <li><strong>MET Norway Locationforecast 2.0 Fallback (CC BY 4.0):</strong> Queried through <code>/api/weather</code> with edge caching (3h TTL) to supply sea-level pressure, wind direction, and full fallback forecasts whenever an R2 tile is stale (&gt;24h) or unreachable.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. Rain &amp; Cloud Map Rendering (Forecast Grid, Not Ground Radar)</h2>
+        <p>
+          The interactive map at <code>/weathermap/</code> renders <strong>NOAA GFS 0.25° numerical precipitation and wind fields</strong> using WebGL bicubic shaders and particle advection. The animated 8-frame forecast loop at <code>/api/radar</code> (+3h to +24h) performs inverse-distance-weighted (IDW) interpolation to a 0.625° grid from 28 strategic 2°×2° R2 tiles.
+        </p>
+        <p>
+          <strong>Important distinction:</strong> These layers are <em>modelled NWP forecast grids</em>, not raw S-Band/C-Band Doppler radar reflectivity (dBZ) sweeps. Cloud opacity in the multi-frame forecast API is derived as a proxy from GFS relative humidity and forecast precipitation rate. For real-time geostationary infrared cloud tops, users can toggle the live <strong>EUMETSAT Meteosat-9 IODC IR WMS</strong> overlay (<code>msg_iodc:ir108</code>) inside the map.
         </p>
 
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Ground-Truth Calibration & Spatial Downscaling</h2>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Air Quality Chemistry Model (GEOS-CF v2 → Indian CPCB NAQI)</h2>
         <p>
-          Global NWP output cannot be consumed directly for local microclimates. Weather Spectrum applies bilinear spatial downscaling with topographically sensitive lapse-rate adjustments (-6.5°C per 1,000 meters elevation gain) across India's complex terrain, including the Western Ghats, Eastern Ghats, Deccan Plateau, and Indo-Gangetic Plain.
+          Air quality at <code>/api/aqi</code> is <strong>not</strong> scraped from CPCB ground monitoring sensors. Instead, a Cloudflare Pages Function directly decodes <strong>NASA GMAO GEOS-CF v2</strong> 0.25° global hourly atmospheric composition chunks from AWS S3 Zarr (custom Blosc/LZ4 byte decoder) with NASA NCCS OPeNDAP fallback. Raw molar concentrations of NO₂, O₃, SO₂, and CO are converted to mass concentration (µg/m³ or mg/m³) at standard dry-air molar density (40.874 mol/m³ at 298.15 K, 1 atm) and graded alongside PM2.5 and PM10 using India’s official <strong>CPCB National Air Quality Index (NAQI)</strong> sub-index breakpoints.
         </p>
-        <p>
-          Continuous validation is performed against official meteorological station benchmarks and satellite telemetry across India, accounting for topographic lapse rates, dewpoint depression, and coastal sea-breeze convergence.
-        </p>
+
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">4. Aviation Surface Observations &amp; Storm Feeds</h2>
+        <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
+          <li><strong>Airport METARs (30 Indian ICAO Stations):</strong> Proxied via <code>/api/metar</code> from NOAA AviationWeather (WMO GTS broadcast originated by IMD AMOs/AMSs) with 5-minute edge caching.</li>
+          <li><strong>Active Storm Feeds:</strong> <code>/api/cyclones</code> aggregates <strong>NOAA NHC CurrentStorms</strong> (Atlantic &amp; E/C Pacific) and <strong>NASA EONET v3 severeStorms</strong> with a strict 24-hour freshness filter and explicit upstream source attribution.</li>
+        </ul>
+
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">5. Engineering Roadmap (Not Yet Live in Production)</h2>
+        <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
+          <li>Append-only historical cycle archiving &amp; automated rolling MAE/RMSE/bias verification scorecard against the 30 Indian METAR airports.</li>
+          <li>Additional GFS/GEFS variables for renewable energy &amp; industrial B2B ops: <code>DSWRF</code> solar irradiance, 80m/100m hub-height winds, <code>GUST</code>, <code>VIS</code>, <code>PRMSL</code>, and GEFS ensemble spread (P10/P50/P90).</li>
+          <li>Direct North Indian Ocean cyclone advisory ingestion (JTWC / RSMC vortex tracking) and NOAA WaveWatch III / ECWAM marine wave feeds.</li>
+          <li>Direct ECMWF Open Data (IFS / AIFS, CC BY 4.0) mirroring into R2 for multi-model blending and SLA resilience.</li>
+        </ul>
       </section>
     
       </article>
@@ -186,7 +199,7 @@
           <div class="text-xs font-bold uppercase tracking-wider text-[#003399]">Chief Meteorological Systems Architect</div>
           <h3 class="text-base font-bold text-[#1f1f1f]">Seetaramjee Kethavarapu (IAF Retd.)</h3>
           <p class="text-xs text-gray-600 leading-relaxed">
-            M.Sc. in Physics. 20+ years operational military weather forecasting across the Indian Air Force. Founded Weather Spectrum and headquartered in Chennai, Tamil Nadu, to bring uncompromised, unbloated Doppler radar and meteorological telemetry to everyone in India.
+            M.Sc. in Physics. 20+ years operational military weather forecasting across the Indian Air Force. Founded Weather Spectrum (headquartered in Chennai, Tamil Nadu) to deliver transparent, commercial-safe meteorological telemetry and forecast rain/wind maps across India.
           </p>
         </div>
         <div class="flex sm:flex-col gap-2 shrink-0">
@@ -199,7 +212,7 @@
       <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
         <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">Explore Meteorological Library &amp; Tools</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live All-India Radar</a>
+          <a href="/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live India Rain Map</a>
           <a href="/insights/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">All Insights &amp; Articles</a>
           <a href="/insights/polar-vortex-global-weather/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Polar Vortex &amp; Global Weather</a>
           <a href="/insights/why-delhi-air-turns-toxic/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Smog Inversion</a>
@@ -229,13 +242,13 @@
       </div>
       <div class="max-w-[1120px] mx-auto mt-4 pt-4 border-t border-gray-100 text-[11px] leading-relaxed text-[#5f6368]">
         Open data sources:
-        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS</a> ·
-        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway</a> ·
-        <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> ·
-        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT</a> ·
-        <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> ·
+        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS/GEFS</a> ·
+        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway (CC BY 4.0)</a> ·
+        <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GEOS-CF v2</a> ·
+        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> ·
+        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (30 Airports)</a> ·
         Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
-        Covers 350+ Indian city forecasts and 97+ CPCB AQI cities.
+        Covers 350+ Indian city forecasts and 0.25° gridded NAQI air quality modelling.
       </div>
     </footer>
   </div>

@@ -19,8 +19,8 @@ export const WeatherAlerts: React.FC<WeatherAlertsProps> = ({ currentCity, curre
       return {
         level: 'Rain Advisory',
         title: `Active Heavy Precipitation Watch — ${currentCity.name}`,
-        desc: `Measured rainfall rate of ${precip.toFixed(1)} mm/h across ${currentCity.name}. Expect localized waterlogging on low-lying transit routes; consult official IMD Mausam warnings.`,
-        source: 'Live Synoptic Telemetry & IMD Advisory Guidance',
+        desc: `Model-estimated rainfall rate of ${precip.toFixed(1)} mm/h across ${currentCity.name}. Expect localized waterlogging on low-lying transit routes; consult official IMD Mausam warnings.`,
+        source: 'NOAA GFS / MET Norway Forecast Model (Cross-check IMD)',
         pillClass: 'bg-amber-100 text-amber-800 border-amber-200',
         dotClass: 'text-amber-600',
       };
@@ -28,9 +28,9 @@ export const WeatherAlerts: React.FC<WeatherAlertsProps> = ({ currentCity, curre
     if (typeof wind === 'number' && wind >= 35) {
       return {
         level: 'Wind Watch',
-        title: `Strong Surface Wind Gusts (${Math.round(wind)} km/h) — ${currentCity.name}`,
-        desc: `Sustained surface wind telemetry currently measures ${Math.round(wind)} km/h over ${currentCity.name}. Exercise caution for outdoor structures and coastal navigation.`,
-        source: 'Live Synoptic Wind Telemetry',
+        title: `Strong Surface Wind Watch (${Math.round(wind)} km/h) — ${currentCity.name}`,
+        desc: `Model-estimated 10m surface wind currently indicates ${Math.round(wind)} km/h over ${currentCity.name}. Exercise caution for outdoor structures and coastal navigation.`,
+        source: 'NOAA GFS / MET Norway Forecast Model',
         pillClass: 'bg-orange-100 text-orange-800 border-orange-200',
         dotClass: 'text-orange-600',
       };
@@ -39,8 +39,8 @@ export const WeatherAlerts: React.FC<WeatherAlertsProps> = ({ currentCity, curre
       return {
         level: 'Heat Watch',
         title: `High Heat Stress Threshold (${Math.round(temp)}°C) — ${currentCity.name}`,
-        desc: `Observed temperature has reached ${Math.round(temp)}°C across ${currentCity.name}. Avoid prolonged peak-afternoon outdoor exposure and maintain hydration.`,
-        source: 'Live Surface Thermal Telemetry',
+        desc: `Model-estimated 2m temperature has reached ${Math.round(temp)}°C across ${currentCity.name}. Avoid prolonged peak-afternoon outdoor exposure and maintain hydration.`,
+        source: 'NOAA GFS / MET Norway Forecast Model',
         pillClass: 'bg-orange-100 text-orange-800 border-orange-200',
         dotClass: 'text-orange-600',
       };

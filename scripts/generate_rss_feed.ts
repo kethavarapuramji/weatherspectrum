@@ -45,9 +45,9 @@ const items: RssItem[] = [
     category: 'Air Quality & Environmental Physics'
   },
   {
-    title: 'Numerical Monsoon Rainfall Forecasting: ECMWF IFS vs Global Models',
+    title: 'Why Forecasting Tropical Monsoon Rain is So Difficult',
     link: `${HOST}/insights/monsoon-rainfall-forecasting/`,
-    description: 'Comparing high-resolution ECMWF 0.25° IFS numerical models against regional weather radars for monsoon precipitation forecasting.',
+    description: 'Understanding why global 25 km NWP models struggle with 5 km convective monsoon thunderstorms and coastal sea-breeze convergence across India.',
     pubDate: new Date('2026-11-12T00:00:00Z').toUTCString(),
     guid: `${HOST}/insights/monsoon-rainfall-forecasting/`,
     category: 'Numerical Weather Prediction'

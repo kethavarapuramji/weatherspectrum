@@ -186,6 +186,9 @@ export async function onRequest(context) {
 
     return new Response(JSON.stringify({
       source: 'MET Norway Locationforecast 2.0 (CC-BY-4.0)',
+      data_type: 'nwp_point_forecast',
+      license: 'CC-BY-4.0',
+      attribution: 'Adapted from MET Norway Locationforecast 2.0 (CC BY 4.0)',
       nodes,
       updatedAt: new Date().toISOString()
     }), {
@@ -244,7 +247,9 @@ export async function onRequest(context) {
         daily,
         meta: {
           system: 'MET Norway Locationforecast 2.0',
+          data_type: 'nwp_point_forecast',
           license: 'CC-BY-4.0',
+          attribution: 'Adapted from MET Norway Locationforecast 2.0 (CC BY 4.0)',
           updated_at: metData?.properties?.meta?.updated_at || new Date().toISOString()
         }
       }), {

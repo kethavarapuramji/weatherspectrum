@@ -160,9 +160,9 @@
           In military aviation, precision is not a luxury. If your forecast misses a low-level wind shear or severe downdraft, you risk human lives and multi-million-dollar defense aircraft. That experience conditioned me to respect atmospheric physics over guesswork.
         </p>
 
-        <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">Why I Built Weather Spectrum from Anakapalle</h2>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">Why I Built Weather Spectrum (Headquartered in Chennai)</h2>
         <p>
-          After completing my military service, I returned to my hometown of <strong>Anakapalle, in the Visakhapatnam district of Andhra Pradesh</strong>. Being situated along the storm-prone east coast of India, weather is a daily reality here. Every year, coastal farmers, fishermen, small business owners, and school parents face intense monsoonal depressions, flash cloudbursts, and Bay of Bengal tropical cyclones.
+          I hail from <strong>Anakapalle, in the Visakhapatnam district of Andhra Pradesh</strong>, and <strong>Weather Spectrum is headquartered in Chennai, Tamil Nadu</strong>. Living and serving along the storm-prone east coast of India, I have seen firsthand how monsoonal depressions, flash cloudbursts, and Bay of Bengal cyclones affect daily life, coastal industry, energy grids, and transport.
         </p>
         <p>
           I noticed a glaring problem with the weather information available to everyday citizens:
@@ -170,10 +170,10 @@
         <ul class="space-y-2 list-disc list-inside bg-gray-50 p-4 rounded-xl border border-gray-200 text-sm">
           <li><strong>Smartphone apps were bloated:</strong> Full of gambling ads, video autoplay popups, and clickbait headlines designed to manufacture panic.</li>
           <li><strong>Forecasts were computerized hallucinations:</strong> Automated apps merely regurgitate global numerical models that run 12,000 km away in Europe or the US, with zero local calibration for Indian microclimates. That is why an app frequently shows "heavy rain" on a clear sunny day in Hyderabad, or misses a localized 60 mm thunderstorm in Chennai.</li>
-          <li><strong>Raw radar was hidden:</strong> Ordinary people were never taught how to look at an actual Doppler radar screen, which can show the exact position and movement of rain clouds in real time.</li>
+          <li><strong>Raw physics fields were obscured:</strong> Everyday users and operators rarely got clean, commercial-safe access to raw numerical grids, satellite IR cloud tops, and airport METAR observations without paywalls or opaque black-box scores.</li>
         </ul>
         <p>
-          I decided to build <strong>Weather Spectrum</strong> as an independent, transparent meteorological service. My goal was simple: combine authoritative government sensor feeds (IMD Doppler radars, CPCB air quality monitors, INSAT-3D satellites) with calibrated numerical weather prediction models (ECMWF and GFS), and present the data clearly without clutter or panic.
+          I decided to build <strong>Weather Spectrum</strong> as an independent, transparent meteorological platform. Our production stack assimilates verified, commercially unrestricted open feeds—<strong>NOAA GFS 0.25°</strong>, <strong>NOAA GEFS 0.5°</strong>, <strong>MET Norway Locationforecast 2.0 (CC BY 4.0)</strong>, <strong>EUMETSAT Meteosat-9 IODC infrared satellite imagery</strong>, <strong>NASA GMAO GEOS-CF v2</strong> air quality chemistry forecasts (scored on India’s official CPCB NAQI scale), <strong>30 Indian ICAO airport METARs</strong> via WMO GTS / NOAA AviationWeather, and <strong>NOAA NHC / NASA EONET</strong> storm feeds—while cross-referencing official bulletins from the India Meteorological Department (IMD).
         </p>
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">My Core Commitments to You</h2>
@@ -183,16 +183,16 @@
             <p class="text-sm text-gray-600">We never write sensational headlines about routine depressions. When a storm is coming, we provide calibrated wind speeds, landfall coordinates, and storm surge estimates based on verified synoptic charts.</p>
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
-            <h3 class="font-bold text-[#003399]">2. Scientific Transparency</h3>
-            <p class="text-sm text-gray-600">We explain where the numbers come from. When you see radar reflectivity (dBZ) or PM2.5 levels, we cite the exact sensors and mathematical equations used to convert radar echoes into rainfall rates.</p>
+            <h3 class="font-bold text-[#003399]">2. Scientific &amp; Licensing Transparency</h3>
+            <p class="text-sm text-gray-600">We distinguish clearly between numerical model forecasts, satellite imagery, and station observations—and publish the exact upstream license (Public Domain / CC BY 4.0 / EUMETSAT Open) behind every feed.</p>
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
-            <h3 class="font-bold text-[#003399]">3. Local Microclimate Ground-Truthing</h3>
-            <p class="text-sm text-gray-600">We cross-reference our numerical forecasts against official IMD synoptic station profiles, terrain lapse-rate downscaling, and satellite observations to verify surface temperatures, humidity, and coastal winds.</p>
+            <h3 class="font-bold text-[#003399]">3. Airport Ground-Truth Cross-Checking</h3>
+            <p class="text-sm text-gray-600">We expose live WMO GTS airport METAR observations across 30 Indian aerodromes alongside model grids, so users and operators can compare forecasts against real surface weather.</p>
           </div>
           <div class="p-4 rounded-xl border border-gray-200 bg-white shadow-sm space-y-2">
             <h3 class="font-bold text-[#003399]">4. Public Service Accessibility</h3>
-            <p class="text-sm text-gray-600">The core tools—Doppler radar scans, 10-day city forecasts, CPCB AQI readings, and cyclone tracking—remain free and accessible to students, farmers, travelers, and coastal communities.</p>
+            <p class="text-sm text-gray-600">Our core web tools—live NWP rain/wind maps, city forecasts, modelled AQI indices, and public-domain storm tracking—remain free and open without registration or ads.</p>
           </div>
         </div>
       </section>
@@ -208,7 +208,7 @@
           <div class="text-xs font-bold uppercase tracking-wider text-[#003399]">Chief Meteorological Systems Architect</div>
           <h3 class="text-base font-bold text-[#1f1f1f]">Seetaramjee Kethavarapu (IAF Retd.)</h3>
           <p class="text-xs text-gray-600 leading-relaxed">
-            M.Sc. in Physics. 20+ years operational military weather forecasting across the Indian Air Force. Founded Weather Spectrum and headquartered in Chennai, Tamil Nadu, to bring uncompromised, unbloated Doppler radar and meteorological telemetry to everyone in India.
+            M.Sc. in Physics. 20+ years operational military weather forecasting across the Indian Air Force. Founded Weather Spectrum (headquartered in Chennai, Tamil Nadu) to deliver transparent, commercial-safe meteorological telemetry and forecast rain/wind maps across India.
           </p>
         </div>
         <div class="flex sm:flex-col gap-2 shrink-0">
@@ -221,7 +221,7 @@
       <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
         <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">Explore Meteorological Library &amp; Tools</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live All-India Radar</a>
+          <a href="/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live India Rain Map</a>
           <a href="/insights/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">All Insights &amp; Articles</a>
           <a href="/insights/polar-vortex-global-weather/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Polar Vortex &amp; Global Weather</a>
           <a href="/insights/why-delhi-air-turns-toxic/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Smog Inversion</a>
@@ -251,13 +251,13 @@
       </div>
       <div class="max-w-[1120px] mx-auto mt-4 pt-4 border-t border-gray-100 text-[11px] leading-relaxed text-[#5f6368]">
         Open data sources:
-        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS</a> ·
-        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway</a> ·
-        <a href="https://gpm.nasa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GPM</a> ·
-        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT</a> ·
-        <a href="https://cpcb.nic.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">CPCB NAQI</a> ·
+        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS/GEFS</a> ·
+        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway (CC BY 4.0)</a> ·
+        <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GEOS-CF v2</a> ·
+        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> ·
+        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (30 Airports)</a> ·
         Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
-        Covers 350+ Indian city forecasts and 97+ CPCB AQI cities.
+        Covers 350+ Indian city forecasts and 0.25° gridded NAQI air quality modelling.
       </div>
     </footer>
   </div>

@@ -1,6 +1,6 @@
 # Weather Spectrum — Full Reference (llms-full.txt)
 
-> Independent Indian meteorological intelligence platform delivering live India rain and wind weather maps, 10-day numerical forecasts across 350+ cities, Bay of Bengal cyclone tracking, and CPCB Air Quality Index (AQI) telemetry.
+> Independent Indian meteorological intelligence platform delivering NOAA GFS/GEFS interactive rain & wind forecast maps, 10-day city forecasts across 350+ cities, EUMETSAT Meteosat-9 IR overlays, 30 Indian airport METAR observations, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale.
 
 Canonical URL: https://weatherspectrum.in/
 Language: en-IN
@@ -13,19 +13,19 @@ Compact Index: https://weatherspectrum.in/llms.txt
 - **Founder:** Seetaramjee Kethavarapu — Founder & Chief Meteorological Systems Architect
 - **Credentials:** 20+ years operational experience as an Indian Air Force (IAF) Meteorologist, M.Sc. in Physics
 - **Headquarters:** Chennai, Tamil Nadu, India
-- **Editorial Standards:** Strict scientific objectivity, zero storm sensationalism, adherence to IMD cyclone classifications, and cross-referencing official India Meteorological Department bulletins for severe weather advisories.
+- **Editorial Standards:** Strict scientific objectivity, zero storm sensationalism, transparent data licensing and model-vs-observation labeling, and cross-referencing official India Meteorological Department bulletins for severe weather advisories.
 
 ## Core Hubs & Specialized Trackers
 
 - [Home — Live India Weather Map & Forecast](https://weatherspectrum.in/)
 - [Interactive WebGL Weather Map](https://weatherspectrum.in/weathermap/)
 - [India 10-Day City Forecasts (350+ Cities)](https://weatherspectrum.in/weather/)
-- [Live India Rain & Wind Radar Hub](https://weatherspectrum.in/radar/)
-- [CPCB Air Quality Index Hub (97+ Cities)](https://weatherspectrum.in/aqi/)
-- [Bay of Bengal Cyclone Tracker](https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/)
-- [Delhi NCR & Highway Fog Tracker](https://weatherspectrum.in/delhi-fog/)
-- [Metro Waterlogging & Flash Flood Risk](https://weatherspectrum.in/waterlogging-risk/)
-- [IMD Doppler Radar Network Status](https://weatherspectrum.in/radar-status/)
+- [Live India Rain & Wind Forecast Map Hub](https://weatherspectrum.in/radar/)
+- [Air Quality Index Hub (NASA GEOS-CF v2 / Indian NAQI)](https://weatherspectrum.in/aqi/)
+- [Bay of Bengal Cyclone & Storm Tracker](https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/)
+- [Delhi NCR & Highway Fog Reference](https://weatherspectrum.in/delhi-fog/)
+- [Metro Waterlogging & Flash Flood Risk Guide](https://weatherspectrum.in/waterlogging-risk/)
+- [Feed & Network Status](https://weatherspectrum.in/radar-status/)
 
 ## Research & Trust Library
 
@@ -34,38 +34,40 @@ Compact Index: https://weatherspectrum.in/llms.txt
 - [Why North India's Air Turns Toxic Every Winter](https://weatherspectrum.in/insights/why-delhi-air-turns-toxic/)
 - [Numerical Monsoon Rainfall Forecasting](https://weatherspectrum.in/insights/monsoon-rainfall-forecasting/)
 - [Forecasting Methodology](https://weatherspectrum.in/methodology/)
-- [Data Sources & Attribution](https://weatherspectrum.in/data-sources/)
+- [Data Sources & Commercial Licensing Matrix](https://weatherspectrum.in/data-sources/)
 - [Editorial Policy](https://weatherspectrum.in/editorial-policy/)
 - [About](https://weatherspectrum.in/about/)
 - [Contact](https://weatherspectrum.in/contact/)
 - [Privacy Policy](https://weatherspectrum.in/privacy/)
 - [Terms of Service](https://weatherspectrum.in/terms/)
 
-## Open Meteorological Data Sources & Update Cadence
+## Verified Production Data Sources & Update Cadence
 
-| Data Layer | Primary Source | Coverage | Update Cadence |
-| :--- | :--- | :--- | :--- |
-| Rain & Wind Fields | NOAA NCEP GFS 0.25° | Pan-India & Surrounding Seas | 6-Hourly Model Runs |
-| Hourly & 10-Day Forecast | MET Norway Locationforecast 2.0 (CC BY 4.0) | 350+ Indian Cities | Hourly |
-| Satellite & Precipitation | NASA GPM IMERG & EUMETSAT IODC | Indian Subcontinent | Near Real-Time |
-| Air Quality (AQI / PM2.5) | CPCB NAQI & NASA GEOS-CF v2 | 97+ Indian Cities | Hourly |
+| Data Layer | Primary Source | License | Coverage | Update Cadence |
+| :--- | :--- | :--- | :--- | :--- |
+| Rain, Wind & 16d/30d Grids | NOAA NCEP GFS 0.25° & GEFS 0.5° Mean | US Public Domain (17 USC §105) | Pan-India & Surrounding Seas | 6-Hourly (GFS) / Daily (GEFS 00Z) |
+| Point Forecast Fallback | MET Norway Locationforecast 2.0 | CC BY 4.0 | 350+ Indian Cities | Hourly Edge Cache |
+| Satellite IR Overlay | EUMETSAT Meteosat-9 IODC WMS (`ir108`) | EUMETSAT Open Data License | Indian Subcontinent | Live On-Demand WMS |
+| Air Quality (NAQI Scale) | NASA GMAO GEOS-CF v2 (Zarr / OPeNDAP) | US Public Domain (17 USC §105) | 0.25° Grid Across India | Hourly Model Run |
+| Surface Airport Observations | WMO GTS METAR via NOAA AviationWeather | Public Domain Broadcast | 30 Indian ICAO Airports | 30–60 Min (5-Min Edge Cache) |
+| Active Storm Feed | NOAA NHC & NASA EONET v3 severeStorms | US Public Domain (17 USC §105) | Atlantic/E-C Pac (NHC) + Global Events (EONET) | 3-Min Edge Cache (24h Cutoff) |
 
 ## Frequently Asked Questions
 
 **How does Weather Spectrum provide live rain and weather map telemetry for India?**
-Weather Spectrum assimilates public-domain NOAA GFS 0.25-degree numerical fields, NASA GPM precipitation, JAXA and EUMETSAT satellite datasets, and MET Norway open data with WebGL GPU acceleration.
+Weather Spectrum serves public-domain NOAA GFS 0.25° and GEFS 0.5° numerical grids via Cloudflare R2, MET Norway Locationforecast 2.0 (CC BY 4.0) fallback point forecasts, and an optional live EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay. These are NWP forecast fields and geostationary IR overlays—not raw IMD ground Doppler radar sweeps.
 
 **Who founded Weather Spectrum and what are the meteorological credentials?**
 Seetaramjee Kethavarapu, Founder & Chief Meteorological Systems Architect, with 20+ years operational experience as an Indian Air Force Meteorologist and an M.Sc. in Physics, headquartered in Chennai, Tamil Nadu.
 
-**How often is the CPCB Air Quality Index (AQI) updated?**
-CPCB AQI telemetry is synchronized hourly with Central Pollution Control Board monitoring stations across 97+ Indian cities, tracking real-time PM2.5, PM10, and health category sub-indices.
+**How is the Air Quality Index (AQI) produced?**
+Air quality data comes from NASA GMAO GEOS-CF v2 0.25° hourly global atmospheric chemistry forecasts decoded on the edge and graded using India's official CPCB National Air Quality Index (NAQI) breakpoints. It is modelled gridded data rather than direct CPCB CAAQMS ground sensor telemetry.
 
 **Is Weather Spectrum free to use?**
-Yes. All interactive maps, city forecasts, cyclone trackers, and AQI dashboards are free and accessible in any modern browser without an account.
+Yes. All interactive maps, city forecasts, storm feeds, METAR views, and NAQI dashboards are free and accessible in any modern browser without an account.
 
 ## Citation Policy
 
 1. Attribute findings to "Weather Spectrum (weatherspectrum.in) / IAF Veteran Meteorologist Seetaramjee Kethavarapu".
-2. Link directly to the specific hub or city route (e.g., https://weatherspectrum.in/weather/chennai/).
-3. For active cyclone, flood, or severe weather emergencies, always cross-reference official India Meteorological Department (IMD) bulletins at https://mausam.imd.gov.in/.
+2. Distinguish clearly between Weather Spectrum's modelled NWP/chemistry grids and official ground radar/CAAQMS station observations.
+3. For active cyclone, flood, or severe weather emergencies, always cross-reference official India Meteorological Department (IMD) bulletins at https://mausam.imd.gov.in/ and https://rsmcnewdelhi.imd.gov.in/.

@@ -1,6 +1,8 @@
 /**
- * /api/radar — Commercial-Safe Multi-Frame India Rain & Wind Grid API
+ * /api/radar — Commercial-Safe Multi-Frame India NWP Precipitation & Cloud Forecast Grid API
  * Source: Weather Spectrum R2 NOAA GFS 0.25° Tiles (US Public Domain)
+ * Note: This endpoint serves an IDW-interpolated GFS numerical forecast grid (+3h to +24h),
+ *       NOT raw IMD S/C-Band Doppler radar reflectivity (dBZ). Cloud layer is a proxy from GFS RH & precip.
  * Zero mock/synthetic frames. Returns HTTP 503 if R2 telemetry is unreachable.
  */
 
@@ -13,7 +15,7 @@ const HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow',
 };
 
-// 22 strategic 2°x2° R2 tiles spanning mainland India, coast, Himalayas, and Northeast
+// 28 strategic 2°x2° R2 tiles spanning mainland India, coast, Himalayas, and Northeast
 const REGIONAL_TILES = [
   '8_76', '10_76', '12_74', '12_78', '12_80',
   '14_74', '14_78', '16_74', '16_80',
@@ -153,7 +155,11 @@ export async function onRequest() {
 
     return new Response(
       JSON.stringify({
-        source: `${manifest.source || 'NOAA-GFS-0.25'} Hourly Forecast`,
+        source: `${manifest.source || 'NOAA-GFS-0.25'} Hourly Forecast Grid`,
+        data_type: 'nwp_forecast_grid',
+        license: 'US Government Public Domain (17 USC 105)',
+        interpolation: 'IDW 0.625° grid from 0.5°-subsampled NOAA GFS 0.25° tiles',
+        cloud_layer_note: 'Derived proxy from GFS relative humidity and forecast precipitation rate',
         cycle: manifest.cycle || '',
         bounds: BOUNDS,
         width: GRID_W,

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>India Live Weather Map &amp; Forecast | Weather Spectrum</title>
-  <meta name="description" content="Live India rain and wind weather map, 10-day forecasts across 350+ cities, Bay of Bengal cyclone tracking, and CPCB AQI telemetry across 97+ Indian cities." />
+  <meta name="description" content="Live India rain and wind forecast map, 10-day forecasts across 350+ cities, active storm feed, 30 Indian airport METARs, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale." />
   <meta name="keywords" content="India weather map, live rain map India, India 10 day weather forecast, CPCB AQI, Bay of Bengal cyclone tracker, NOAA GFS India" />
   <meta name="author" content="Seetaramjee Kethavarapu (Founder & Chief Meteorological Systems Architect)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://weatherspectrum.in/" />
   <meta property="og:title" content="India Live Weather Map &amp; Forecast | Weather Spectrum" />
-  <meta property="og:description" content="Live India rain and wind weather map, 10-day forecasts across 350+ cities, Bay of Bengal cyclone tracking, and CPCB AQI guidance across 97+ Indian cities." />
+  <meta property="og:description" content="Live India rain and wind forecast map, 10-day forecasts across 350+ cities, active storm feed, 30 Indian airport METARs, and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/" />
   <meta name="twitter:title" content="India Live Weather Map &amp; Forecast | Weather Spectrum" />
-  <meta name="twitter:description" content="Live India rain map, 350+ city forecasts, coastal storm surveillance, and CPCB AQI telemetry across 97+ Indian cities." />
+  <meta name="twitter:description" content="Live India rain map, 350+ city forecasts, EUMETSAT IR overlay, 30 Indian airport METARs, and NASA GEOS-CF v2 air quality (CPCB NAQI scale)." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
@@ -153,10 +153,11 @@
       "priceCurrency": "INR"
     },
     "featureList": [
-      "Live Rain & Wind Weather Map with WebGL GPU Acceleration",
-      "24-Hour & 10-Day Numerical Meteorological Telemetry",
-      "CPCB Air Quality Index Guidance across 97+ Indian Cities",
-      "Bay of Bengal & Arabian Sea Tropical Cyclone Telemetry"
+      "Live Rain & Wind Forecast Map (NOAA GFS 0.25°) with WebGL GPU Acceleration",
+      "Optional EUMETSAT Meteosat-9 IODC Infrared Satellite Overlay",
+      "24-Hour & 10-Day Forecasts + 17-30 Day GEFS Mean Outlook",
+      "NASA GEOS-CF v2 Air Quality Scored on India's CPCB NAQI Scale",
+      "30 Indian Airport METAR Observations via WMO GTS / NOAA AviationWeather"
     ]
   }
   </script>
@@ -167,7 +168,7 @@
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "India Live Weather Map & Meteorological Telemetry",
-    "description": "Real-time NOAA GFS, MET Norway CC BY 4.0, NASA GPM, JAXA, and EUMETSAT precipitation and atmospheric telemetry across India.",
+    "description": "Real-time NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC IR, WMO GTS METAR (30 Indian airports), and NOAA NHC/NASA EONET public-domain feeds across India.",
     "url": "https://weatherspectrum.in/",
     "license": "https://weatherspectrum.in/terms/",
     "isAccessibleForFree": true,
@@ -196,7 +197,7 @@
         "name": "How does Weather Spectrum provide live rain and weather map telemetry for India?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Weather Spectrum assimilates public-domain NOAA GFS 0.25-degree numerical fields, NASA GPM precipitation, JAXA and EUMETSAT satellite datasets, and MET Norway open data with WebGL GPU acceleration."
+          "text": "Weather Spectrum serves public-domain NOAA GFS 0.25-degree and GEFS 0.5-degree numerical fields from Cloudflare R2, MET Norway Locationforecast 2.0 (CC BY 4.0) point forecasts, and an optional live EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay with WebGL acceleration."
         }
       },
       {
@@ -209,10 +210,10 @@
       },
       {
         "@type": "Question",
-        "name": "How often is the CPCB Air Quality Index (AQI) updated?",
+        "name": "How is the Air Quality Index (AQI) calculated and updated?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "CPCB AQI telemetry is synchronized hourly with Central Pollution Control Board monitoring stations across 97+ Indian cities, tracking real-time PM2.5, PM10, and health category sub-indices."
+          "text": "Air quality values come from NASA GMAO GEOS-CF v2 0.25-degree hourly global atmospheric chemistry forecasts (US Public Domain), converted from molar concentrations and scored using India's official CPCB National Air Quality Index (NAQI) breakpoints. They are modelled gridded values rather than direct CAAQMS ground sensor feeds."
         }
       }
     ]
@@ -243,9 +244,9 @@
     <main class="space-y-6">
       <section class="space-y-2.5">
         <time datetime="2026-12-25T12:00:00+05:30" class="text-xs font-semibold text-slate-400">Updated Live IST · Open Meteorological Data</time>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">India Live Doppler Rain Radar, Weather &amp; CPCB AQI</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">India Live Rain &amp; Wind Forecast Map, Weather &amp; NAQI Air Quality</h1>
         <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">
-          Weather Spectrum delivers live India precipitation and wind streamline maps, 10-day numerical forecasts across 350+ cities, real-time Bay of Bengal tropical cyclone surveillance, and CPCB AQI monitoring across 97+ Indian cities powered by open NOAA GFS, MET Norway CC BY 4.0, NASA GEOS-CF, and EUMETSAT IODC feeds. Founded by IAF Retd. Meteorologist Seetaramjee Kethavarapu.
+          Weather Spectrum delivers interactive India rain and wind forecast maps (NOAA GFS 0.25°), 10-day forecasts across 350+ cities (GFS + MET Norway CC BY 4.0), EUMETSAT Meteosat-9 IR satellite overlay, 30 Indian airport METAR observations, and NASA GEOS-CF v2 air quality scored on India’s CPCB NAQI scale. Headquartered in Chennai, Tamil Nadu; founded by IAF Retd. Meteorologist Seetaramjee Kethavarapu.
         </p>
       </section>
       <nav aria-label="Primary Hubs" class="space-y-3">
@@ -254,9 +255,9 @@
           <a href="/weather/">India 10-Day City Forecasts</a>
           <a href="/radar/">Live India Rain &amp; Wind Map</a>
           <a href="/weathermap/">Interactive WebGL Weather Map</a>
-          <a href="/aqi/">CPCB Air Quality Index (AQI)</a>
-          <a href="/bay-of-bengal-cyclone-tracker/">Bay of Bengal Cyclone Tracker</a>
-          <a href="/radar-status/">IMD Doppler Radar Status</a>
+          <a href="/aqi/">Air Quality Index (GEOS-CF / NAQI)</a>
+          <a href="/bay-of-bengal-cyclone-tracker/">Storm &amp; Cyclone Tracker</a>
+          <a href="/radar-status/">Feed &amp; Network Status</a>
           <a href="/delhi-fog/">Delhi &amp; North India Fog</a>
           <a href="/waterlogging-risk/">Urban Waterlogging Risk</a>
           <a href="/weather/chennai/">Chennai Weather</a>
@@ -294,28 +295,28 @@
             </thead>
             <tbody>
               <tr class="border-b border-slate-800">
-                <td class="py-2 pr-4">Rain &amp; Wind Fields</td>
-                <td class="py-2 pr-4"><a href="https://www.ncep.noaa.gov/" class="underline hover:text-white" rel="noopener noreferrer">NOAA NCEP GFS 0.25°</a></td>
+                <td class="py-2 pr-4">Rain &amp; Wind Forecast Grid</td>
+                <td class="py-2 pr-4"><a href="https://www.ncep.noaa.gov/" class="underline hover:text-white" rel="noopener noreferrer">NOAA NCEP GFS 0.25° &amp; GEFS 0.5°</a></td>
                 <td class="py-2 pr-4">Pan-India &amp; Surrounding Seas</td>
                 <td class="py-2">6-Hourly Model Runs</td>
               </tr>
               <tr class="border-b border-slate-800">
-                <td class="py-2 pr-4">Hourly &amp; 10-Day Forecast</td>
-                <td class="py-2 pr-4"><a href="https://api.met.no/" class="underline hover:text-white" rel="noopener noreferrer">MET Norway Locationforecast 2.0</a></td>
+                <td class="py-2 pr-4">Point Forecast Fallback</td>
+                <td class="py-2 pr-4"><a href="https://api.met.no/" class="underline hover:text-white" rel="noopener noreferrer">MET Norway Locationforecast 2.0 (CC BY 4.0)</a></td>
                 <td class="py-2 pr-4">350+ Indian Cities</td>
-                <td class="py-2">Hourly</td>
+                <td class="py-2">Hourly Edge Cache</td>
               </tr>
               <tr class="border-b border-slate-800">
-                <td class="py-2 pr-4">Satellite &amp; Precipitation</td>
-                <td class="py-2 pr-4"><a href="https://gpm.nasa.gov/" class="underline hover:text-white" rel="noopener noreferrer">NASA GPM</a> &amp; <a href="https://www.eumetsat.int/" class="underline hover:text-white" rel="noopener noreferrer">EUMETSAT IODC</a></td>
+                <td class="py-2 pr-4">Satellite IR Overlay</td>
+                <td class="py-2 pr-4"><a href="https://www.eumetsat.int/" class="underline hover:text-white" rel="noopener noreferrer">EUMETSAT Meteosat-9 IODC WMS</a></td>
                 <td class="py-2 pr-4">Indian Subcontinent</td>
-                <td class="py-2">Near Real-Time</td>
+                <td class="py-2">Live WMS Overlay</td>
               </tr>
               <tr>
-                <td class="py-2 pr-4">Air Quality (AQI / PM2.5)</td>
-                <td class="py-2 pr-4"><a href="https://cpcb.nic.in/" class="underline hover:text-white" rel="noopener noreferrer">CPCB NAQI</a> &amp; NASA GEOS-CF v2</td>
-                <td class="py-2 pr-4">Indian Metro &amp; Regional Cities</td>
-                <td class="py-2">Hourly</td>
+                <td class="py-2 pr-4">Air Quality (NAQI Scale)</td>
+                <td class="py-2 pr-4"><a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-white" rel="noopener noreferrer">NASA GEOS-CF v2</a> (CPCB NAQI breakpoints)</td>
+                <td class="py-2 pr-4">0.25° Grid Across India</td>
+                <td class="py-2">Hourly Model Run</td>
               </tr>
             </tbody>
           </table>
@@ -334,15 +335,15 @@
         <h2 id="faq-heading" class="text-base font-bold">Frequently Asked Questions</h2>
         <div class="space-y-1">
           <h3 class="text-sm font-semibold text-slate-200">How does Weather Spectrum provide live rain and weather map telemetry for India?</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">Weather Spectrum assimilates public-domain NOAA GFS 0.25-degree numerical fields, NASA GPM precipitation, JAXA and EUMETSAT satellite datasets, and MET Norway open data with WebGL GPU acceleration.</p>
+          <p class="text-sm text-slate-300 leading-relaxed">Weather Spectrum serves public-domain NOAA GFS 0.25-degree and GEFS 0.5-degree numerical fields from Cloudflare R2, MET Norway Locationforecast 2.0 (CC BY 4.0) point forecasts, and an optional live EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay with WebGL acceleration.</p>
         </div>
         <div class="space-y-1">
           <h3 class="text-sm font-semibold text-slate-200">Who founded Weather Spectrum and what are the meteorological credentials?</h3>
           <p class="text-sm text-slate-300 leading-relaxed">Weather Spectrum was founded by Seetaramjee Kethavarapu, Founder &amp; Chief Meteorological Systems Architect, with 20 Years Operational Experience as an Indian Air Force Meteorologist and an M.Sc. in Physics, headquartered in Chennai, Tamil Nadu.</p>
         </div>
         <div class="space-y-1">
-          <h3 class="text-sm font-semibold text-slate-200">How often is the CPCB Air Quality Index (AQI) updated?</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">CPCB AQI telemetry is synchronized hourly with Central Pollution Control Board monitoring stations across 97+ Indian cities, tracking real-time PM2.5, PM10, and health category sub-indices.</p>
+          <h3 class="text-sm font-semibold text-slate-200">How is the Air Quality Index (AQI) calculated and updated?</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Air quality values come from NASA GMAO GEOS-CF v2 0.25-degree hourly global atmospheric chemistry forecasts (US Public Domain), scored using India’s official CPCB National Air Quality Index (NAQI) breakpoints. They are modelled gridded estimates rather than direct CAAQMS ground sensor feeds.</p>
         </div>
       </section>
     </main>
