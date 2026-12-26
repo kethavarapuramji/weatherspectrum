@@ -737,6 +737,187 @@ const pages: EeatPageConfig[] = [
         </p>
       </section>
     `
+  },
+
+  // ==========================================
+  // 8. LIVE FORECAST VERIFICATION SCORECARD
+  // ==========================================
+  {
+    slug: 'verification',
+    schemaType: 'WebPage',
+    title: 'Live Forecast Verification | Weather Spectrum',
+    description: 'Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations.',
+    h1: 'Forecast Verification Scorecard: GFS vs ECMWF vs Indian METARs',
+    categoryBadge: 'Live Accuracy Audit',
+    publishedDate: 'December 2026',
+    readTime: 'Live data',
+    breadcrumbs: [
+      { name: 'Home', url: `${HOST}/` },
+      { name: 'Verification', url: `${HOST}/verification/` }
+    ],
+    contentHtml: `
+      <section class="space-y-6 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-2">
+          <p class="text-sm text-gray-700">
+            Weather Spectrum archives every <strong>NOAA GFS 0.25°</strong> cycle, every <strong>ECMWF IFS 0.25° (CC BY 4.0)</strong> cycle, and hourly <strong>Indian ICAO airport METARs</strong> (<code>VA/VE/VI/VO</code> via WMO GTS / NOAA AviationWeather) to Cloudflare R2, then scores forecast error daily with zero synthetic interpolation or manual cherry-picking.
+          </p>
+          <div id="ver-status" class="text-xs font-mono text-[#003399] bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+            Loading live verification scorecard from /api/verification...
+          </div>
+        </div>
+
+        <div id="ver-root" class="space-y-6"></div>
+
+        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3 text-xs sm:text-sm text-gray-700">
+          <h2 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Scoring Methodology &amp; Unit Conversions</h2>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>Time Matching:</strong> Nearest unique METAR observation within <code>&plusmn;30 min</code> of the forecast valid UTC hour (deduplicated by ICAO + observation timestamp).</li>
+            <li><strong>Bias Definition:</strong> <code>forecast &minus; observed</code> (<code>+</code> means model over-forecasts; <code>&minus;</code> means model under-forecasts).</li>
+            <li><strong>Wind &amp; Gust:</strong> AviationWeather METAR <code>wspd</code>/<code>wgst</code> converted from knots to km/h (<code>&times; 1.852</code>).</li>
+            <li><strong>Relative Humidity:</strong> Derived from METAR temperature and dewpoint via Magnus-Tetens saturation vapor pressure formula.</li>
+            <li><strong>Pressure:</strong> Compared against METAR <code>slp</code> (or QNH <code>altim</code> when SLP absent) for stations with elevation <code>&le; 300 m</code> only, excluding high-altitude terrain reduction artifacts.</li>
+            <li><strong>Visibility:</strong> Numeric METAR <code>visib</code> converted from statute miles to km (<code>&times; 1.60934</code>). Right-censored <code>"10+"</code> reports are excluded from numeric error calculations.</li>
+            <li><strong>Sample-Size Caveat:</strong> Daily scoring runs automatically on a rolling 90-day window. Early archives have small <code>n</code>; treat metrics as statistically indicative only after 7&ndash;30+ days of paired cycles accumulate.</li>
+          </ul>
+          <p class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+            Sources: NOAA GFS &amp; AviationWeather.gov / WMO GTS (US Public Domain, 17 USC 105) &middot; Copyright &copy; 2026 ECMWF, Source: ECMWF Open Data (IFS 0.25&deg;), licensed under CC BY 4.0.
+          </p>
+        </div>
+
+        <script>
+        (function () {
+          var statusEl = document.getElementById('ver-status');
+          var rootEl = document.getElementById('ver-root');
+          function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+              return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+            });
+          }
+          function fmt(v, unit) {
+            if (typeof v !== 'number' || !isFinite(v)) return '--';
+            return v.toFixed(2) + (unit || '');
+          }
+          function fmtBias(v, unit) {
+            if (typeof v !== 'number' || !isFinite(v)) return '--';
+            return (v > 0 ? '+' : '') + v.toFixed(2) + (unit || '');
+          }
+          function renderCard(title, metric, unit) {
+            var n = metric && typeof metric.n === 'number' ? metric.n : 0;
+            return '<div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm space-y-1">' +
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">' + esc(title) + '</div>' +
+              '<div class="text-xl font-extrabold text-[#1f1f1f]">' + (n > 0 ? esc(fmt(metric.mae, ' ' + unit)) : '--') + '</div>' +
+              '<div class="text-[11px] text-gray-600 font-mono">MAE &middot; RMSE ' + esc(n > 0 ? fmt(metric.rmse) : '--') + ' &middot; Bias ' + esc(n > 0 ? fmtBias(metric.bias) : '--') + '</div>' +
+              '<div class="text-[11px] text-gray-500">Paired samples: <strong>' + n + '</strong></div>' +
+            '</div>';
+          }
+          function renderBucketTable(modelLabel, buckets, vars) {
+            var rows = '';
+            Object.keys(buckets || {}).forEach(function (bk) {
+              var b = buckets[bk] || {};
+              var cells = vars.map(function (vr) {
+                var m = b[vr.key];
+                if (!m || !m.n) return '<td class="px-3 py-2 text-gray-400 font-mono text-xs">--</td>';
+                return '<td class="px-3 py-2 font-mono text-xs text-gray-800 whitespace-nowrap">' +
+                  '<strong>' + esc(fmt(m.mae)) + '</strong> <span class="text-gray-500">(' + esc(fmtBias(m.bias)) + ', n=' + m.n + ')</span></td>';
+              }).join('');
+              rows += '<tr class="border-t border-gray-100 hover:bg-gray-50"><td class="px-3 py-2 font-bold text-xs text-[#003399] whitespace-nowrap">' + esc(bk) + '</td>' + cells + '</tr>';
+            });
+            var head = vars.map(function (vr) {
+              return '<th class="px-3 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-gray-600">' + esc(vr.label) + '</th>';
+            }).join('');
+            return '<div class="rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden">' +
+              '<div class="px-4 py-3 bg-gray-50 border-b border-gray-200 font-bold text-sm text-[#1f1f1f]">' + esc(modelLabel) + ' &mdash; Lead-Time Error (MAE, Bias, n)</div>' +
+              '<div class="overflow-x-auto"><table class="w-full text-left border-collapse">' +
+                '<thead><tr class="bg-gray-50/70"><th class="px-3 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-gray-600">Lead</th>' + head + '</tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+              '</table></div>' +
+            '</div>';
+          }
+          function renderStations(gfsRows, ecRows) {
+            var ecMap = {};
+            (ecRows || []).forEach(function (r) { ecMap[r.icaoId] = r; });
+            var html = '<div class="rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden">' +
+              '<div class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                '<div class="font-bold text-sm text-[#1f1f1f]">Per-Airport Verification (0&ndash;24h)</div>' +
+                '<input id="ver-filter" type="text" placeholder="Filter ICAO (e.g. VOMM, VIDP)..." class="px-3 py-1.5 rounded-lg border border-gray-300 text-xs text-gray-900 bg-white w-full sm:w-56" />' +
+              '</div>' +
+              '<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">' +
+                '<thead><tr class="bg-gray-50/70 text-[11px] uppercase tracking-wider text-gray-600">' +
+                  '<th class="px-3 py-2">ICAO</th><th class="px-3 py-2">GFS T MAE (&deg;C)</th><th class="px-3 py-2">GFS Wind MAE (km/h)</th>' +
+                  '<th class="px-3 py-2">GFS Press MAE (hPa)</th><th class="px-3 py-2">ECMWF T MAE (&deg;C)</th><th class="px-3 py-2">ECMWF Wind MAE (km/h)</th>' +
+                '</tr></thead><tbody id="ver-st-body"></tbody>' +
+              '</table></div></div>';
+            setTimeout(function () {
+              var body = document.getElementById('ver-st-body');
+              var inp = document.getElementById('ver-filter');
+              function paint(q) {
+                var term = (q || '').trim().toUpperCase();
+                var list = (gfsRows || []).filter(function (r) { return !term || r.icaoId.indexOf(term) !== -1; });
+                if (!list.length) {
+                  body.innerHTML = '<tr><td colspan="6" class="px-3 py-4 text-center text-gray-500">No paired airport observations yet for this filter.</td></tr>';
+                  return;
+                }
+                body.innerHTML = list.map(function (r) {
+                  var e = ecMap[r.icaoId] || {};
+                  return '<tr class="border-t border-gray-100 hover:bg-gray-50 font-mono">' +
+                    '<td class="px-3 py-2 font-bold text-[#003399]">' + esc(r.icaoId) + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(r.t && r.t.n ? fmt(r.t.mae) + ' (n=' + r.t.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(r.w && r.w.n ? fmt(r.w.mae) + ' (n=' + r.w.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(r.prmsl && r.prmsl.n ? fmt(r.prmsl.mae) + ' (n=' + r.prmsl.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(e.t && e.t.n ? fmt(e.t.mae) + ' (n=' + e.t.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(e.w && e.w.n ? fmt(e.w.mae) + ' (n=' + e.w.n + ')' : '--') + '</td>' +
+                  '</tr>';
+                }).join('');
+              }
+              paint('');
+              if (inp) inp.addEventListener('input', function () { paint(inp.value); });
+            }, 0);
+            return html;
+          }
+          fetch('/api/verification', { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var c = data.counts || {};
+              statusEl.textContent = 'Updated: ' + (data.generatedAt || '--') + ' | Window: ' + (data.windowStart || '--') + ' to ' + (data.windowEnd || '--') +
+                ' | METAR snapshots: ' + (c.metarSnapshots || 0) + ' (' + (c.uniqueMetarObs || 0) + ' obs across ' + (c.airportsWithObs || 0) + ' airports)' +
+                ' | GFS cycles: ' + (c.gfsCycles || 0) + ' | ECMWF cycles: ' + (c.ecmwfCycles || 0);
+              var gfs = (data.models && data.models.gfs) || {};
+              var ec = (data.models && data.models.ecmwf) || {};
+              var g0 = (gfs.buckets && gfs.buckets['0-24h']) || {};
+              var e0 = (ec.buckets && ec.buckets['0-24h']) || {};
+              rootEl.innerHTML =
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">' +
+                  renderCard('GFS 0-24h Temp MAE', g0.t, '°C') +
+                  renderCard('ECMWF 0-24h Temp MAE', e0.t, '°C') +
+                  renderCard('GFS 0-24h Wind MAE', g0.w, 'km/h') +
+                  renderCard('ECMWF 0-24h Wind MAE', e0.w, 'km/h') +
+                '</div>' +
+                renderBucketTable('NOAA GFS 0.25°', gfs.buckets, [
+                  { key: 't', label: 'Temp (°C)' },
+                  { key: 'rh', label: 'RH (%)' },
+                  { key: 'w', label: 'Wind (km/h)' },
+                  { key: 'prmsl', label: 'Press (hPa)' },
+                  { key: 'vis_km', label: 'Vis (km)' }
+                ]) +
+                renderBucketTable('ECMWF IFS 0.25° (CC BY 4.0)', ec.buckets, [
+                  { key: 't', label: 'Temp (°C)' },
+                  { key: 'rh', label: 'RH (%)' },
+                  { key: 'w', label: 'Wind (km/h)' },
+                  { key: 'prmsl', label: 'Press (hPa)' }
+                ]) +
+                renderStations(gfs.by_station_0_24h, ec.by_station_0_24h);
+            })
+            .catch(function (err) {
+              statusEl.textContent = 'Verification scorecard is awaiting its first scored archive run (' + (err && err.message ? err.message : 'unavailable') + ').';
+              rootEl.innerHTML = '<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">No synthetic fallback numbers are displayed. Scores populate automatically once <code>score-verification.yml</code> writes <code>verification/latest.json</code> to R2.</div>';
+            });
+        })();
+        </script>
+      </section>
+    `
   }
 ];
 

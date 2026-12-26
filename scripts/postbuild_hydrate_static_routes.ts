@@ -83,6 +83,7 @@ const STATIC_CSS_ONLY_DIRS = new Set([
   'editorial-policy',
   'privacy',
   'terms',
+  'verification',
 ]);
 
 const SKIP_SPA_INJECTION_DIRS = new Set([

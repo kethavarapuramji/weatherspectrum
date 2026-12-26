@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Live Forecast Verification | Weather Spectrum</title>
+  <meta name="description" content="Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations." />
+  <meta name="author" content="Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#020712" />
+  <link rel="canonical" href="https://weatherspectrum.in/verification/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://weatherspectrum.in/verification/" />
+  <meta property="og:title" content="Live Forecast Verification | Weather Spectrum" />
+  <meta property="og:description" content="Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations." />
+  <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Weather Spectrum" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://weatherspectrum.in/verification/" />
+  <meta name="twitter:title" content="Live Forecast Verification | Weather Spectrum" />
+  <meta name="twitter:description" content="Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations." />
+  <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+  <!-- Performance Single Inter Font Hint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data Graph with Strict E-E-A-T and Standardized NAP -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://weatherspectrum.in/verification/#article",
+        "url": "https://weatherspectrum.in/verification/",
+        "headline": "Forecast Verification Scorecard: GFS vs ECMWF vs Indian METARs",
+        "description": "Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations.",
+        "inLanguage": "en-IN",
+        "datePublished": "2026-11-01T00:00:00+05:30",
+        "dateModified": "2026-11-21T10:00:00+05:30",
+        "author": {
+          "@type": "Person",
+          "@id": "https://weatherspectrum.in/about/#founder",
+          "name": "Seetaramjee Kethavarapu",
+          "jobTitle": "Founder & Chief Meteorological Systems Architect",
+          "description": "Veteran Indian Air Force (IAF) Meteorologist with over 20 years of operational military weather forecasting experience, M.Sc. in Physics.",
+          "url": "https://weatherspectrum.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://weatherspectrum.in/#organization",
+          "name": "Weather Spectrum",
+          "url": "https://weatherspectrum.in/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://weatherspectrum.in/#website",
+          "name": "Weather Spectrum",
+          "url": "https://weatherspectrum.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://weatherspectrum.in/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Verification",
+    "item": "https://weatherspectrum.in/verification/"
+  }
+]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+  <!-- BLOG_MAIN_CSS -->
+</head>
+<body class="bg-[#020712] text-[#f8fafc] selection:bg-[#10b981] selection:text-white antialiased">
+  <div id="root" class="min-h-screen flex flex-col justify-between">
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-gray-200 bg-white sticky top-0 z-30 shadow-xs py-3.5 px-4">
+      <div class="max-w-[1120px] mx-auto flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 font-bold text-base text-[#1f1f1f]">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#003399] to-[#1B4DE4] flex items-center justify-center text-white text-xs font-black shadow-xs">WS</span>
+          <span class="tracking-tight">Weather Spectrum</span>
+        </a>
+        <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-[#5f6368]">
+          <a href="/about/" class="hover:text-[#1B4DE4] transition-colors">About</a>
+          <a href="/contact/" class="hover:text-[#1B4DE4] transition-colors">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Article Body -->
+    <main class="max-w-[880px] w-full mx-auto px-4 py-8 sm:py-12 space-y-8 flex-1">
+      <!-- Breadcrumb Bar -->
+      <nav aria-label="Breadcrumb" class="text-xs text-[#5f6368] flex items-center gap-1.5 flex-wrap">
+        <a href="/" class="hover:text-[#1B4DE4]">Home</a>
+        <span>/</span><a href="https://weatherspectrum.in/verification/" class="hover:text-[#1B4DE4]">Verification</a>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="space-y-4 pb-6 border-b border-gray-200">
+        
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#003399]">
+            <span>📖</span>
+            <span>Live Accuracy Audit</span>
+            <span>·</span><span class="text-gray-500 font-normal">Live data</span>
+          </div>
+        
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1a202c] tracking-tight leading-tight">
+          Forecast Verification Scorecard: GFS vs ECMWF vs Indian METARs
+        </h1>
+        <div class="flex items-center gap-3 text-xs text-gray-500 pt-1">
+          <span class="font-semibold text-gray-800">By Seetaramjee Kethavarapu</span>
+          <span>·</span>
+          <span>Veteran IAF Meteorologist (20+ Yrs)</span>
+          <span>·</span>
+          <span>Chennai, Tamil Nadu</span>
+        </div>
+      </header>
+
+      <!-- Body Content -->
+      <article class="prose max-w-none space-y-6">
+        
+      <section class="space-y-6 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-2">
+          <p class="text-sm text-gray-700">
+            Weather Spectrum archives every <strong>NOAA GFS 0.25°</strong> cycle, every <strong>ECMWF IFS 0.25° (CC BY 4.0)</strong> cycle, and hourly <strong>Indian ICAO airport METARs</strong> (<code>VA/VE/VI/VO</code> via WMO GTS / NOAA AviationWeather) to Cloudflare R2, then scores forecast error daily with zero synthetic interpolation or manual cherry-picking.
+          </p>
+          <div id="ver-status" class="text-xs font-mono text-[#003399] bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+            Loading live verification scorecard from /api/verification...
+          </div>
+        </div>
+
+        <div id="ver-root" class="space-y-6"></div>
+
+        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3 text-xs sm:text-sm text-gray-700">
+          <h2 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Scoring Methodology &amp; Unit Conversions</h2>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li><strong>Time Matching:</strong> Nearest unique METAR observation within <code>&plusmn;30 min</code> of the forecast valid UTC hour (deduplicated by ICAO + observation timestamp).</li>
+            <li><strong>Bias Definition:</strong> <code>forecast &minus; observed</code> (<code>+</code> means model over-forecasts; <code>&minus;</code> means model under-forecasts).</li>
+            <li><strong>Wind &amp; Gust:</strong> AviationWeather METAR <code>wspd</code>/<code>wgst</code> converted from knots to km/h (<code>&times; 1.852</code>).</li>
+            <li><strong>Relative Humidity:</strong> Derived from METAR temperature and dewpoint via Magnus-Tetens saturation vapor pressure formula.</li>
+            <li><strong>Pressure:</strong> Compared against METAR <code>slp</code> (or QNH <code>altim</code> when SLP absent) for stations with elevation <code>&le; 300 m</code> only, excluding high-altitude terrain reduction artifacts.</li>
+            <li><strong>Visibility:</strong> Numeric METAR <code>visib</code> converted from statute miles to km (<code>&times; 1.60934</code>). Right-censored <code>"10+"</code> reports are excluded from numeric error calculations.</li>
+            <li><strong>Sample-Size Caveat:</strong> Daily scoring runs automatically on a rolling 90-day window. Early archives have small <code>n</code>; treat metrics as statistically indicative only after 7&ndash;30+ days of paired cycles accumulate.</li>
+          </ul>
+          <p class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
+            Sources: NOAA GFS &amp; AviationWeather.gov / WMO GTS (US Public Domain, 17 USC 105) &middot; Copyright &copy; 2026 ECMWF, Source: ECMWF Open Data (IFS 0.25&deg;), licensed under CC BY 4.0.
+          </p>
+        </div>
+
+        <script>
+        (function () {
+          var statusEl = document.getElementById('ver-status');
+          var rootEl = document.getElementById('ver-root');
+          function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+              return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+            });
+          }
+          function fmt(v, unit) {
+            if (typeof v !== 'number' || !isFinite(v)) return '--';
+            return v.toFixed(2) + (unit || '');
+          }
+          function fmtBias(v, unit) {
+            if (typeof v !== 'number' || !isFinite(v)) return '--';
+            return (v > 0 ? '+' : '') + v.toFixed(2) + (unit || '');
+          }
+          function renderCard(title, metric, unit) {
+            var n = metric && typeof metric.n === 'number' ? metric.n : 0;
+            return '<div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm space-y-1">' +
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">' + esc(title) + '</div>' +
+              '<div class="text-xl font-extrabold text-[#1f1f1f]">' + (n > 0 ? esc(fmt(metric.mae, ' ' + unit)) : '--') + '</div>' +
+              '<div class="text-[11px] text-gray-600 font-mono">MAE &middot; RMSE ' + esc(n > 0 ? fmt(metric.rmse) : '--') + ' &middot; Bias ' + esc(n > 0 ? fmtBias(metric.bias) : '--') + '</div>' +
+              '<div class="text-[11px] text-gray-500">Paired samples: <strong>' + n + '</strong></div>' +
+            '</div>';
+          }
+          function renderBucketTable(modelLabel, buckets, vars) {
+            var rows = '';
+            Object.keys(buckets || {}).forEach(function (bk) {
+              var b = buckets[bk] || {};
+              var cells = vars.map(function (vr) {
+                var m = b[vr.key];
+                if (!m || !m.n) return '<td class="px-3 py-2 text-gray-400 font-mono text-xs">--</td>';
+                return '<td class="px-3 py-2 font-mono text-xs text-gray-800 whitespace-nowrap">' +
+                  '<strong>' + esc(fmt(m.mae)) + '</strong> <span class="text-gray-500">(' + esc(fmtBias(m.bias)) + ', n=' + m.n + ')</span></td>';
+              }).join('');
+              rows += '<tr class="border-t border-gray-100 hover:bg-gray-50"><td class="px-3 py-2 font-bold text-xs text-[#003399] whitespace-nowrap">' + esc(bk) + '</td>' + cells + '</tr>';
+            });
+            var head = vars.map(function (vr) {
+              return '<th class="px-3 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-gray-600">' + esc(vr.label) + '</th>';
+            }).join('');
+            return '<div class="rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden">' +
+              '<div class="px-4 py-3 bg-gray-50 border-b border-gray-200 font-bold text-sm text-[#1f1f1f]">' + esc(modelLabel) + ' &mdash; Lead-Time Error (MAE, Bias, n)</div>' +
+              '<div class="overflow-x-auto"><table class="w-full text-left border-collapse">' +
+                '<thead><tr class="bg-gray-50/70"><th class="px-3 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-gray-600">Lead</th>' + head + '</tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+              '</table></div>' +
+            '</div>';
+          }
+          function renderStations(gfsRows, ecRows) {
+            var ecMap = {};
+            (ecRows || []).forEach(function (r) { ecMap[r.icaoId] = r; });
+            var html = '<div class="rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden">' +
+              '<div class="px-4 py-3 bg-gray-50 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+                '<div class="font-bold text-sm text-[#1f1f1f]">Per-Airport Verification (0&ndash;24h)</div>' +
+                '<input id="ver-filter" type="text" placeholder="Filter ICAO (e.g. VOMM, VIDP)..." class="px-3 py-1.5 rounded-lg border border-gray-300 text-xs text-gray-900 bg-white w-full sm:w-56" />' +
+              '</div>' +
+              '<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs">' +
+                '<thead><tr class="bg-gray-50/70 text-[11px] uppercase tracking-wider text-gray-600">' +
+                  '<th class="px-3 py-2">ICAO</th><th class="px-3 py-2">GFS T MAE (&deg;C)</th><th class="px-3 py-2">GFS Wind MAE (km/h)</th>' +
+                  '<th class="px-3 py-2">GFS Press MAE (hPa)</th><th class="px-3 py-2">ECMWF T MAE (&deg;C)</th><th class="px-3 py-2">ECMWF Wind MAE (km/h)</th>' +
+                '</tr></thead><tbody id="ver-st-body"></tbody>' +
+              '</table></div></div>';
+            setTimeout(function () {
+              var body = document.getElementById('ver-st-body');
+              var inp = document.getElementById('ver-filter');
+              function paint(q) {
+                var term = (q || '').trim().toUpperCase();
+                var list = (gfsRows || []).filter(function (r) { return !term || r.icaoId.indexOf(term) !== -1; });
+                if (!list.length) {
+                  body.innerHTML = '<tr><td colspan="6" class="px-3 py-4 text-center text-gray-500">No paired airport observations yet for this filter.</td></tr>';
+                  return;
+                }
+                body.innerHTML = list.map(function (r) {
+                  var e = ecMap[r.icaoId] || {};
+                  return '<tr class="border-t border-gray-100 hover:bg-gray-50 font-mono">' +
+                    '<td class="px-3 py-2 font-bold text-[#003399]">' + esc(r.icaoId) + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(r.t && r.t.n ? fmt(r.t.mae) + ' (n=' + r.t.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(r.w && r.w.n ? fmt(r.w.mae) + ' (n=' + r.w.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(r.prmsl && r.prmsl.n ? fmt(r.prmsl.mae) + ' (n=' + r.prmsl.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(e.t && e.t.n ? fmt(e.t.mae) + ' (n=' + e.t.n + ')' : '--') + '</td>' +
+                    '<td class="px-3 py-2 text-gray-800">' + esc(e.w && e.w.n ? fmt(e.w.mae) + ' (n=' + e.w.n + ')' : '--') + '</td>' +
+                  '</tr>';
+                }).join('');
+              }
+              paint('');
+              if (inp) inp.addEventListener('input', function () { paint(inp.value); });
+            }, 0);
+            return html;
+          }
+          fetch('/api/verification', { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var c = data.counts || {};
+              statusEl.textContent = 'Updated: ' + (data.generatedAt || '--') + ' | Window: ' + (data.windowStart || '--') + ' to ' + (data.windowEnd || '--') +
+                ' | METAR snapshots: ' + (c.metarSnapshots || 0) + ' (' + (c.uniqueMetarObs || 0) + ' obs across ' + (c.airportsWithObs || 0) + ' airports)' +
+                ' | GFS cycles: ' + (c.gfsCycles || 0) + ' | ECMWF cycles: ' + (c.ecmwfCycles || 0);
+              var gfs = (data.models && data.models.gfs) || {};
+              var ec = (data.models && data.models.ecmwf) || {};
+              var g0 = (gfs.buckets && gfs.buckets['0-24h']) || {};
+              var e0 = (ec.buckets && ec.buckets['0-24h']) || {};
+              rootEl.innerHTML =
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">' +
+                  renderCard('GFS 0-24h Temp MAE', g0.t, '°C') +
+                  renderCard('ECMWF 0-24h Temp MAE', e0.t, '°C') +
+                  renderCard('GFS 0-24h Wind MAE', g0.w, 'km/h') +
+                  renderCard('ECMWF 0-24h Wind MAE', e0.w, 'km/h') +
+                '</div>' +
+                renderBucketTable('NOAA GFS 0.25°', gfs.buckets, [
+                  { key: 't', label: 'Temp (°C)' },
+                  { key: 'rh', label: 'RH (%)' },
+                  { key: 'w', label: 'Wind (km/h)' },
+                  { key: 'prmsl', label: 'Press (hPa)' },
+                  { key: 'vis_km', label: 'Vis (km)' }
+                ]) +
+                renderBucketTable('ECMWF IFS 0.25° (CC BY 4.0)', ec.buckets, [
+                  { key: 't', label: 'Temp (°C)' },
+                  { key: 'rh', label: 'RH (%)' },
+                  { key: 'w', label: 'Wind (km/h)' },
+                  { key: 'prmsl', label: 'Press (hPa)' }
+                ]) +
+                renderStations(gfs.by_station_0_24h, ec.by_station_0_24h);
+            })
+            .catch(function (err) {
+              statusEl.textContent = 'Verification scorecard is awaiting its first scored archive run (' + (err && err.message ? err.message : 'unavailable') + ').';
+              rootEl.innerHTML = '<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">No synthetic fallback numbers are displayed. Scores populate automatically once <code>score-verification.yml</code> writes <code>verification/latest.json</code> to R2.</div>';
+            });
+        })();
+        </script>
+      </section>
+    
+      </article>
+
+      <!-- Author Bio Footer Card -->
+      <section class="mt-12 p-6 rounded-2xl bg-white border border-gray-200 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#003399] to-[#1B4DE4] text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+          SK
+        </div>
+        <div class="space-y-1 text-center sm:text-left flex-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#003399]">Chief Meteorological Systems Architect</div>
+          <h3 class="text-base font-bold text-[#1f1f1f]">Seetaramjee Kethavarapu (IAF Retd.)</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            M.Sc. in Physics. 20+ years operational military weather forecasting across the Indian Air Force. Founded Weather Spectrum (headquartered in Chennai, Tamil Nadu) to deliver transparent, commercial-safe meteorological telemetry and forecast rain/wind maps across India.
+          </p>
+        </div>
+        <div class="flex sm:flex-col gap-2 shrink-0">
+          <a href="/about/" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 text-center">Full Bio</a>
+          <a href="/contact/" class="px-4 py-2 rounded-xl bg-[#003399] hover:bg-blue-800 text-xs font-semibold text-white text-center">Contact</a>
+        </div>
+      </section>
+
+      <!-- Quick Nav Hubs -->
+      <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
+        <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">Explore Meteorological Library &amp; Tools</h2>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live India Rain Map</a>
+          <a href="/insights/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">All Insights &amp; Articles</a>
+          <a href="/insights/polar-vortex-global-weather/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Polar Vortex &amp; Global Weather</a>
+          <a href="/insights/why-delhi-air-turns-toxic/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Smog Inversion</a>
+          <a href="/insights/monsoon-rainfall-forecasting/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Monsoon Convective Rain</a>
+          <a href="/methodology/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Forecasting Methodology</a>
+          <a href="/data-sources/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Data Sources</a>
+          <a href="/editorial-policy/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Editorial Policy</a>
+          <a href="/bay-of-bengal-cyclone-tracker/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Cyclone Tracker</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-gray-200 bg-white py-8 px-4 text-xs text-[#5f6368]">
+      <div class="max-w-[1120px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-[#1f1f1f]">Weather Spectrum (weatherspectrum.in)</p>
+          <p class="mt-0.5">Founded by Seetaramjee Kethavarapu (IAF Retd.) · Chennai, Tamil Nadu (600001)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/about/" class="hover:underline">About</a>
+          <a href="/contact/" class="hover:underline">Contact</a>
+          <a href="/privacy/" class="hover:underline">Privacy Policy</a>
+          <a href="/terms/" class="hover:underline">Terms of Service</a>
+          <a href="/sitemap.xml" class="hover:underline">Sitemap</a>
+        </div>
+      </div>
+      <div class="max-w-[1120px] mx-auto mt-4 pt-4 border-t border-gray-100 text-[11px] leading-relaxed text-[#5f6368]">
+        Open data sources:
+        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS/GEFS</a> ·
+        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway (CC BY 4.0)</a> ·
+        <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GEOS-CF v2</a> ·
+        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> ·
+        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (Indian ICAO Airports)</a> ·
+        Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
+        Covers 350+ Indian city forecasts and 0.25° gridded NAQI air quality modelling.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

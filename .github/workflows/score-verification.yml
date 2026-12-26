@@ -1,0 +1,34 @@
+name: Score Forecast Verification to R2
+
+on:
+  schedule:
+    # Daily at 02:23 UTC (07:53 IST), off the :00 queue spike
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: score-verification-r2
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install boto3
+        run: pip install boto3
+
+      - name: Score GFS and ECMWF forecasts against METAR truth
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: weatherspectrumradar
+        run: python scripts/score_verification.py
