@@ -3,7 +3,10 @@
  * Source: Weather Spectrum R2 verification/latest.json (zero mock fallback; HTTP 503 if unavailable)
  */
 
-const R2_URL = 'https://radar-data.weatherspectrum.in/verification/latest.json';
+const R2_URLS = {
+  nwp: 'https://radar-data.weatherspectrum.in/verification/latest.json',
+  solar: 'https://radar-data.weatherspectrum.in/verification/solar_bms.json',
+};
 const CACHE_TTL = 1800;
 
 const BASE_HEADERS = {
@@ -13,9 +16,12 @@ const BASE_HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow',
 };
 
-export async function onRequest() {
+export async function onRequest(context) {
+  const reqUrl = new URL(context.request.url);
+  const dataset = reqUrl.searchParams.get('dataset') === 'solar' ? 'solar' : 'nwp';
+  const r2Url = R2_URLS[dataset];
   try {
-    const res = await fetch(R2_URL, {
+    const res = await fetch(r2Url, {
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(5000),
       cf: { cacheTtl: CACHE_TTL, cacheEverything: true },

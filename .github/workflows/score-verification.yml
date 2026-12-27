@@ -21,8 +21,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install boto3
-        run: pip install boto3
+      - name: Install Python dependencies
+        run: pip install boto3 numpy pandas requests lightgbm pvlib
 
       - name: Score GFS and ECMWF forecasts against METAR truth
         env:
@@ -33,3 +33,14 @@ jobs:
           R2_BUCKET: weatherspectrumradar
           B2B_R2_BUCKET: ${{ vars.B2B_R2_BUCKET || '' }}
         run: python scripts/score_verification.py
+
+      - name: Score 15-min Solar ML against live NLR SRRL BMS pyranometer
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: weatherspectrumradar
+          B2B_R2_BUCKET: ${{ vars.B2B_R2_BUCKET || '' }}
+        run: python scripts/score_solar_bms.py

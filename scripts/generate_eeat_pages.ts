@@ -768,6 +768,21 @@ const pages: EeatPageConfig[] = [
 
         <div id="ver-root" class="space-y-6"></div>
 
+        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-[#1f1f1f]">15-Min Solar ML Benchmark: Live External Pyranometer (NLR SRRL BMS, USA)</h2>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900">External US Benchmark &middot; Not Indian Plant SCADA</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-700">
+            Because no free, un-anonymized live Indian solar farm 15-min SCADA API exists publicly, our probabilistic solar ML pipeline (<strong>LightGBM P10/P50/P90 + split-conformal CQR</strong>, site-calibrated at <code>1,828.8 m</code> with <code>wind_speed_unit=ms</code>) is audited daily against the ventilated <strong>Global CMP22</strong> thermopile pyranometer at <strong>NLR (formerly NREL) SRRL BMS, Golden, Colorado</strong> (US Public Domain). Real Indian plant SCADA verification requires a private pilot feed.
+          </p>
+          <div id="solar-status" class="text-xs font-mono text-[#003399] bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+            Loading live 15-min solar pyranometer benchmark from /api/verification?dataset=solar...
+          </div>
+        </div>
+
+        <div id="solar-root" class="space-y-6"></div>
+
         <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3 text-xs sm:text-sm text-gray-700">
           <h2 class="text-base sm:text-lg font-bold text-[#1f1f1f]">Scoring Methodology &amp; Unit Conversions</h2>
           <ul class="list-disc list-inside space-y-1.5">
@@ -913,6 +928,93 @@ const pages: EeatPageConfig[] = [
             .catch(function (err) {
               statusEl.textContent = 'Verification scorecard is awaiting its first scored archive run (' + (err && err.message ? err.message : 'unavailable') + ').';
               rootEl.innerHTML = '<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">No synthetic fallback numbers are displayed. Scores populate automatically once <code>score-verification.yml</code> writes <code>verification/latest.json</code> to R2.</div>';
+            });
+
+          var sStatus = document.getElementById('solar-status');
+          var sRoot = document.getElementById('solar-root');
+          function sCard(title, val, sub) {
+            return '<div class="p-4 rounded-xl bg-white border border-gray-200 shadow-sm space-y-1">' +
+              '<div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">' + esc(title) + '</div>' +
+              '<div class="text-xl font-extrabold text-[#1f1f1f]">' + esc(val) + '</div>' +
+              '<div class="text-[11px] text-gray-600 font-mono">' + esc(sub) + '</div>' +
+            '</div>';
+          }
+          fetch('/api/verification?dataset=solar', { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (d) {
+              var a = d.analysis14d || {};
+              var da = d.dayAheadArchived90d || {};
+              var sh = d.sensorHealth || {};
+              var m = d.model || {};
+              if (!a.n) {
+                sStatus.textContent = 'Solar BMS benchmark has 0 paired daytime blocks so far.';
+                return;
+              }
+              var ml = a.ml || {};
+              var nwp = a.nwp || {};
+              var daText = da.n > 0
+                ? (' | Archived 6-36h lead: n=' + da.n + ' ML MAE ' + fmt(da.ml && da.ml.mae, ' W/m²'))
+                : (' | Archived 6-36h lead: collecting (' + (da.archived_runs || 0) + ' forecast runs saved)');
+              sStatus.textContent = 'Updated: ' + (d.generatedAt || '--') + ' | Train: ' + (m.trainRange || '--') +
+                ' | CMP22 vs SR20: ' + (sh.n ? fmt(sh.cmp22_vs_sr20_mae_wm2, ' W/m²') : '--') +
+                ' | 14d blocks: ' + a.n + ' (' + (a.days || 0) + ' days)' + daText;
+
+              var dailyRows = (d.daily14d || []).map(function (r) {
+                return '<tr class="border-t border-gray-100 hover:bg-gray-50 font-mono text-xs">' +
+                  '<td class="px-3 py-2 font-bold text-[#003399]">' + esc(r.date) + '</td>' +
+                  '<td class="px-3 py-2">' + r.n + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmt(r.actual_mean)) + ' / ' + esc(fmt(r.actual_max)) + '</td>' +
+                  '<td class="px-3 py-2 font-bold">' + esc(fmt(r.ml_mae)) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmt(r.nwp_mae)) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmt(r.coverage_pct, '%')) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmt(r.cloud_mean_pct, '%')) + '</td>' +
+                '</tr>';
+              }).join('');
+
+              var sampRows = (d.sampleLatestDay || []).map(function (r) {
+                var err = r.p50_ghi - r.actual_ghi;
+                return '<tr class="border-t border-gray-100 hover:bg-gray-50 font-mono text-xs">' +
+                  '<td class="px-3 py-2 text-[#003399]">' + esc((r.ts || '').slice(11, 16)) + 'Z</td>' +
+                  '<td class="px-3 py-2 font-bold">' + esc(fmt(r.actual_ghi)) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmt(r.nwp_ghi)) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmt(r.p10_ghi)) + '–' + esc(fmt(r.p90_ghi)) + '</td>' +
+                  '<td class="px-3 py-2 font-bold">' + esc(fmt(r.p50_ghi)) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(fmtBias(err)) + '</td>' +
+                  '<td class="px-3 py-2">' + esc(String(r.cloud_pct)) + '%</td>' +
+                '</tr>';
+              }).join('');
+
+              sRoot.innerHTML =
+                '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">' +
+                  sCard('14d Solar ML P50 MAE', fmt(ml.mae, ' W/m²'), 'RMSE ' + fmt(ml.rmse) + ' · Bias ' + fmtBias(ml.bias) + ' · r=' + (ml.corr_r != null ? ml.corr_r.toFixed(3) : '--')) +
+                  sCard('14d Raw Open-Meteo MAE', fmt(nwp.mae, ' W/m²'), 'RMSE ' + fmt(nwp.rmse) + ' · Bias ' + fmtBias(nwp.bias) + ' · ML Δ ' + (a.mae_reduction_vs_nwp_pct != null ? (a.mae_reduction_vs_nwp_pct > 0 ? '-' : '+') + Math.abs(a.mae_reduction_vs_nwp_pct).toFixed(1) + '%' : '--')) +
+                  sCard('Normalized Error (14d)', fmt(ml.nmae_pct, '% nMAE'), '100-nMAE ' + fmt(100 - ml.nmae_pct, '%') + ' · MAE/mean ' + fmt(ml.mae_over_mean_pct, '%')) +
+                  sCard('P10–P90 Coverage (80% tgt)', fmt(ml.coverage_p10_p90_pct, '%'), 'Avg width ' + fmt(ml.mean_band_width_wm2, ' W/m²') + ' · ≤100 W/m²: ' + fmt(ml.hit_100_pct, '%')) +
+                '</div>' +
+                '<div class="text-[11px] text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">' +
+                  '<strong>Input mode note:</strong> <code>14d</code> metrics use Open-Meteo latest <code>minutely_15</code> analysis inputs (not archived ahead of time). True zero-hindsight <code>6–36h</code> day-ahead archived forecasts accumulate daily in private R2 and populate above automatically.' +
+                '</div>' +
+                '<div class="rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden">' +
+                  '<div class="px-4 py-3 bg-gray-50 border-b border-gray-200 font-bold text-sm text-[#1f1f1f]">Daily 15-Min Daytime Breakdown (W/m&sup2;)</div>' +
+                  '<div class="overflow-x-auto"><table class="w-full text-left border-collapse">' +
+                    '<thead><tr class="bg-gray-50/70 text-[11px] uppercase tracking-wider text-gray-600"><th class="px-3 py-2">Date (UTC)</th><th class="px-3 py-2">n</th><th class="px-3 py-2">Actual Mean/Max</th><th class="px-3 py-2">ML MAE</th><th class="px-3 py-2">OM MAE</th><th class="px-3 py-2">P10–P90 Cov</th><th class="px-3 py-2">Cloud Mean</th></tr></thead>' +
+                    '<tbody>' + dailyRows + '</tbody>' +
+                  '</table></div>' +
+                '</div>' +
+                (sampRows ? '<div class="rounded-2xl bg-white border border-gray-200 shadow-sm overflow-hidden">' +
+                  '<div class="px-4 py-3 bg-gray-50 border-b border-gray-200 font-bold text-sm text-[#1f1f1f]">Latest Day Sample 15-Min Blocks (UTC, W/m&sup2;)</div>' +
+                  '<div class="overflow-x-auto"><table class="w-full text-left border-collapse">' +
+                    '<thead><tr class="bg-gray-50/70 text-[11px] uppercase tracking-wider text-gray-600"><th class="px-3 py-2">Time</th><th class="px-3 py-2">CMP22</th><th class="px-3 py-2">Open-Meteo</th><th class="px-3 py-2">P10–P90</th><th class="px-3 py-2">ML P50</th><th class="px-3 py-2">ML Err</th><th class="px-3 py-2">Cloud</th></tr></thead>' +
+                    '<tbody>' + sampRows + '</tbody>' +
+                  '</table></div>' +
+                '</div>' : '');
+            })
+            .catch(function (err) {
+              sStatus.textContent = 'Live 15-min solar pyranometer benchmark is awaiting its first scored run (' + (err && err.message ? err.message : 'unavailable') + ').';
+              sRoot.innerHTML = '<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">No synthetic fallback numbers are displayed. Scores populate automatically once <code>score_solar_bms.py</code> writes <code>verification/solar_bms.json</code> to R2.</div>';
             });
         })();
         </script>
