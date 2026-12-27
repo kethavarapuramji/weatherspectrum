@@ -889,17 +889,19 @@ def build_airport_archive(
         j = min(range(len(lons)), key=lambda k: abs(lons[k] - lon))
         si = min(range(len(spread_lats)), key=lambda k: abs(spread_lats[k] - lat)) if spread_lats else None
         sj = min(range(len(spread_lons)), key=lambda k: abs(spread_lons[k] - lon)) if spread_lons else None
-        day0_key = cycle_str[:4] + "-" + cycle_str[4:6] + "-" + cycle_str[6:8]
-        day0_spread = None
-        if spread_buckets and si is not None and sj is not None and day0_key in spread_buckets:
-            s_steps = spread_buckets[day0_key]
-            day0_spread = {
-                "date": day0_key,
-                "t_spr": _agg(s_steps, 0, si, sj, max, 1.0, 2),
-                "w_spr": _agg(s_steps, 1, si, sj, max, 1.0, 2),
-                "dswrf_spr": _agg(s_steps, 2, si, sj, max, 1.0, 1),
-                "prmsl_spr": _agg(s_steps, 3, si, sj, max, 0.01, 2),
-            }
+        spread_by_date = {}
+        if spread_buckets and si is not None and sj is not None:
+            for d_off in (0, 1, 2):
+                dk = (datetime.date(int(cycle_str[:4]), int(cycle_str[4:6]), int(cycle_str[6:8])) + datetime.timedelta(days=d_off)).isoformat()
+                if dk in spread_buckets:
+                    s_steps = spread_buckets[dk]
+                    spread_by_date[dk] = {
+                        "date": dk,
+                        "t_spr": _agg(s_steps, 0, si, sj, max, 1.0, 2),
+                        "w_spr": _agg(s_steps, 1, si, sj, max, 1.0, 2),
+                        "dswrf_spr": _agg(s_steps, 2, si, sj, max, 1.0, 1),
+                        "prmsl_spr": _agg(s_steps, 3, si, sj, max, 0.01, 2),
+                    }
         stations.append({
             "icaoId": ap["icaoId"],
             "lat": round(lat, 4),
@@ -909,7 +911,7 @@ def build_airport_archive(
             "live": _format_live(step0, i, j),
             "hourly_24h": _format_hourly(hourly_steps, i, j),
             "daily_16d": _format_daily(daily_buckets, spread_buckets, i, j, si, sj),
-            **({"day0_spread": day0_spread} if day0_spread else {}),
+            **({"spread_by_date": spread_by_date} if spread_by_date else {}),
         })
     return {
         "source": "NOAA-GFS-0.25",
@@ -1377,6 +1379,7 @@ def main():
         CacheControl="public, max-age=300, s-maxage=1800",
     )
 
+    print(f"Final source stats: {SRC_COUNTS}")
     print(f"Uploaded radar.png + {len(tiles)} tiles + india-summary.json ({len(summary_bytes)} B, {len(top_cities)} cities) + manifest.json to R2 bucket '{bucket}'")
 
 

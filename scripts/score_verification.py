@@ -189,6 +189,10 @@ def _record_pair(model_acc, station_acc, date_acc, bucket: str | None, valid_dat
             continue
         fv_f = float(fv)
         ov_f = float(ov)
+        if var == "vis_km":
+            # Align GFS clear-air ceiling (24.13 km) with standard ICAO METAR 10 km cap.
+            fv_f = min(fv_f, 10.0)
+            ov_f = min(ov_f, 10.0)
         if bucket:
             _push(model_acc[bucket][var], fv_f, ov_f)
         if in_0_24:
@@ -376,7 +380,7 @@ def main():
             "w": "km/h (METAR wspd kt × 1.852)",
             "gust": "km/h (METAR wgst kt × 1.852)",
             "prmsl": f"hPa (METAR slp or altim QNH; stations elev ≤ {int(MAX_PRESSURE_ELEV_M)} m only)",
-            "vis_km": "km (numeric METAR visib mi × 1.60934; '10+' right-censored excluded)",
+            "vis_km": "km (numeric METAR visib mi × 1.60934; both forecast & obs capped at 10.0 km; '10+' excluded)",
         },
         "biasDefinition": "forecast - observed (+ over-forecast, - under-forecast)",
         "attribution": "NOAA GFS/AviationWeather (US Public Domain, 17 USC 105) · Copyright © 2026 ECMWF (IFS 0.25°, CC BY 4.0)",

@@ -776,7 +776,7 @@ const pages: EeatPageConfig[] = [
             <li><strong>Wind &amp; Gust:</strong> AviationWeather METAR <code>wspd</code>/<code>wgst</code> converted from knots to km/h (<code>&times; 1.852</code>).</li>
             <li><strong>Relative Humidity:</strong> Derived from METAR temperature and dewpoint via Magnus-Tetens saturation vapor pressure formula.</li>
             <li><strong>Pressure:</strong> Compared against METAR <code>slp</code> (or QNH <code>altim</code> when SLP absent) for stations with elevation <code>&le; 300 m</code> only, excluding high-altitude terrain reduction artifacts.</li>
-            <li><strong>Visibility:</strong> Numeric METAR <code>visib</code> converted from statute miles to km (<code>&times; 1.60934</code>). Right-censored <code>"10+"</code> reports are excluded from numeric error calculations.</li>
+            <li><strong>Visibility:</strong> Numeric METAR <code>visib</code> converted from statute miles to km (<code>&times; 1.60934</code>), with both forecast and observed values capped at <code>10.0 km</code> to avoid GFS clear-air ceiling (<code>24.13 km</code>) bias. Right-censored <code>"10+"</code> reports are excluded.</li>
             <li><strong>Sample-Size Caveat:</strong> Daily scoring runs automatically on a rolling 90-day window. Early archives have small <code>n</code>; treat metrics as statistically indicative only after 7&ndash;30+ days of paired cycles accumulate.</li>
           </ul>
           <p class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
@@ -973,7 +973,7 @@ const pages: EeatPageConfig[] = [
                 </tr>
               </thead>
               <tbody class="text-gray-800">
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">dataset</td><td class="px-3 py-2 font-mono">both</td><td class="px-3 py-2"><code>both</code>, <code>gfs</code>, or <code>ecmwf</code></td></tr>
+                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">dataset</td><td class="px-3 py-2 font-mono">both</td><td class="px-3 py-2"><code>both</code> (GFS+ECMWF), <code>gfs</code>, <code>ecmwf</code>, <code>marine</code> (NOAA WW3 11 Indian ports), or <code>all</code></td></tr>
                 <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">interval</td><td class="px-3 py-2 font-mono">raw</td><td class="px-3 py-2"><code>raw</code> (native steps) or <code>15m</code> (96 CERC DSM IST blocks over 24h with <code>istBlock</code> 1–96, <code>w80</code>/<code>w100</code>, <code>dswrf</code>, and Gaussian ±1.28155σ P10/P50/P90 bands when matching-date GEFS spread exists)</td></tr>
                 <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">icao</td><td class="px-3 py-2 font-mono">all</td><td class="px-3 py-2">Filter to one Indian ICAO station (e.g. <code>VOMM</code>, <code>VIDP</code>)</td></tr>
                 <tr><td class="px-3 py-2 font-mono font-bold text-[#003399]">lat &amp; lon</td><td class="px-3 py-2 font-mono">none</td><td class="px-3 py-2">Return the nearest active Indian airport + distance in km (used when <code>icao</code> is omitted)</td></tr>

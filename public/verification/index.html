@@ -164,7 +164,7 @@
             <li><strong>Wind &amp; Gust:</strong> AviationWeather METAR <code>wspd</code>/<code>wgst</code> converted from knots to km/h (<code>&times; 1.852</code>).</li>
             <li><strong>Relative Humidity:</strong> Derived from METAR temperature and dewpoint via Magnus-Tetens saturation vapor pressure formula.</li>
             <li><strong>Pressure:</strong> Compared against METAR <code>slp</code> (or QNH <code>altim</code> when SLP absent) for stations with elevation <code>&le; 300 m</code> only, excluding high-altitude terrain reduction artifacts.</li>
-            <li><strong>Visibility:</strong> Numeric METAR <code>visib</code> converted from statute miles to km (<code>&times; 1.60934</code>). Right-censored <code>"10+"</code> reports are excluded from numeric error calculations.</li>
+            <li><strong>Visibility:</strong> Numeric METAR <code>visib</code> converted from statute miles to km (<code>&times; 1.60934</code>), with both forecast and observed values capped at <code>10.0 km</code> to avoid GFS clear-air ceiling (<code>24.13 km</code>) bias. Right-censored <code>"10+"</code> reports are excluded.</li>
             <li><strong>Sample-Size Caveat:</strong> Daily scoring runs automatically on a rolling 90-day window. Early archives have small <code>n</code>; treat metrics as statistically indicative only after 7&ndash;30+ days of paired cycles accumulate.</li>
           </ul>
           <p class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">

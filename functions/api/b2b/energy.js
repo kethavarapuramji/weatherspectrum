@@ -80,6 +80,11 @@ function buildGfs15m(payload) {
     pts.sort((x, y) => x.fhr - y.fhr);
     const sprByDate = new Map();
     if (st.day0_spread?.date) sprByDate.set(st.day0_spread.date, st.day0_spread);
+    if (st.spread_by_date && typeof st.spread_by_date === 'object') {
+      for (const [dk, entry] of Object.entries(st.spread_by_date)) {
+        if (entry) sprByDate.set(dk, entry);
+      }
+    }
     for (const d of st.daily_16d || []) {
       if (d?.date) sprByDate.set(d.date, d);
     }
