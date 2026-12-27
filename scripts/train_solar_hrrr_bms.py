@@ -21,6 +21,7 @@ import pandas as pd
 import hrrr_solar_common as hc
 
 BMS_KEY = "ml/solar-bms/bms_2025_2026_15m.csv"
+HRRR_CACHE_CSV_KEY = "ml/solar-bms/hrrr_t12z_2025_2026_15m.csv"
 MODEL_KEY = "ml/solar-bms/model_hrrr_15m.json"
 METRICS_KEY = "ml/solar-bms/metrics_hrrr_15m.json"
 QUANTILES = (0.1, 0.5, 0.9)
@@ -56,31 +57,44 @@ def main():
         days.append(cur)
         cur += dt.timedelta(days=1)
 
-    print(f"Fetching HRRR t12z wrfsubh f01..f14 for {len(days)} days ({start_day}..{end_day})...")
-    t0 = time.time()
-    all_rows = []
-    done = 0
-    empty_days = 0
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(hc.fetch_hrrr_day_t12z, d, range(1, 15), 4): d for d in days}
-        for fut in as_completed(futs):
-            d = futs[fut]
-            done += 1
-            try:
-                rows = fut.result()
-                if rows:
-                    all_rows.extend(rows)
-                else:
-                    empty_days += 1
-            except Exception as exc:
-                empty_days += 1
-                print(f"  WARN {d}: {exc}")
-            if done % 30 == 0 or done == len(days):
-                print(f"  HRRR progress: {done}/{len(days)} days rows={len(all_rows)} empty={empty_days} elapsed={time.time()-t0:.1f}s", flush=True)
+    hrrr = None
+    try:
+        cached = r2.get_object(Bucket=b2b_bucket, Key=HRRR_CACHE_CSV_KEY)["Body"].read()
+        hrrr = pd.read_csv(io.BytesIO(cached), parse_dates=["timestamp"])
+        print(f"Reused cached HRRR CSV {b2b_bucket}/{HRRR_CACHE_CSV_KEY}: {len(hrrr)} rows")
+    except Exception:
+        pass
 
-    hrrr = pd.DataFrame(all_rows)
-    hrrr["timestamp"] = pd.to_datetime(hrrr["ts"], utc=True)
-    hrrr = hrrr.drop(columns=["ts"]).drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
+    if hrrr is None:
+        print(f"Fetching HRRR t12z wrfsubh f01..f14 for {len(days)} days ({start_day}..{end_day})...")
+        t0 = time.time()
+        all_rows = []
+        done = 0
+        empty_days = 0
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            futs = {ex.submit(hc.fetch_hrrr_day_t12z, d, range(1, 15), 4): d for d in days}
+            for fut in as_completed(futs):
+                d = futs[fut]
+                done += 1
+                try:
+                    rows = fut.result()
+                    if rows:
+                        all_rows.extend(rows)
+                    else:
+                        empty_days += 1
+                except Exception as exc:
+                    empty_days += 1
+                    print(f"  WARN {d}: {exc}")
+                if done % 30 == 0 or done == len(days):
+                    print(f"  HRRR progress: {done}/{len(days)} days rows={len(all_rows)} empty={empty_days} elapsed={time.time()-t0:.1f}s", flush=True)
+
+        hrrr = pd.DataFrame(all_rows)
+        hrrr["timestamp"] = pd.to_datetime(hrrr["ts"], utc=True)
+        hrrr = hrrr.drop(columns=["ts"]).drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
+        csv_buf = hrrr.to_csv(index=False).encode("utf-8")
+        r2.put_object(Bucket=b2b_bucket, Key=HRRR_CACHE_CSV_KEY, Body=csv_buf, ContentType="text/csv")
+        print(f"Cached HRRR CSV -> {b2b_bucket}/{HRRR_CACHE_CSV_KEY} ({len(csv_buf)} B)")
+
     joined = hrrr.merge(bms[["timestamp", "actual_ghi", "sr20_ghi"]], on="timestamp", how="inner").dropna(subset=["actual_ghi", "nwp_ghi"])
     print(f"Joined 15-min rows: {len(joined)} ({joined['timestamp'].min()} to {joined['timestamp'].max()})")
 
@@ -96,11 +110,15 @@ def main():
     cs_tr = tr["clearsky_ghi"].to_numpy(dtype=float)
     y_res = np.clip(tr["actual_ghi"].to_numpy(dtype=float) / cs_tr, 0.0, 1.2) - (tr["nwp_ghi"].to_numpy(dtype=float) / cs_tr)
 
-    # Seasonal split-conformal calibration (every 5th day across train year).
-    day_idx = (tr["timestamp"].dt.floor("D").astype("int64") // 86_400_000_000_000).to_numpy()
+    # Unit-safe seasonal split-conformal calibration (every 5th day across train year).
+    d_floor = tr["timestamp"].dt.floor("D")
+    day_idx = (d_floor - d_floor.min()).dt.days.to_numpy()
     cal_mask = (day_idx % 5) == 0
+    if cal_mask.sum() < 20 or (~cal_mask).sum() < 20:
+        cal_mask = np.arange(len(tr)) >= int(len(tr) * 0.8)
     X_fit, y_fit = X_tr[~cal_mask], y_res[~cal_mask]
     X_cal, y_cal = X_tr[cal_mask], y_res[cal_mask]
+    print(f"Fit rows: {len(X_fit)} | CQR calibration rows: {len(X_cal)}")
 
     boosters = {}
     for q in QUANTILES:
