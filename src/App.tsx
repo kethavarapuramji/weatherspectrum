@@ -533,6 +533,18 @@ export default function App() {
                 Privacy Policy
               </a>
               <a
+                href="/verification/"
+                className="hover:text-[#1B4DE4] cursor-pointer min-h-[44px] inline-flex items-center px-2 py-1"
+              >
+                Verification
+              </a>
+              <a
+                href="/b2b-api/"
+                className="hover:text-[#1B4DE4] cursor-pointer min-h-[44px] inline-flex items-center px-2 py-1"
+              >
+                B2B API
+              </a>
+              <a
                 href="/terms/"
                 onClick={(e) => { e.preventDefault(); setComplianceTab('terms'); }}
                 className="hover:text-[#1B4DE4] cursor-pointer min-h-[44px] inline-flex items-center px-2 py-1"

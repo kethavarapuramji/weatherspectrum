@@ -74,8 +74,8 @@ export function degreesToCardinal(deg?: number): string {
 }
 
 // Computes relative humidity (%) using the Magnus-Tetens formula from Temperature & Dewpoint
-export function calculateRelativeHumidity(tC: number, dpC: number): number {
-  if (isNaN(tC) || isNaN(dpC)) return 65;
+export function calculateRelativeHumidity(tC?: number, dpC?: number): number | undefined {
+  if (typeof tC !== 'number' || typeof dpC !== 'number' || !Number.isFinite(tC) || !Number.isFinite(dpC)) return undefined;
   const a = 17.625;
   const b = 243.04;
   const alphaT = (a * tC) / (b + tC);
@@ -143,15 +143,15 @@ interface RawMetarItem {
 // Transforms raw API response into clean typed MetarReport
 function parseMetarRecord(raw: RawMetarItem): MetarReport {
   const meta = ICAO_MAP.get(raw.icaoId);
-  const temp = raw.temp ?? 28;
-  const dewp = raw.dewp ?? 18;
-  const wspd = raw.wspd ?? 5;
-  const wspdKmh = Math.round(wspd * 1.852);
-  const wdir = raw.wdir ?? 0;
-  const altimHpa = Math.round(raw.altim ?? 1013);
+  const temp = typeof raw.temp === 'number' && Number.isFinite(raw.temp) ? raw.temp : undefined;
+  const dewp = typeof raw.dewp === 'number' && Number.isFinite(raw.dewp) ? raw.dewp : undefined;
+  const wspd = typeof raw.wspd === 'number' && Number.isFinite(raw.wspd) ? raw.wspd : undefined;
+  const wspdKmh = wspd !== undefined ? Math.round(wspd * 1.852) : undefined;
+  const wdir = typeof raw.wdir === 'number' && Number.isFinite(raw.wdir) ? raw.wdir : undefined;
+  const altimHpa = typeof raw.altim === 'number' && Number.isFinite(raw.altim) ? Math.round(raw.altim) : undefined;
   const visibRaw = raw.visib;
-  const visibMiles = typeof visibRaw === 'number' ? visibRaw : parseFloat(String(visibRaw ?? '3.0')) || 3.0;
-  const visibKm = Number((visibMiles * 1.60934).toFixed(1));
+  const visibParsed = typeof visibRaw === 'number' ? visibRaw : parseFloat(String(visibRaw ?? ''));
+  const visibKm = Number.isFinite(visibParsed) ? Number((visibParsed * 1.60934).toFixed(1)) : undefined;
 
   const obsTime = raw.obsTime ? raw.obsTime * 1000 : Date.now();
   const obsTimeIST = new Date(obsTime).toLocaleTimeString('en-IN', {
@@ -168,8 +168,8 @@ function parseMetarRecord(raw: RawMetarItem): MetarReport {
     state: meta?.state || 'India',
     lat: raw.lat ?? meta?.lat ?? 20.59,
     lon: raw.lon ?? meta?.lon ?? 78.96,
-    temp: Math.round(temp),
-    dewp: Math.round(dewp),
+    temp: temp !== undefined ? Math.round(temp) : undefined,
+    dewp: dewp !== undefined ? Math.round(dewp) : undefined,
     relativeHumidity: calculateRelativeHumidity(temp, dewp),
     wspdKnots: wspd,
     wspdKmh,

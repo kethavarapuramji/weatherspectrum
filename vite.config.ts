@@ -13,6 +13,8 @@ const LOCAL_CF_ENDPOINTS: Record<string, string> = {
   '/api/cyclones': 'cyclones.js',
   '/api/aqi': 'aqi.js',
   '/api/radar': 'radar.js',
+  '/api/metar': 'metar.js',
+  '/api/verification': 'verification.js',
 };
 
 function attachLocalApiMiddlewares(server: any) {
@@ -44,6 +46,8 @@ function attachLocalApiMiddlewares(server: any) {
       '/delhi-fog',
       '/waterlogging-risk',
       '/radar-status',
+      '/verification',
+      '/b2b-api',
     ];
     if (staticPrefixes.some((p) => cleanPath === p || cleanPath.startsWith(`${p}/`))) {
       const rel = cleanPath.replace(/^\/+/, '');

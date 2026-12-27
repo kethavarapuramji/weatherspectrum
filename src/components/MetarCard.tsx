@@ -220,7 +220,7 @@ export const MetarCard: React.FC<MetarCardProps> = ({
           <div className="text-[11px] text-[#5f6368] mt-0.5 flex items-center gap-1">
             <Compass className="w-3 h-3" />
             <span>
-              {metar?.wdirCardinal || 'VRB'} ({metar?.wdirDegrees ?? 0}°) · {metar?.wspdKnots ?? 0} kt
+              {metar?.wdirCardinal || 'VRB'} ({metar?.wdirDegrees !== undefined ? `${metar.wdirDegrees}°` : '--'}) · {metar?.wspdKnots !== undefined ? `${metar.wspdKnots} kt` : '--'}
             </span>
           </div>
         </div>

@@ -41,10 +41,27 @@ GEFS_SPR_PAIRS = {
     ("TMP", "2 m above ground"), ("UGRD", "10 m above ground"), ("VGRD", "10 m above ground"),
     ("DSWRF", "surface"), ("PRMSL", "mean sea level"),
 }
+WW3_PAIRS = {
+    ("HTSGW", "surface"), ("PERPW", "surface"), ("DIRPW", "surface"), ("WIND", "surface"),
+}
+WW3_STEPS = [0, 6, 12, 24, 48, 72]
+INDIAN_PORTS = [
+    {"id": "chennai", "name": "Chennai Port", "coast": "East Coast", "lat": 13.08, "lon": 80.30},
+    {"id": "ennore", "name": "Kamarajar Port (Ennore)", "coast": "East Coast", "lat": 13.26, "lon": 80.34},
+    {"id": "visakhapatnam", "name": "Visakhapatnam Port", "coast": "East Coast", "lat": 17.69, "lon": 83.29},
+    {"id": "paradip", "name": "Paradip Port", "coast": "East Coast", "lat": 20.26, "lon": 86.67},
+    {"id": "haldia", "name": "Haldia Dock Complex", "coast": "East Coast", "lat": 22.02, "lon": 88.06},
+    {"id": "tuticorin", "name": "V.O. Chidambaranar Port (Tuticorin)", "coast": "East Coast", "lat": 8.75, "lon": 78.20},
+    {"id": "kochi", "name": "Cochin Port", "coast": "West Coast", "lat": 9.96, "lon": 76.26},
+    {"id": "mangalore", "name": "New Mangalore Port", "coast": "West Coast", "lat": 12.93, "lon": 74.81},
+    {"id": "mormugao", "name": "Mormugao Port", "coast": "West Coast", "lat": 15.41, "lon": 73.80},
+    {"id": "jnpt", "name": "JNPT / Mumbai Port", "coast": "West Coast", "lat": 18.95, "lon": 72.95},
+    {"id": "kandla", "name": "Deendayal Port (Kandla)", "coast": "West Coast", "lat": 23.00, "lon": 70.22},
+]
 
 _TLS = threading.local()
 _SRC_LOCK = threading.Lock()
-SRC_COUNTS = {"gfs_s3": 0, "gfs_nomads": 0, "gefs_s3": 0, "gefs_nomads": 0, "gespr_s3": 0, "gespr_nomads": 0, "ecmwf": 0}
+SRC_COUNTS = {"gfs_s3": 0, "gfs_nomads": 0, "gefs_s3": 0, "gefs_nomads": 0, "gespr_s3": 0, "gespr_nomads": 0, "ecmwf": 0, "ww3": 0}
 
 
 def _get_session() -> requests.Session:
@@ -376,6 +393,88 @@ def fetch_ecmwf_step(date_str: str, cycle: str, fhr: int) -> str | None:
     if path:
         _inc_src("ecmwf")
     return path
+
+
+def fetch_ww3_step(date_str: str, cycle: str, fhr: int) -> str | None:
+    base_url = f"{S3_GFS}/gfs.{date_str}/{cycle}/wave/gridded/gfswave.t{cycle}z.global.0p25.f{fhr:03d}.grib2"
+    idx_r = _get_with_retry(f"{base_url}.idx", timeout=20, retries=2)
+    if idx_r is None or idx_r.status_code != 200:
+        return None
+    ranges = _parse_noaa_idx(idx_r.text, WW3_PAIRS)
+    path = _fetch_byte_ranges(base_url, ranges, timeout=60, retries=2)
+    if path:
+        _inc_src("ww3")
+    return path
+
+
+def extract_ww3_arrays(grib_path: str):
+    ds_ref = _crop_india(xr.open_dataset(grib_path, engine="cfgrib", backend_kwargs={"filter_by_keys": {"shortName": "swh"}, "indexpath": ""}))
+    lats = [round(float(x), 2) for x in ds_ref.latitude.values]
+    lons = [round(float(x), 2) for x in ds_ref.longitude.values]
+    htsgw = np.asarray(ds_ref[next(iter(ds_ref.data_vars))].values, dtype=float)
+    ds_ref.close()
+    perpw = _open_var_opt(grib_path, [{"shortName": "perpw"}, {"shortName": "mwp"}])
+    dirpw = _open_var_opt(grib_path, [{"shortName": "dirpw"}, {"shortName": "mwd"}])
+    ws = _open_var_opt(grib_path, [{"shortName": "ws"}])
+    ws_kmh = ws * 3.6 if ws is not None else None
+    return lats, lons, htsgw, perpw, dirpw, ws_kmh
+
+
+def _nearest_ocean_idx(arr, i0: int, j0: int, max_r: int = 3) -> tuple[int, int]:
+    if arr is not None and np.isfinite(arr[i0, j0]):
+        return i0, j0
+    nrows, ncols = arr.shape
+    best = None
+    best_d2 = max_r * max_r + 1
+    for di in range(-max_r, max_r + 1):
+        for dj in range(-max_r, max_r + 1):
+            ni, nj = i0 + di, j0 + dj
+            if 0 <= ni < nrows and 0 <= nj < ncols and np.isfinite(arr[ni, nj]):
+                d2 = di * di + dj * dj
+                if d2 < best_d2:
+                    best_d2 = d2
+                    best = (ni, nj)
+    return best if best is not None else (i0, j0)
+
+
+def build_marine_ports(lats, lons, ww3_steps: dict, cycle_str: str, updated_at: str) -> dict | None:
+    if not ww3_steps:
+        return None
+    fhrs = sorted(ww3_steps.keys())
+    ref_arr = ww3_steps[fhrs[0]][0]
+    ports = []
+    for p in INDIAN_PORTS:
+        i0 = min(range(len(lats)), key=lambda k: abs(lats[k] - p["lat"]))
+        j0 = min(range(len(lons)), key=lambda k: abs(lons[k] - p["lon"]))
+        i, j = _nearest_ocean_idx(ref_arr, i0, j0)
+        series = [
+            {
+                "fhr": h,
+                "swh_m": _val(ww3_steps[h][0], i, j, 1.0, 2),
+                "period_s": _val(ww3_steps[h][1], i, j, 1.0, 1),
+                "dir_deg": _val(ww3_steps[h][2], i, j, 1.0, 0),
+                "wind_kmh": _val(ww3_steps[h][3], i, j, 1.0, 1),
+            }
+            for h in fhrs
+        ]
+        ports.append({
+            "id": p["id"],
+            "name": p["name"],
+            "coast": p["coast"],
+            "lat": p["lat"],
+            "lon": p["lon"],
+            "gridLat": lats[i],
+            "gridLon": lons[j],
+            "steps": series,
+        })
+    return {
+        "source": "NOAA-GFS-Wave-WW3-0.25",
+        "license": "US Government Public Domain (17 USC 105)",
+        "cycle": cycle_str,
+        "updatedAt": updated_at,
+        "count": len(ports),
+        "ports": ports,
+    }
 
 
 def _open_var(grib_path: str, var_name: str, filter_candidates: list[dict], fallback):
@@ -790,6 +889,17 @@ def build_airport_archive(
         j = min(range(len(lons)), key=lambda k: abs(lons[k] - lon))
         si = min(range(len(spread_lats)), key=lambda k: abs(spread_lats[k] - lat)) if spread_lats else None
         sj = min(range(len(spread_lons)), key=lambda k: abs(spread_lons[k] - lon)) if spread_lons else None
+        day0_key = cycle_str[:4] + "-" + cycle_str[4:6] + "-" + cycle_str[6:8]
+        day0_spread = None
+        if spread_buckets and si is not None and sj is not None and day0_key in spread_buckets:
+            s_steps = spread_buckets[day0_key]
+            day0_spread = {
+                "date": day0_key,
+                "t_spr": _agg(s_steps, 0, si, sj, max, 1.0, 2),
+                "w_spr": _agg(s_steps, 1, si, sj, max, 1.0, 2),
+                "dswrf_spr": _agg(s_steps, 2, si, sj, max, 1.0, 1),
+                "prmsl_spr": _agg(s_steps, 3, si, sj, max, 0.01, 2),
+            }
         stations.append({
             "icaoId": ap["icaoId"],
             "lat": round(lat, 4),
@@ -799,6 +909,7 @@ def build_airport_archive(
             "live": _format_live(step0, i, j),
             "hourly_24h": _format_hourly(hourly_steps, i, j),
             "daily_16d": _format_daily(daily_buckets, spread_buckets, i, j, si, sj),
+            **({"day0_spread": day0_spread} if day0_spread else {}),
         })
     return {
         "source": "NOAA-GFS-0.25",
@@ -1188,11 +1299,54 @@ def main():
     except Exception as exc:
         print(f"Warning: ECMWF Open Data failed (non-fatal): {exc}")
 
+    # 8. Non-fatal NOAA WW3 / GFS-Wave 0.25 deg marine wave forecast for Indian ports -> private B2B bucket
+    marine_cycle_str = None
+    try:
+        ww3_steps = {}
+        ww3_lats = ww3_lons = None
+        for fhr, parsed in _download_and_parse(
+            WW3_STEPS,
+            lambda h: fetch_ww3_step(date_str, cycle, h),
+            extract_ww3_arrays,
+            batch_size=6,
+        ):
+            if parsed is None:
+                continue
+            wla, wlo, *wrest = parsed
+            if ww3_lats is None:
+                ww3_lats, ww3_lons = wla, wlo
+            ww3_steps[fhr] = tuple(wrest)
+        marine_payload = build_marine_ports(ww3_lats, ww3_lons, ww3_steps, f"{date_str}_{cycle}Z", updated_at) if ww3_lats else None
+        if marine_payload:
+            marine_cycle_str = f"{date_str}_{cycle}Z"
+            m_bytes = json.dumps(marine_payload, separators=(",", ":")).encode("utf-8")
+            r2.put_object(
+                Bucket=b2b_bucket,
+                Key="marine/v1/ports.json",
+                Body=m_bytes,
+                ContentType="application/json",
+                CacheControl="private, max-age=300",
+            )
+            m_arch_key = f"archive/marine/{cycle_dt:%Y/%m/%d}/{marine_cycle_str}_ports.json"
+            r2.put_object(
+                Bucket=b2b_bucket,
+                Key=m_arch_key,
+                Body=m_bytes,
+                ContentType="application/json",
+                CacheControl="public, max-age=86400, immutable",
+            )
+            print(f"Uploaded WW3 marine {marine_cycle_str}: {len(ww3_steps)} steps, {marine_payload['count']} ports ({len(m_bytes)} B) -> {b2b_bucket}: marine/v1/ports.json + {m_arch_key}")
+        else:
+            print("Warning: WW3 marine payload empty; skipped")
+    except Exception as exc:
+        print(f"Warning: WW3 marine ingest failed (non-fatal): {exc}")
+
     manifest = {
         "source": "NOAA-GFS-0.25",
         "cycle": f"{date_str}_{cycle}Z",
         "gefsSpreadCycle": gefs_spread_cycle,
         "ecmwfCycle": ecmwf_cycle_str,
+        "ww3MarineCycle": marine_cycle_str,
         "bounds": {"south": LAT_MIN, "north": LAT_MAX, "west": LON_MIN, "east": LON_MAX},
         "rows": len(lats),
         "cols": len(lons),

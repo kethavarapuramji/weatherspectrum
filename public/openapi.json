@@ -133,8 +133,8 @@
             "name": "dataset",
             "in": "query",
             "required": false,
-            "schema": { "type": "string", "enum": ["both", "gfs", "ecmwf"], "default": "both" },
-            "description": "Select NOAA GFS/GEFS, ECMWF IFS 0.25°, or both."
+            "schema": { "type": "string", "enum": ["both", "gfs", "ecmwf", "marine", "all"], "default": "both" },
+            "description": "Select NOAA GFS/GEFS, ECMWF IFS 0.25°, NOAA WW3/GFS-Wave Indian ports marine (`marine`), `both` (GFS+ECMWF), or `all`."
           },
           {
             "name": "interval",

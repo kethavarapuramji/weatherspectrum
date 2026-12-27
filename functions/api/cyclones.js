@@ -9,6 +9,26 @@
 const NHC_URL = 'https://www.nhc.noaa.gov/CurrentStorms.json';
 const EONET_URL =
   'https://eonet.gsfc.nasa.gov/api/v3/events?categories=severeStorms&status=open&limit=25&days=2';
+const JTWC_ABIO_URL = 'https://www.metoc.navy.mil/jtwc/products/abioweb.txt';
+const JTWC_RSS_URL = 'https://www.metoc.navy.mil/jtwc/rss/jtwc.rss';
+
+function parseJtwcAbio(rawText) {
+  const clean = String(rawText || '').replace(/\r/g, '').trim();
+  if (!clean) return null;
+  const subjMatch = clean.match(/SUBJ\/([^\n/]+)/i);
+  const nioBlock = clean.match(/1\.\s*NORTH INDIAN OCEAN AREA[\s\S]*?(?=\n\s*2\.\s*SOUTH INDIAN OCEAN|\n\s*\/\/|$)/i);
+  const summaryText = nioBlock ? nioBlock[0].replace(/\s+/g, ' ').trim() : clean.slice(0, 400);
+  const hasNone = /TROPICAL CYCLONE SUMMARY:\s*NONE\.[\s\S]*?TROPICAL DISTURBANCE SUMMARY:\s*NONE\./i.test(summaryText);
+  return {
+    source: 'Joint Typhoon Warning Center (JTWC)',
+    url: JTWC_ABIO_URL,
+    rssUrl: JTWC_RSS_URL,
+    license: 'US Government Public Domain (17 USC 105)',
+    subject: subjMatch ? subjMatch[1].trim() : 'Significant Tropical Weather Advisory for the Indian Ocean',
+    northIndianOceanSummary: summaryText,
+    hasActiveNotice: !hasNone,
+  };
+}
 
 const BASIN_MAP = {
   bob: { name: 'Bay of Bengal', lonMin: 80, lonMax: 100, latMin: 5, latMax: 25 },
@@ -182,13 +202,35 @@ export async function onRequest() {
     console.warn('EONET feed notice:', err.message);
   }
 
+  // 3. Ingest JTWC Indian Ocean Significant Tropical Weather Advisory (ABIO)
+  let jtwcIndianOcean = null;
+  try {
+    const jtwcRes = await fetch(JTWC_ABIO_URL, {
+      headers: { 'User-Agent': 'WeatherSpectrum/2.0 LiveSynopticEngine' },
+      signal: AbortSignal.timeout(5000),
+      cf: { cacheTtl: 600, cacheEverything: true }
+    });
+    if (jtwcRes.ok) {
+      jtwcIndianOcean = parseJtwcAbio(await jtwcRes.text());
+    }
+  } catch (err) {
+    console.warn('JTWC ABIO feed notice:', err.message);
+  }
+
   return new Response(JSON.stringify({
     cyclones,
     count: cyclones.length,
+    jtwcIndianOcean,
     status: cyclones.length === 0
       ? 'No active tropical cyclones reported by NOAA NHC or NASA EONET v3 in the past 24 hours. For North Indian Ocean (Bay of Bengal / Arabian Sea) official bulletins, cross-check IMD RSMC New Delhi (mausam.imd.gov.in).'
       : `${cyclones.length} active tropical cyclone system(s) reported by upstream public-domain feeds within the past 24 hours.`,
     sources: [
+      {
+        name: 'Joint Typhoon Warning Center (JTWC ABIO)',
+        coverage: 'North & South Indian Ocean tropical weather advisories (text)',
+        license: 'US Government Public Domain (17 USC 105)',
+        url: JTWC_ABIO_URL
+      },
       {
         name: 'NOAA NHC CurrentStorms',
         coverage: 'North Atlantic & Eastern/Central Pacific only',

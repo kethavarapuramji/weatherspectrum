@@ -79,6 +79,7 @@ function buildGfs15m(payload) {
     }
     pts.sort((x, y) => x.fhr - y.fhr);
     const sprByDate = new Map();
+    if (st.day0_spread?.date) sprByDate.set(st.day0_spread.date, st.day0_spread);
     for (const d of st.daily_16d || []) {
       if (d?.date) sprByDate.set(d.date, d);
     }
@@ -371,8 +372,8 @@ export async function onRequest(context) {
   };
 
   const dataset = (url.searchParams.get('dataset') || 'both').toLowerCase();
-  if (!['both', 'gfs', 'ecmwf'].includes(dataset)) {
-    return jsonResp({ error: 'Invalid dataset parameter (use both, gfs, or ecmwf).' }, 400, reqId, rateHeaders);
+  if (!['both', 'gfs', 'ecmwf', 'marine', 'all'].includes(dataset)) {
+    return jsonResp({ error: 'Invalid dataset parameter (use both, gfs, ecmwf, marine, or all).' }, 400, reqId, rateHeaders);
   }
   const interval = (url.searchParams.get('interval') || 'raw').toLowerCase();
   if (!['raw', '15m'].includes(interval)) {
@@ -400,7 +401,7 @@ export async function onRequest(context) {
       : {}),
   };
 
-  if (dataset === 'both' || dataset === 'gfs') {
+  if (dataset === 'both' || dataset === 'all' || dataset === 'gfs') {
     const obj = await env.B2B_R2.get('b2b/gfs/latest_airports.json');
     if (obj) {
       const filtered = filterStations(await obj.json(), icao, lat, lon);
@@ -409,7 +410,7 @@ export async function onRequest(context) {
       responseData.gfs = null;
     }
   }
-  if (dataset === 'both' || dataset === 'ecmwf') {
+  if (dataset === 'both' || dataset === 'all' || dataset === 'ecmwf') {
     const obj = await env.B2B_R2.get('ecmwf/v1/airports.json');
     if (obj) {
       const filtered = filterStations(await obj.json(), icao, lat, lon);
@@ -418,11 +419,17 @@ export async function onRequest(context) {
       responseData.ecmwf = null;
     }
   }
+  if (dataset === 'marine' || dataset === 'all') {
+    const obj = await env.B2B_R2.get('marine/v1/ports.json');
+    responseData.marine = obj ? await obj.json() : null;
+  }
 
   if (
     (dataset === 'gfs' && !responseData.gfs) ||
     (dataset === 'ecmwf' && !responseData.ecmwf) ||
-    (dataset === 'both' && !responseData.gfs && !responseData.ecmwf)
+    (dataset === 'marine' && !responseData.marine) ||
+    (dataset === 'both' && !responseData.gfs && !responseData.ecmwf) ||
+    (dataset === 'all' && !responseData.gfs && !responseData.ecmwf && !responseData.marine)
   ) {
     return jsonResp({ error: 'Private B2B data not yet populated in weatherspectrum-b2b.' }, 503, reqId, rateHeaders);
   }
