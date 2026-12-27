@@ -21,8 +21,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Python dependencies
-        run: pip install boto3 numpy pandas requests lightgbm pvlib
+      - name: Install system & Python dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y libeccodes0
+          pip install boto3 numpy pandas requests lightgbm pvlib eccodes
 
       - name: Score GFS and ECMWF forecasts against METAR truth
         env:
