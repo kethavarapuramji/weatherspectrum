@@ -1,0 +1,11 @@
+name = "weatherspectrum-metar-cron"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["7 * * * *"]
+
+[[r2_buckets]]
+binding = "B2B_R2"
+bucket_name = "weatherspectrum-b2b"
