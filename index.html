@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>India Live Weather Map &amp; Forecast | Weather Spectrum</title>
-  <meta name="description" content="Live India rain and wind forecast map, 10-day forecasts across 350+ cities, active storm feed, live Indian airport METARs (VA/VE/VI/VO), and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale." />
+  <meta name="description" content="Live India rain and wind map, 10-day forecasts for 350+ cities, active storm feeds, airport METARs, and NASA GEOS-CF v2 air quality on CPCB NAQI." />
   <meta name="author" content="Seetaramjee Kethavarapu (Founder & Chief Meteorological Systems Architect)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#020712" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://weatherspectrum.in/" />
   <meta property="og:title" content="India Live Weather Map &amp; Forecast | Weather Spectrum" />
-  <meta property="og:description" content="Live India rain and wind forecast map, 10-day forecasts across 350+ cities, active storm feed, live Indian airport METARs (VA/VE/VI/VO), and NASA GEOS-CF v2 air quality scored on India's CPCB NAQI scale." />
+  <meta property="og:description" content="Live India rain and wind map, 10-day forecasts for 350+ cities, active storm feeds, airport METARs, and NASA GEOS-CF v2 air quality on CPCB NAQI." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/" />
   <meta name="twitter:title" content="India Live Weather Map &amp; Forecast | Weather Spectrum" />
-  <meta name="twitter:description" content="Live India rain map, 350+ city forecasts, EUMETSAT IR overlay, live Indian airport METARs (VA/VE/VI/VO), and NASA GEOS-CF v2 air quality (CPCB NAQI scale)." />
+  <meta name="twitter:description" content="Live India rain map, 350+ city forecasts, EUMETSAT IR overlay, airport METARs, and NASA GEOS-CF v2 air quality on India's CPCB NAQI scale." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta name="twitter:image:alt" content="Weather Spectrum live India rain and wind forecast map" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -183,8 +183,8 @@
     "distribution": [
       {
         "@type": "DataDownload",
-        "encodingFormat": "text/html",
-        "contentUrl": "https://weatherspectrum.in/"
+        "encodingFormat": "application/json",
+        "contentUrl": "https://weatherspectrum.in/openapi.json"
       }
     ]
   }
@@ -197,11 +197,11 @@
         "source": "list",
         "urls": [
           "/weather/chennai/",
-          "/radar/chennai/",
-          "/aqi/delhi/",
+          "/weather/delhi/",
           "/weather/vizag/",
           "/weather/bangalore/",
-          "/weather/mumbai/"
+          "/weather/mumbai/",
+          "/radar/"
         ],
         "eagerness": "moderate"
       }

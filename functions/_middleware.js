@@ -787,7 +787,10 @@ export async function onRequest(context) {
   if (isHtml && response.status === 200 && typeof HTMLRewriter !== 'undefined') {
     const fitTitle = (base, brand = ' | Weather Spectrum') => {
       const full = `${base}${brand}`;
-      return full.length <= 60 ? full : `${base.slice(0, 60 - brand.length).trimEnd()}${brand}`;
+      if (full.length <= 60) return full;
+      const maxBase = 60 - brand.length;
+      const trimmed = base.slice(0, maxBase).replace(/\s+\S*$/, '').trimEnd();
+      return `${trimmed || base.slice(0, maxBase).trimEnd()}${brand}`;
     };
     let pageTitle = '';
     let pageDesc = '';
@@ -904,15 +907,15 @@ export async function onRequest(context) {
       const rawSlug = radarCityMatch[1].toLowerCase();
       const citySlug = CITY_ALIASES[rawSlug] || rawSlug;
       const formattedCity = citySlug.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
-      pageTitle = fitTitle(`Live ${formattedCity} Doppler Rain Radar`);
-      pageDesc = `Inspect live high-resolution Doppler rain radar echoes across ${formattedCity}. 20X WebGL GPU acceleration with real-time precipitation loops.`;
+      pageTitle = fitTitle(`Live ${formattedCity} Rain & Wind Map`);
+      pageDesc = `Inspect live NOAA GFS 0.25° rain and wind forecast layers across ${formattedCity}, India on Weather Spectrum.`;
       canonicalUrl = `https://weatherspectrum.in/radar/${citySlug}/`;
     } else if (aqiCityMatch) {
       const rawSlug = aqiCityMatch[1].toLowerCase();
       const citySlug = CITY_ALIASES[rawSlug] || rawSlug;
       const formattedCity = citySlug.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
       pageTitle = fitTitle(`${formattedCity} AQI Today & Live PM2.5`);
-      pageDesc = `Live Central Pollution Control Board (CPCB) air quality index monitoring for ${formattedCity}. Continuous PM2.5, PM10, and health advisory telemetry.`;
+      pageDesc = `Modelled NASA GEOS-CF v2 air quality index (CPCB NAQI scale) and PM2.5/PM10 outlook for ${formattedCity}, India.`;
       canonicalUrl = `https://weatherspectrum.in/aqi/${citySlug}/`;
     }
 

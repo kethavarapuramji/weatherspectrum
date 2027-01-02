@@ -16,6 +16,8 @@ interface EeatPageConfig {
   schemaType?: string;
   categoryBadge?: string;
   publishedDate?: string;
+  datePublishedIso?: string;
+  dateModifiedIso?: string;
   readTime?: string;
   breadcrumbs: { name: string; url: string }[];
   extraGraphNodes?: Record<string, unknown>[];
@@ -256,11 +258,13 @@ const pages: EeatPageConfig[] = [
   // ==========================================
   {
     slug: 'insights/polar-vortex-global-weather',
-    title: 'Polar Wind Vortex & Global Weather Effects | Weather Spectrum',
+    title: 'Polar Vortex & Global Weather Effects | Weather Spectrum',
     description: 'Physics of the Polar Vortex: stratospheric circulation, Sudden Stratospheric Warming (SSW), Rossby waves, and global cold-wave impacts.',
     h1: 'The Polar Wind Vortex: Stratospheric Physics and Global Weather Effects',
     categoryBadge: 'Atmospheric Dynamics & Global Climate',
     publishedDate: '17 December 2026',
+    datePublishedIso: '2026-12-17T00:00:00+05:30',
+    dateModifiedIso: '2026-12-17T00:00:00+05:30',
     readTime: '8 min read',
     breadcrumbs: [
       { name: 'Home', url: `${HOST}/` },
@@ -391,6 +395,8 @@ const pages: EeatPageConfig[] = [
     h1: "Why North India's Air Turns Toxic Every Winter: The Inversion Chamber",
     categoryBadge: 'Atmospheric Physics & Air Quality',
     publishedDate: '18 November 2026',
+    datePublishedIso: '2026-11-18T00:00:00+05:30',
+    dateModifiedIso: '2026-11-18T00:00:00+05:30',
     readTime: '8 min read',
     breadcrumbs: [
       { name: 'Home', url: `${HOST}/` },
@@ -454,7 +460,7 @@ const pages: EeatPageConfig[] = [
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">How to Interpret Diurnal Smog Using GEOS-CF v2 &amp; CPCB NAQI</h2>
         <p>
-          On the <a href="/aqi/delhi/" class="text-[#003399] font-bold hover:underline">Weather Spectrum Delhi Air Quality Tracker</a> (modelled NASA GMAO GEOS-CF v2 0.25° hourly chemistry grid scored on India’s official CPCB NAQI scale), observe the diurnal cycle:
+          On the <a href="/weather/delhi/?tab=aqi" class="text-[#003399] font-bold hover:underline">Weather Spectrum Delhi Air Quality Tracker</a> (modelled NASA GMAO GEOS-CF v2 0.25° hourly chemistry grid scored on India’s official CPCB NAQI scale), observe the diurnal cycle:
         </p>
         <ul class="space-y-2 list-disc list-inside text-sm text-gray-700">
           <li><strong>Peak Danger Hours (5:00 AM – 9:30 AM):</strong> This is when the surface inversion is strongest and the boundary layer is shallowest. Avoid morning jogs or outdoor exercise during this window.</li>
@@ -475,10 +481,12 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'insights/monsoon-rainfall-forecasting',
     title: 'Why Monsoon Rain Is Hard to Forecast | Weather Spectrum',
-    description: 'Why do global numerical models struggle with Indian monsoon rain? A military meteorologist explains mesoscale convective systems, sea breezes, and topography.',
+    description: 'Why global models struggle with Indian monsoon rain: mesoscale convective systems, sea-breeze triggers, and Western Ghats topography explained.',
     h1: 'Why Forecasting Tropical Monsoon Rain is So Difficult',
     categoryBadge: 'Monsoon Meteorology',
     publishedDate: '05 November 2026',
+    datePublishedIso: '2026-11-12T00:00:00+05:30',
+    dateModifiedIso: '2026-11-12T00:00:00+05:30',
     readTime: '6 min read',
     breadcrumbs: [
       { name: 'Home', url: `${HOST}/` },
@@ -550,7 +558,7 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'methodology',
     title: 'Forecasting Methodology & Open NWP | Weather Spectrum',
-    description: 'Accurate production methodology for Weather Spectrum: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and live Indian ICAO METAR stations.',
+    description: 'Production forecasting methodology: NOAA GFS 0.25°, GEFS 0.5°, MET Norway CC BY 4.0, NASA GEOS-CF v2 NAQI, EUMETSAT IR, and Indian ICAO METARs.',
     h1: 'Weather Spectrum Production Forecasting Methodology & Architecture',
     categoryBadge: 'Scientific Architecture & Transparency',
     publishedDate: 'December 2026',
@@ -607,8 +615,8 @@ const pages: EeatPageConfig[] = [
   },
   {
     slug: 'data-sources',
-    title: 'Data Sources & Commercial Licensing Matrix | Weather Spectrum',
-    description: 'Verified production data sources and commercial-use licenses powering Weather Spectrum: NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC, WMO GTS METAR, and NHC/EONET.',
+    title: 'Data Sources & Open Licensing Matrix | Weather Spectrum',
+    description: 'Verified production data sources and open licenses: NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC, METAR, and NHC/EONET.',
     h1: 'Production Data Sources & Commercial Licensing Matrix',
     categoryBadge: 'Provenance & Open Data Compliance',
     publishedDate: 'December 2026',
@@ -1226,12 +1234,16 @@ function buildFullHtml(cfg: EeatPageConfig): string {
   <meta name="twitter:image" content="${HOST}/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Weather Spectrum RSS Feed" href="${HOST}/rss.xml" />
 
   <!-- Performance Single Inter Font Hint -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- JSON-LD Structured Data Graph with Strict E-E-A-T and Standardized NAP -->
   <script type="application/ld+json">
@@ -1244,9 +1256,10 @@ function buildFullHtml(cfg: EeatPageConfig): string {
         "url": "${canonicalUrl}",
         "headline": "${cfg.h1}",
         "description": "${cfg.description}",
+        "image": "${HOST}/og-cover.png",
         "inLanguage": "en-IN",
-        "datePublished": "2026-11-01T00:00:00+05:30",
-        "dateModified": "2026-11-21T10:00:00+05:30",
+        "datePublished": "${cfg.datePublishedIso || '2026-11-01T00:00:00+05:30'}",
+        "dateModified": "${cfg.dateModifiedIso || '2026-11-21T10:00:00+05:30'}",
         "author": {
           "@type": "Person",
           "@id": "${HOST}/about/#founder",

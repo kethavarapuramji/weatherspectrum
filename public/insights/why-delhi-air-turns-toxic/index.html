@@ -29,12 +29,16 @@
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Weather Spectrum RSS Feed" href="https://weatherspectrum.in/rss.xml" />
 
   <!-- Performance Single Inter Font Hint -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- JSON-LD Structured Data Graph with Strict E-E-A-T and Standardized NAP -->
   <script type="application/ld+json">
@@ -47,9 +51,10 @@
         "url": "https://weatherspectrum.in/insights/why-delhi-air-turns-toxic/",
         "headline": "Why North India's Air Turns Toxic Every Winter: The Inversion Chamber",
         "description": "Explore the atmospheric physics behind North India and Delhi winter smog: boundary layer inversions, calm winds, and the Himalayan terrain trap.",
+        "image": "https://weatherspectrum.in/og-cover.png",
         "inLanguage": "en-IN",
-        "datePublished": "2026-11-01T00:00:00+05:30",
-        "dateModified": "2026-11-21T10:00:00+05:30",
+        "datePublished": "2026-11-18T00:00:00+05:30",
+        "dateModified": "2026-11-18T00:00:00+05:30",
         "author": {
           "@type": "Person",
           "@id": "https://weatherspectrum.in/about/#founder",
@@ -206,7 +211,7 @@
 
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-4">How to Interpret Diurnal Smog Using GEOS-CF v2 &amp; CPCB NAQI</h2>
         <p>
-          On the <a href="/aqi/delhi/" class="text-[#003399] font-bold hover:underline">Weather Spectrum Delhi Air Quality Tracker</a> (modelled NASA GMAO GEOS-CF v2 0.25° hourly chemistry grid scored on India’s official CPCB NAQI scale), observe the diurnal cycle:
+          On the <a href="/weather/delhi/?tab=aqi" class="text-[#003399] font-bold hover:underline">Weather Spectrum Delhi Air Quality Tracker</a> (modelled NASA GMAO GEOS-CF v2 0.25° hourly chemistry grid scored on India’s official CPCB NAQI scale), observe the diurnal cycle:
         </p>
         <ul class="space-y-2 list-disc list-inside text-sm text-gray-700">
           <li><strong>Peak Danger Hours (5:00 AM – 9:30 AM):</strong> This is when the surface inversion is strongest and the boundary layer is shallowest. Avoid morning jogs or outdoor exercise during this window.</li>

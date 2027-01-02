@@ -11,23 +11,23 @@ http://weatherspectrum.in/* https://weatherspectrum.in/:splat 301!
 /sitemap-weather.xml /sitemap-weather.xml 200
 /rss.xml /rss.xml 200
 /89f2a71bc9d44e5fa2901c87e45b3a12.txt /89f2a71bc9d44e5fa2901c87e45b3a12.txt 200
-# Legacy Special Tracker 301 Permanent Redirects
-/chennai-weather-radar /radar/chennai/ 301
-/chennai-weather-radar/ /radar/chennai/ 301
-/chennai-weather-radar.html /radar/chennai/ 301
-/vizag-live-rain-radar /radar/vizag/ 301
-/vizag-live-rain-radar/ /radar/vizag/ 301
-/vizag-live-rain-radar.html /radar/vizag/ 301
-/anakapalle-doppler-weather /radar/anakapalle/ 301
-/anakapalle-doppler-weather/ /radar/anakapalle/ 301
-/anakapalle-doppler-weather.html /radar/anakapalle/ 301
+# Legacy Special Tracker 301 Permanent Redirects (direct to final canonical destination, zero chains)
+/chennai-weather-radar /weather/chennai/?tab=radar 301
+/chennai-weather-radar/ /weather/chennai/?tab=radar 301
+/chennai-weather-radar.html /weather/chennai/?tab=radar 301
+/vizag-live-rain-radar /weather/vizag/?tab=radar 301
+/vizag-live-rain-radar/ /weather/vizag/?tab=radar 301
+/vizag-live-rain-radar.html /weather/vizag/?tab=radar 301
+/anakapalle-doppler-weather /weather/anakapalle/ 301
+/anakapalle-doppler-weather/ /weather/anakapalle/ 301
+/anakapalle-doppler-weather.html /weather/anakapalle/ 301
 /cyclone-tracker /bay-of-bengal-cyclone-tracker/ 301
 /cyclone-tracker/ /bay-of-bengal-cyclone-tracker/ 301
 /cyclone-tracker.html /bay-of-bengal-cyclone-tracker/ 301
 /bay-of-bengal-cyclone-tracker.html /bay-of-bengal-cyclone-tracker/ 301
-/delhi-cpcb-aqi /aqi/delhi/ 301
-/delhi-cpcb-aqi/ /aqi/delhi/ 301
-/delhi-cpcb-aqi.html /aqi/delhi/ 301
+/delhi-cpcb-aqi /weather/delhi/?tab=aqi 301
+/delhi-cpcb-aqi/ /weather/delhi/?tab=aqi 301
+/delhi-cpcb-aqi.html /weather/delhi/?tab=aqi 301
 /vizag.html /weather/vizag/ 301
 /radar-scanner /radar/ 301
 /radar-scanner/ /radar/ 301

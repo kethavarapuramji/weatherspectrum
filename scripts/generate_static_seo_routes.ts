@@ -150,7 +150,6 @@ function renderPageHtml({
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
-  <meta name="keywords" content="${cityName} live weather map, ${cityName} rain map, ${cityName} 10 day forecast, ${cityName} Indian NAQI, Bay of Bengal cyclone tracker, NOAA GFS rain accumulation" />
   <meta name="author" content="Seetaramjee Kethavarapu (IAF Retd. Meteorologist)" />
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}" />
   <meta name="theme-color" content="#020712" />
@@ -175,6 +174,9 @@ function renderPageHtml({
   <meta name="twitter:image" content="${HOST}/og-cover.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Weather Spectrum RSS Feed" href="${HOST}/rss.xml" />
 
   <!-- Performance Preconnect Hints -->
   <link rel="preconnect" href="https://radar-data.weatherspectrum.in" crossorigin />
@@ -182,7 +184,8 @@ function renderPageHtml({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <script type="speculationrules">
   {
     "prefetch": [
@@ -190,8 +193,8 @@ function renderPageHtml({
         "source": "list",
         "urls": ${JSON.stringify(
           cityId
-            ? [`/weather/${cityId}/`, `/radar/${cityId}/`, `/aqi/${cityId}/`, ...nearbyCities.slice(0, 2).map(c => `/weather/${c.id}/`)]
-            : ['/weather/chennai/', '/radar/chennai/', '/aqi/delhi/', '/weather/vizag/']
+            ? [`/weather/${cityId}/`, ...nearbyCities.slice(0, 3).map(c => `/weather/${c.id}/`)]
+            : ['/weather/chennai/', '/weather/delhi/', '/weather/vizag/', '/radar/']
         )},
         "eagerness": "moderate"
       }
@@ -359,11 +362,11 @@ function renderPageHtml({
             <a href="/radar-status/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Station Status</a>
           ` : `
             <a href="/weather/chennai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai HQ Forecast</a>
-            <a href="/radar/chennai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai Weather Map</a>
+            <a href="/weather/chennai/?tab=radar" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai Weather Map</a>
             <a href="/weather/delhi/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Forecast</a>
-            <a href="/aqi/delhi/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Air Quality</a>
+            <a href="/weather/delhi/?tab=aqi" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Air Quality</a>
             <a href="/weather/vizag/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Vizag Forecast</a>
-            <a href="/radar/vizag/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Vizag Weather Map</a>
+            <a href="/weather/vizag/?tab=radar" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Vizag Weather Map</a>
             <a href="/weather/bangalore/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Bengaluru Forecast</a>
             <a href="/weather/mumbai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Mumbai Forecast</a>
             <a href="/weather/kolkata/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Kolkata Forecast</a>

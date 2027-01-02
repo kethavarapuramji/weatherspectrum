@@ -258,25 +258,21 @@ export default function App() {
 
     setWeatherError(false);
     setIsRefreshing(true);
+
+    // Fetch AQI independently so slow /api/aqi never blocks weather rendering
+    fetchCityAQI(city)
+      .then((aqi) => {
+        setAqiData(aqi);
+      })
+      .catch(() => {});
+
     try {
-      const [weatherRes, aqiRes] = await Promise.allSettled([
-        fetchCityWeather(city),
-        fetchCityAQI(city),
-      ]);
-
-      if (weatherRes.status === 'fulfilled') {
-        setCurrentWeather(weatherRes.value.current);
-        setHourlyForecast(weatherRes.value.hourly);
-        setDailyForecast(weatherRes.value.daily);
-        setMonthlyForecast(weatherRes.value.monthlyDaily);
-        setWeatherError(false);
-      } else if (!cached) {
-        setWeatherError(true);
-      }
-
-      if (aqiRes.status === 'fulfilled') {
-        setAqiData(aqiRes.value);
-      }
+      const weather = await fetchCityWeather(city);
+      setCurrentWeather(weather.current);
+      setHourlyForecast(weather.hourly);
+      setDailyForecast(weather.daily);
+      setMonthlyForecast(weather.monthlyDaily);
+      setWeatherError(false);
     } catch (err) {
       console.error('Error fetching data for', city.name, err);
       if (!cached) setWeatherError(true);

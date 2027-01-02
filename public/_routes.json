@@ -12,13 +12,20 @@
     "/rss.xml",
     "/llms.txt",
     "/llms-full.txt",
+    "/openapi.json",
+    "/.well-known/ai-catalog.json",
     "/.well-known/security.txt",
     "/site.webmanifest",
     "/organization-logo.png",
+    "/89f2a71bc9d44e5fa2901c87e45b3a12.txt",
+    "/googlecec4dadabc60ab15.html",
     "/places.json",
     "/favicon-48x48.png",
     "/apple-touch-icon.png",
-    "/og-cover.png"
+    "/og-cover.png",
+    "/tiles/*",
+    "/weathermap/ne-india-base.json",
+    "/weathermap/*.pmtiles"
   ]
 }
 

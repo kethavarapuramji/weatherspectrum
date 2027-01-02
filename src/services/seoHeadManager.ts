@@ -71,15 +71,15 @@ export function updateSeoMetadata(opts: SeoMetadataOptions): void {
   let title = opts.title;
   if (!title) {
     if (cleanPath.includes('data-sources')) {
-      title = 'Meteorological Data Attribution & Open Feeds | Weather Spectrum';
+      title = 'Data Sources & Open Licenses | Weather Spectrum';
     } else if (cleanPath.includes('methodology')) {
-      title = 'Meteorological Forecasting Methodology & Accuracy | Weather Spectrum';
+      title = 'Forecasting Methodology & NWP | Weather Spectrum';
     } else if (cleanPath.includes('editorial-policy')) {
-      title = 'Editorial Standards & Meteorological Integrity | Weather Spectrum';
+      title = 'Editorial Standards & Policy | Weather Spectrum';
     } else if (cleanPath.includes('privacy')) {
       title = 'Privacy Policy | Weather Spectrum';
     } else if (cleanPath.includes('terms')) {
-      title = 'Terms of Service & Operational Disclaimer | Weather Spectrum';
+      title = 'Terms of Service & Disclaimer | Weather Spectrum';
     } else if (pageType === 'cyclone' || cleanPath.includes('cyclone')) {
       title = 'Bay of Bengal Cyclone Tracker & Map | Weather Spectrum';
     } else if (cleanPath === '/weather/') {

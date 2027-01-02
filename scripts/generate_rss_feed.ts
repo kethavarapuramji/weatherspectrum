@@ -22,10 +22,10 @@ const NOW = new Date().toUTCString();
 const items: RssItem[] = [
   {
     title: "Today's Weather & Storm Check: Plain-Language India Forecast Guide",
-    link: `${HOST}/#daily-meteorological-briefing`,
+    link: `${HOST}/`,
     description: 'Simple daily storm check, rain timing, and comfort guidance curated by Retd. Indian Air Force Meteorologist Seetaramjee Kethavarapu (headquartered in Chennai).',
     pubDate: NOW,
-    guid: `${HOST}/#briefing-${new Date().toISOString().split('T')[0]}`,
+    guid: `weatherspectrum-briefing-${new Date().toISOString().split('T')[0]}`,
     category: 'Meteorology'
   },
   {
@@ -67,7 +67,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
     <item>
       <title><![CDATA[${item.title}]]></title>
       <link>${item.link}</link>
-      <guid isPermaLink="true">${item.guid}</guid>
+      <guid isPermaLink="${item.guid.startsWith('http') ? 'true' : 'false'}">${item.guid}</guid>
       <description><![CDATA[${item.description}]]></description>
       <category>${item.category}</category>
       <pubDate>${item.pubDate}</pubDate>

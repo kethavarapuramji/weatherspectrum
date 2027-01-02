@@ -294,23 +294,14 @@ export async function fetchCityWeather(city: City): Promise<CityWeatherBundle> {
       hour12: true,
     }).toLowerCase() + ' IST';
 
-  // 1. Fetch R2 NOAA GFS 0.25° 2x2 tile and optional MET Norway Locationforecast 2.0 (pressure/windDir) in parallel
+  // 1. Fetch fast R2 NOAA GFS 0.25° 2x2 tile first; only hit /api/weather (MET Norway fallback) if R2 is missing/stale
   const sun = computeSunTimesIST(lat, lon, now);
 
-  const [r2Settled, metSettled] = await Promise.allSettled([
-    fetchR2Tile(lat, lon),
-    fetch(`/api/weather?lat=${lat}&lon=${lon}`, { signal: AbortSignal.timeout(6500) }).then((r) => (r.ok ? r.json() : null)),
-  ]);
-
-  const tile = r2Settled.status === 'fulfilled' ? r2Settled.value : null;
-  const metData =
-    metSettled.status === 'fulfilled' && metSettled.value && !metSettled.value.unavailable && metSettled.value.current
-      ? metSettled.value
-      : null;
-
+  const tile = await fetchR2Tile(lat, lon);
   const cycleMs = parseTileCycleMs(tile?.cycle);
   const hoursSinceCycle = cycleMs !== null ? (now.getTime() - cycleMs) / 3600000 : 0;
-  const r2FreshForCurrent = cycleMs === null || hoursSinceCycle <= 24 || !metData?.current;
+  const r2FreshForCurrent = Boolean(tile?.cells) && (cycleMs === null || hoursSinceCycle <= 24);
+  let metData: any = null;
 
   if (tile?.cells && r2FreshForCurrent) {
     let best: any = null;
@@ -520,6 +511,17 @@ export async function fetchCityWeather(city: City): Promise<CityWeatherBundle> {
   }
 
   // 2. Fallback: /api/weather (MET Norway Locationforecast 2.0, CC BY 4.0) — strictly real timeseries/daily, zero synthetic estimates
+  if (!metData) {
+    try {
+      const res = await fetch(`/api/weather?lat=${lat}&lon=${lon}`, { signal: AbortSignal.timeout(6500) });
+      const json = res.ok ? await res.json() : null;
+      if (json && !json.unavailable && json.current) {
+        metData = json;
+      }
+    } catch {
+      metData = null;
+    }
+  }
   if (!metData || !metData.current || typeof metData.current.temperature_2m !== 'number') {
     throw new Error('Upstream R2 NOAA GFS and MET Norway telemetry unavailable');
   }
