@@ -1388,11 +1388,11 @@ ${allIndiaCityDirectoryHtml}
 const weatherMainHubFaqs = [
   {
     question: "Where does Weather Spectrum get its forecast data?",
-    answer: "Weather Spectrum serves public-domain NOAA GFS 0.25° (days 1–16) and GEFS 0.5° mean (days 17–30) tiles stored on Cloudflare R2, paired with MET Norway Locationforecast 2.0 (CC BY 4.0) for pressure, wind direction, and automatic fallback. Direct ECMWF Open Data ingestion and live METAR verification scorecards are planned."
+    answer: "Weather Spectrum serves public-domain NOAA GFS 0.25° (days 1–16) and GEFS 0.5° mean (days 17–30) tiles stored on Cloudflare R2, paired with MET Norway Locationforecast 2.0 (CC BY 4.0) for pressure, wind direction, and automatic fallback."
   },
   {
     question: "How reliable are 10-day weather forecasts in India?",
-    answer: "Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision. Weather Spectrum is preparing an automated verification scorecard against active Indian airport METARs."
+    answer: "Days 1 to 3 generally capture synoptic-scale weather patterns well, while Days 4 to 7 indicate broader troughs, ridges, and depression trends. Beyond Day 7, atmospheric chaos limits exact hourly or street-level precision."
   },
   {
     question: "Why do forecasts differ between Indian cities and coastal regions?",

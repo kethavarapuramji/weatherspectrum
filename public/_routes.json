@@ -12,7 +12,6 @@
     "/rss.xml",
     "/llms.txt",
     "/llms-full.txt",
-    "/openapi.json",
     "/.well-known/ai-catalog.json",
     "/.well-known/security.txt",
     "/site.webmanifest",

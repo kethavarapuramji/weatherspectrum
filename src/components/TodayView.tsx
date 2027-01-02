@@ -671,11 +671,11 @@ export const TodayView: React.FC<TodayViewProps> = ({
         </section>
       </div>
 
-      {/* Row 4 (8 / 4): Live Weather Map Preview + METAR + Native Partner/Verification Card */}
+      {/* Row 4: Live Weather Map Preview + Nearest Live Airport METAR */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <section
           aria-label={`${currentCity.name} Live Rain & Weather Map Preview`}
-          className="lg:col-span-8 min-w-0 rounded-2xl sm:rounded-3xl border border-gray-200 bg-white p-5 sm:p-6 flex flex-col"
+          className={`${activeMetar || metarLoading ? 'lg:col-span-8' : 'lg:col-span-12'} min-w-0 rounded-2xl sm:rounded-3xl border border-gray-200 bg-white p-5 sm:p-6 flex flex-col`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <h2 className="text-[21px] sm:text-[22px] font-bold text-[#1f1f1f] tracking-tight">
@@ -717,9 +717,9 @@ export const TodayView: React.FC<TodayViewProps> = ({
           </div>
         </section>
 
-        <div className="lg:col-span-4 min-w-0 flex flex-col gap-5">
-          {/* Nearest Live Airport METAR Observation */}
-          {(activeMetar || metarLoading) && (
+        {(activeMetar || metarLoading) && (
+          <div className="lg:col-span-4 min-w-0 flex flex-col gap-5">
+            {/* Nearest Live Airport METAR Observation */}
             <MetarCard
               metar={activeMetar}
               availableStations={metarReports}
@@ -728,26 +728,8 @@ export const TodayView: React.FC<TodayViewProps> = ({
               onRefresh={() => loadMetars(true)}
               onSelectStation={(icaoId) => setSelectedIcao(icaoId)}
             />
-          )}
-
-          {/* Native Partner / Forecast Verification Trust Card */}
-          <div className="mt-auto rounded-2xl border border-gray-200 bg-[#EEF2FF] p-5 space-y-2.5">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0B162C] text-[10px] font-bold uppercase tracking-wider text-slate-200">
-              Verified
-            </span>
-            <h3 className="text-[16.5px] font-extrabold text-[#1f1f1f] leading-snug">
-              Forecast Verification
-            </h3>
-            <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              Live 15-min Solar BMS benchmark vs NOAA HRRR.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-bold">
-              <a href="/verification/" className="text-sky-500 hover:underline">
-                See Verification →
-              </a>
-            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Row 5: Daily Weather & Storm Check */}
