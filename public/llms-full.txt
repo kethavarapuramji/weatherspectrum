@@ -23,9 +23,6 @@ Compact Index: https://weatherspectrum.in/llms.txt
 - [Live India Rain & Wind Forecast Map Hub](https://weatherspectrum.in/radar/)
 - [Air Quality Index Hub (NASA GEOS-CF v2 / Indian NAQI)](https://weatherspectrum.in/aqi/)
 - [Bay of Bengal Cyclone & Storm Tracker](https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/)
-- [Delhi NCR & Highway Fog Reference](https://weatherspectrum.in/delhi-fog/)
-- [Metro Waterlogging & Flash Flood Risk Guide](https://weatherspectrum.in/waterlogging-risk/)
-- [Feed & Network Status](https://weatherspectrum.in/radar-status/)
 
 ## Research & Trust Library
 

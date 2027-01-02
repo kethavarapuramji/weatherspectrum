@@ -7,10 +7,7 @@ Weather Spectrum is an independent Indian meteorological platform founded and ma
 ## Primary Meteorological Hubs & Telemetry Tools
 
 - [Live India Rain & Wind Forecast Map](https://weatherspectrum.in/): Interactive WebGL map rendering NOAA GFS 0.25° precipitation/wind fields and optional EUMETSAT Meteosat-9 IODC infrared satellite WMS overlay.
-- [Weather Feed & Network Status](https://weatherspectrum.in/radar-status/): Live operational status probes for Weather Spectrum's active open-data endpoints and reference links to official IMD radar portals.
 - [Bay of Bengal Cyclone & Storm Tracker](https://weatherspectrum.in/bay-of-bengal-cyclone-tracker/): Active public-domain storm feed (NOAA NHC & NASA EONET v3) with IMD port signal reference. Direct JTWC/RSMC ingestion is planned; always cross-check IMD RSMC New Delhi.
-- [Delhi NCR & Highway Fog Reference](https://weatherspectrum.in/delhi-fog/): Live VIDP (IGI Airport) METAR observation loader plus educational fog/CAT-III visibility thresholds.
-- [Metro Commuter Waterlogging Risk Guide](https://weatherspectrum.in/waterlogging-risk/): Urban rain-rate threshold reference guide for Bengaluru, Mumbai, Gurgaon, Chennai, and Hyderabad transit corridors.
 
 ## Major City Hubs
 

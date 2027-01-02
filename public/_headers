@@ -39,21 +39,6 @@
   CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
   Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
 
-/radar-status/
-  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
-
-/delhi-fog/
-  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
-
-/waterlogging-risk/
-  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400
-
 /bay-of-bengal-cyclone-tracker/
   Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
   CDN-Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400

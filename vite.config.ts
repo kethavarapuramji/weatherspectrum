@@ -43,9 +43,6 @@ function attachLocalApiMiddlewares(server: any) {
       '/privacy',
       '/terms',
       '/bay-of-bengal-cyclone-tracker',
-      '/delhi-fog',
-      '/waterlogging-risk',
-      '/radar-status',
       '/verification',
     ];
     if (staticPrefixes.some((p) => cleanPath === p || cleanPath.startsWith(`${p}/`))) {

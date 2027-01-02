@@ -622,9 +622,6 @@ export async function onRequest(context) {
     '/aqi/',
     '/weathermap/',
     '/bay-of-bengal-cyclone-tracker/',
-    '/radar-status/',
-    '/delhi-fog/',
-    '/waterlogging-risk/',
     '/about/',
     '/contact/',
     '/insights/',
@@ -679,7 +676,7 @@ export async function onRequest(context) {
     url.pathname !== '/googlecec4dadabc60ab15.html'
   );
   const edgeCacheKey = isCacheableHtmlReq
-    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=5`, { method: 'GET' })
+    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=6`, { method: 'GET' })
     : null;
   if (edgeCacheKey) {
     try {

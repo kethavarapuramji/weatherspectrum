@@ -350,7 +350,6 @@ function renderPageHtml({
               <a href="/radar/${nc.id}/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">${nc.name} Weather Map</a>
             `).join('')}
             <a href="/bay-of-bengal-cyclone-tracker/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Cyclone Tracker</a>
-            <a href="/radar-status/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Station Status</a>
           ` : `
             <a href="/weather/chennai/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai HQ Forecast</a>
             <a href="/weather/chennai/?tab=radar" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Chennai Weather Map</a>
@@ -363,7 +362,6 @@ function renderPageHtml({
             <a href="/weather/kolkata/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Kolkata Forecast</a>
             <a href="/weather/anakapalle/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Anakapalle Forecast</a>
             <a href="/bay-of-bengal-cyclone-tracker/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Cyclone Tracker</a>
-            <a href="/radar-status/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Station Status</a>
           `}
         </div>
       </section>
@@ -1608,57 +1606,6 @@ const priorityHubs = [
     ],
     extraContent: cycloneTrackerContent,
     faqs: cycloneTrackerFaqs
-  },
-  {
-    route: '/radar-status/',
-    title: 'Weather Spectrum Feed & API Status | Weather Spectrum',
-    description: 'Live browser probes of Weather Spectrum runtime endpoints (R2 manifest, /api/radar, /api/weather, /api/aqi, /api/metar, /api/cyclones) plus official IMD radar links.',
-    h1: 'Weather Spectrum Live Feed & Endpoint Status',
-    h2: 'Real-Time HTTP Probe Diagnostics & Measured Latency (IMD DWR Reference Links)',
-    cityName: 'All-India Network',
-    stateName: 'Runtime Diagnostics',
-    lat: 20.5937,
-    lon: 78.9629,
-    schemaType: 'WebApplication',
-    breadcrumbs: [
-      { name: 'Feed Status', url: `${HOST}/radar-status/` }
-    ],
-    extraContent: radarStatusContent,
-    faqs: radarStatusFaqs
-  },
-  {
-    route: '/delhi-fog/',
-    title: 'Delhi VIDP METAR & Fog Reference | Weather Spectrum',
-    description: 'Live Delhi IGI Airport (VIDP) METAR observations via WMO GTS / NOAA AviationWeather plus static IMD winter fog visibility threshold reference.',
-    h1: 'Delhi IGI Airport (VIDP) Live METAR & Fog Reference',
-    h2: 'Live Airport Visibility Observations & Static Highway Fog Thresholds',
-    cityName: 'Delhi NCR',
-    stateName: 'Delhi & Northern Plains',
-    lat: 28.6139,
-    lon: 77.2090,
-    schemaType: 'WebApplication',
-    breadcrumbs: [
-      { name: 'Delhi Fog Reference', url: `${HOST}/delhi-fog/` }
-    ],
-    extraContent: delhiFogContent,
-    faqs: delhiFogFaqs
-  },
-  {
-    route: '/waterlogging-risk/',
-    title: 'Metro Waterlogging Risk Reference | Weather Spectrum',
-    description: 'Static indicative rain-rate threshold guide for waterlogging-prone metro transit corridors in Bengaluru, Mumbai, Gurgaon, Chennai, and Hyderabad.',
-    h1: 'Metro Waterlogging Rain-Rate Reference Guide',
-    h2: 'Historical Transit Chokepoints & Indicative Rainfall Thresholds (Not Live Sensors)',
-    cityName: 'Metro Transit Corridors',
-    stateName: 'Bangalore, Mumbai, Gurgaon, Chennai, Hyderabad',
-    lat: 12.9716,
-    lon: 77.5946,
-    schemaType: 'WebApplication',
-    breadcrumbs: [
-      { name: 'Waterlogging Risk Reference', url: `${HOST}/waterlogging-risk/` }
-    ],
-    extraContent: waterloggingRiskContent,
-    faqs: waterloggingRiskFaqs
   },
   {
     route: '/privacy/',
