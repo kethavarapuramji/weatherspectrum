@@ -181,10 +181,28 @@ export const ComplianceModal: React.FC<ComplianceModalProps> = ({
           )}
 
           {tab === 'privacy' && (
-            <div className="space-y-4">
+            <div className="space-y-3 text-xs leading-relaxed">
               <h3 className="text-base font-bold text-[#1f1f1f]">Privacy Policy &amp; Cookie Disclosure</h3>
-              <p className="text-xs">
-                Weather Spectrum does not require user registration, run third-party advertising trackers, or store personal identification information. Approximate coordinates are used solely to render local weather and CPCB AQI data.
+              <p>
+                Weather Spectrum does not require user registration or sell personal identification information. Approximate coordinates (only when you enable location) and saved city preferences are stored locally in your browser to render local weather and NAQI data.
+              </p>
+              <p>
+                This site may display advertising through <strong>Google AdSense</strong>. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads based on your visit here and across the Internet.
+              </p>
+              <p>
+                You can manage or opt out of personalized advertising via{' '}
+                <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-[#1B4DE4] underline">
+                  Google Ads Settings
+                </a>{' '}
+                or{' '}
+                <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[#1B4DE4] underline">
+                  aboutads.info
+                </a>
+                . Read our full{' '}
+                <a href="/privacy/" className="text-[#1B4DE4] underline">
+                  Privacy Policy
+                </a>
+                .
               </p>
             </div>
           )}

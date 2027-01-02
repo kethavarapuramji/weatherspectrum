@@ -51,6 +51,46 @@ const items: RssItem[] = [
     pubDate: new Date('2026-11-12T00:00:00Z').toUTCString(),
     guid: `${HOST}/insights/monsoon-rainfall-forecasting/`,
     category: 'Numerical Weather Prediction'
+  },
+  {
+    title: 'How Sea-Breeze Fronts Trigger Afternoon Rain in Chennai, Mumbai & Vizag',
+    link: `${HOST}/insights/sea-breeze-coastal-thunderstorms/`,
+    description: 'Thermal pressure gradients, convergence zones, and why coastal thunderstorms develop abruptly between 2 PM and 8 PM IST.',
+    pubDate: new Date('2027-01-02T00:00:00Z').toUTCString(),
+    guid: `${HOST}/insights/sea-breeze-coastal-thunderstorms/`,
+    category: 'Coastal Meteorology'
+  },
+  {
+    title: 'How to Read Indian Airport METAR Reports (VIDP, VOMM, VABB, VOBL)',
+    link: `${HOST}/insights/how-to-read-metar-aviation-weather/`,
+    description: 'Plain-language decoder for ICAO station IDs, wind groups, visibility, runway visual range, cloud layers, temperature/dewpoint, and QNH pressure.',
+    pubDate: new Date('2027-01-02T00:00:00Z').toUTCString(),
+    guid: `${HOST}/insights/how-to-read-metar-aviation-weather/`,
+    category: 'Aviation Meteorology'
+  },
+  {
+    title: 'Heat Index vs Wet-Bulb Temperature: Measuring Summer Heat Stress in India',
+    link: `${HOST}/insights/heat-index-wet-bulb-india-summers/`,
+    description: 'Why dry 44°C in Rajasthan feels very different from humid 36°C in Chennai or Kolkata, and how evaporative cooling governs human heat tolerance.',
+    pubDate: new Date('2027-01-02T00:00:00Z').toUTCString(),
+    guid: `${HOST}/insights/heat-index-wet-bulb-india-summers/`,
+    category: 'Thermal Comfort & Climate'
+  },
+  {
+    title: "Understanding India's CPCB NAQI Scale: PM2.5, PM10 & Health Categories",
+    link: `${HOST}/insights/understanding-cpcb-naqi-pm25/`,
+    description: 'Breakpoint reference for India’s official 0–500 National Air Quality Index, sub-index dominance, and how modelled GEOS-CF v2 differs from CAAQMS sensors.',
+    pubDate: new Date('2027-01-02T00:00:00Z').toUTCString(),
+    guid: `${HOST}/insights/understanding-cpcb-naqi-pm25/`,
+    category: 'Air Quality'
+  },
+  {
+    title: 'Bay of Bengal Cyclone Classification, Wind Scales & IMD Port Warning Signals',
+    link: `${HOST}/insights/tropical-cyclone-categories-imd-bay-of-bengal/`,
+    description: 'Official IMD intensity tiers from Depression to Super Cyclonic Storm, sustained wind definitions, and coastal port signal numbers explained.',
+    pubDate: new Date('2027-01-02T00:00:00Z').toUTCString(),
+    guid: `${HOST}/insights/tropical-cyclone-categories-imd-bay-of-bengal/`,
+    category: 'Tropical Cyclones'
   }
 ];
 

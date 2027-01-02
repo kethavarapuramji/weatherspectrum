@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo, lazy, Suspense } from
 import { SidebarNav, NavSection } from './components/SidebarNav';
 import { TopBarPills, ForecastSubTab } from './components/TopBarPills';
 import { TodayView } from './components/TodayView';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 const HourlyView = lazy(() => import('./components/HourlyView').then((m) => ({ default: m.HourlyView })));
 const TenDayView = lazy(() => import('./components/TenDayView').then((m) => ({ default: m.TenDayView })));
 const MonthlyView = lazy(() => import('./components/MonthlyView').then((m) => ({ default: m.MonthlyView })));
@@ -190,6 +191,7 @@ export default function App() {
   const [weatherError, setWeatherError] = useState<boolean>(false);
   const [isInvalidCity, setIsInvalidCity] = useState<boolean>(initial.isInvalidCity);
   const [complianceTab, setComplianceTab] = useState<'privacy' | 'terms' | 'about' | 'contact' | null>(initial.compliance);
+  const [showCookiePrefs, setShowCookiePrefs] = useState<boolean>(false);
 
   // Dynamic SEO & Metadata Synchronization
   useEffect(() => {
@@ -545,6 +547,13 @@ export default function App() {
               >
                 Terms of Service
               </a>
+              <button
+                type="button"
+                onClick={() => setShowCookiePrefs(true)}
+                className="hover:text-[#1B4DE4] cursor-pointer min-h-[44px] inline-flex items-center px-2 py-1"
+              >
+                Cookie Preferences
+              </button>
             </div>
           </div>
         </footer>
@@ -560,6 +569,11 @@ export default function App() {
         </Suspense>
       )}
 
+
+      <CookieConsentBanner
+        forceOpen={showCookiePrefs}
+        onClose={() => setShowCookiePrefs(false)}
+      />
 
     </div>
   );

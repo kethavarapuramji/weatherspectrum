@@ -248,6 +248,105 @@ const pages: EeatPageConfig[] = [
               Read Article →
             </a>
           </article>
+          <!-- Article 5 -->
+          <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-xs text-[#003399] font-bold">
+                <span>COASTAL METEOROLOGY</span>
+                <span>·</span>
+                <span class="text-gray-500 font-normal">7 min read</span>
+              </div>
+              <h2 class="text-lg font-bold text-[#1f1f1f] hover:text-[#1B4DE4]">
+                <a href="/insights/sea-breeze-coastal-thunderstorms/">How Sea-Breeze Fronts Trigger Rain in Chennai, Mumbai &amp; Vizag</a>
+              </h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Why coastal afternoons heat up quickly, how land-sea pressure gradients push humid marine air inland, and why thunderstorms often ignite sharply between 2 PM and 8 PM IST.
+              </p>
+            </div>
+            <a href="/insights/sea-breeze-coastal-thunderstorms/" class="text-xs font-bold text-[#003399] hover:text-[#1B4DE4] inline-flex items-center gap-1">
+              Read Guide →
+            </a>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-xs text-[#003399] font-bold">
+                <span>AVIATION METEOROLOGY</span>
+                <span>·</span>
+                <span class="text-gray-500 font-normal">7 min read</span>
+              </div>
+              <h2 class="text-lg font-bold text-[#1f1f1f] hover:text-[#1B4DE4]">
+                <a href="/insights/how-to-read-metar-aviation-weather/">How to Read Indian Airport METAR Reports (VIDP, VOMM, VABB, VOBL)</a>
+              </h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Step-by-step plain-language decoder for ICAO station codes, UTC timestamps, wind direction and gusts, visibility, cloud bases, dewpoint spread, and QNH altimeter settings.
+              </p>
+            </div>
+            <a href="/insights/how-to-read-metar-aviation-weather/" class="text-xs font-bold text-[#003399] hover:text-[#1B4DE4] inline-flex items-center gap-1">
+              Read Decoder →
+            </a>
+          </article>
+
+          <!-- Article 7 -->
+          <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-xs text-[#003399] font-bold">
+                <span>THERMAL COMFORT</span>
+                <span>·</span>
+                <span class="text-gray-500 font-normal">6 min read</span>
+              </div>
+              <h2 class="text-lg font-bold text-[#1f1f1f] hover:text-[#1B4DE4]">
+                <a href="/insights/heat-index-wet-bulb-india-summers/">Heat Index vs Wet-Bulb Temperature: Summer Heat Stress in India</a>
+              </h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Why 36°C in humid coastal cities can stress the body more than 43°C in dry interiors, and how relative humidity controls evaporative cooling from skin.
+              </p>
+            </div>
+            <a href="/insights/heat-index-wet-bulb-india-summers/" class="text-xs font-bold text-[#003399] hover:text-[#1B4DE4] inline-flex items-center gap-1">
+              Read Article →
+            </a>
+          </article>
+
+          <!-- Article 8 -->
+          <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-xs text-[#003399] font-bold">
+                <span>AIR QUALITY</span>
+                <span>·</span>
+                <span class="text-gray-500 font-normal">7 min read</span>
+              </div>
+              <h2 class="text-lg font-bold text-[#1f1f1f] hover:text-[#1B4DE4]">
+                <a href="/insights/understanding-cpcb-naqi-pm25/">Understanding India&rsquo;s CPCB NAQI Scale: PM2.5, PM10 &amp; Categories</a>
+              </h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Reference guide to India&rsquo;s 0–500 National Air Quality Index breakpoints, why the worst single pollutant sets the final score, and modelled GEOS-CF v2 limits.
+              </p>
+            </div>
+            <a href="/insights/understanding-cpcb-naqi-pm25/" class="text-xs font-bold text-[#003399] hover:text-[#1B4DE4] inline-flex items-center gap-1">
+              Read Guide →
+            </a>
+          </article>
+
+          <!-- Article 9 -->
+          <article class="p-6 rounded-2xl border border-gray-200 bg-white hover:border-[#1B4DE4] transition-colors flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-xs text-[#003399] font-bold">
+                <span>TROPICAL CYCLONES</span>
+                <span>·</span>
+                <span class="text-gray-500 font-normal">7 min read</span>
+              </div>
+              <h2 class="text-lg font-bold text-[#1f1f1f] hover:text-[#1B4DE4]">
+                <a href="/insights/tropical-cyclone-categories-imd-bay-of-bengal/">Bay of Bengal Cyclone Categories &amp; IMD Port Warning Signals</a>
+              </h2>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                How IMD classifies North Indian Ocean systems from Depression to Super Cyclonic Storm using 3-minute sustained winds, plus what port signal numbers mean along India&rsquo;s coast.
+              </p>
+            </div>
+            <a href="/insights/tropical-cyclone-categories-imd-bay-of-bengal/" class="text-xs font-bold text-[#003399] hover:text-[#1B4DE4] inline-flex items-center gap-1">
+              Read Guide →
+            </a>
+          </article>
         </div>
       </section>
     `
@@ -1041,6 +1140,217 @@ const pages: EeatPageConfig[] = [
             });
         })();
         </script>
+      </section>
+    `
+  },
+  {
+    slug: 'insights/sea-breeze-coastal-thunderstorms',
+    title: 'Sea-Breeze Fronts & Coastal Rain in India | Weather Spectrum',
+    description: 'How land-sea temperature contrasts create sea-breeze convergence fronts and trigger afternoon thunderstorms in Chennai, Mumbai, and Visakhapatnam.',
+    h1: 'How Sea-Breeze Fronts Trigger Rain in Chennai, Mumbai & Vizag',
+    categoryBadge: 'Coastal Meteorology',
+    publishedDate: '02 January 2027',
+    datePublishedIso: '2027-01-02T00:00:00+05:30',
+    dateModifiedIso: '2027-01-02T00:00:00+05:30',
+    readTime: '7 min read',
+    breadcrumbs: [
+      { name: 'Home', url: `${HOST}/` },
+      { name: 'Insights', url: `${HOST}/insights/` },
+      { name: 'Sea-Breeze Thunderstorms', url: `${HOST}/insights/sea-breeze-coastal-thunderstorms/` }
+    ],
+    contentHtml: `
+      <section class="space-y-5 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <p>Anyone living along India&rsquo;s east or west coast has seen the same summer and pre-monsoon pattern: a bright, hot morning, a sudden cool gust off the ocean in the early afternoon, and then towering thunderclouds dumping localized rain across only a few neighbourhoods while dry heat lingers 15 kilometres away.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">1. Why Land Heats Faster Than the Ocean</h2>
+        <p>Soil, asphalt, and concrete have a much lower heat capacity than seawater. Under strong tropical sunshine after 9:00 AM IST, surface air over Chennai, Visakhapatnam, Kochi, or Mumbai warms rapidly, expands, and rises. Meanwhile, the adjacent Bay of Bengal or Arabian Sea stays nearly constant in temperature because sunlight penetrates deeper and mixes downward across water.</p>
+        <p>This temperature difference establishes a shallow local pressure gradient: slightly lower surface pressure over the heated land and slightly higher surface pressure over the cooler sea. By late morning or early afternoon, cool, moisture-rich marine air pushes inland along the surface as the <strong>sea breeze</strong>.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. The Sea-Breeze Front as a Lifting Trigger</h2>
+        <p>The leading edge of that cooler ocean air behaves like a miniature cold front called a <strong>sea-breeze front</strong>. As dense marine air undercuts hot, buoyant inland air, the warm air is forced abruptly upward. If the atmosphere above has sufficient moisture and convective instability (high CAPE), those forced updrafts quickly condense into cumulus congestus and mature cumulonimbus storm cells.</p>
+        <ul class="space-y-2 list-disc list-inside text-sm text-gray-700">
+          <li><strong>Typical timing:</strong> Onshore onset between 12:30 PM and 2:30 PM IST; peak convective initiation between 3:00 PM and 7:30 PM IST.</li>
+          <li><strong>East Coast nuance (Chennai &amp; Vizag):</strong> During May through September, prevailing westerly or southwesterly winds oppose the Bay of Bengal sea breeze. When the opposing wind holds the sea-breeze front nearly stationary 10–30 km inland, storms can anchor over the same belt for 1–2 hours.</li>
+          <li><strong>West Coast nuance (Mumbai &amp; Kochi):</strong> Onshore flow combines with upslope forcing along the Western Ghats, sharpening rainfall rates along narrow coastal and foothill corridors.</li>
+        </ul>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Why Global Forecast Grids Miss Exact Neighbourhood Timing</h2>
+        <p>Public global weather models such as NOAA GFS run at roughly 0.25° spacing (~28 km near the equator). A sharp sea-breeze convergence line is often only 2–5 km wide. As a result, a model can accurately signal the <em>afternoon rain window</em> and elevated CAPE while spreading rainfall smoothly over a broad coastal box rather than pinpointing one exact suburb.</p>
+        <p>For practical planning along the coast, compare hourly precipitation probability and wind-direction shifts (a sudden veer toward onshore east/southeast on the Coromandel coast or west on the Konkan coast) alongside live satellite infrared cloud tops.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">4. Land Breeze Overnight</h2>
+        <p>After sunset, land cools rapidly by radiating heat to space while the ocean remains relatively warm. The pressure gradient reverses weakly overnight, producing a gentle offshore <strong>land breeze</strong> that occasionally ignites late-night or pre-dawn marine showers just off the coastline.</p>
+      </section>
+    `
+  },
+  {
+    slug: 'insights/how-to-read-metar-aviation-weather',
+    title: 'How to Read Indian Airport METAR Reports | Weather Spectrum',
+    description: 'Plain-language guide to decoding Indian ICAO airport METAR observations: wind, gusts, visibility, clouds, dewpoint, QNH pressure, and trend groups.',
+    h1: 'How to Read Indian Airport METAR Reports (VIDP, VOMM, VABB, VOBL)',
+    categoryBadge: 'Aviation Meteorology',
+    publishedDate: '02 January 2027',
+    datePublishedIso: '2027-01-02T00:00:00+05:30',
+    dateModifiedIso: '2027-01-02T00:00:00+05:30',
+    readTime: '7 min read',
+    breadcrumbs: [
+      { name: 'Home', url: `${HOST}/` },
+      { name: 'Insights', url: `${HOST}/insights/` },
+      { name: 'How to Read METAR', url: `${HOST}/insights/how-to-read-metar-aviation-weather/` }
+    ],
+    contentHtml: `
+      <section class="space-y-5 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <p><strong>METAR</strong> (Meteorological Aerodrome Report) is the standardized surface weather observation issued every 30 or 60 minutes by airports worldwide. Unlike numerical forecasts, a METAR records <em>measured ground conditions</em> directly at the airfield—making it one of the most trustworthy checkpoints for comparing forecast accuracy across India.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">1. Indian ICAO Prefixes (VA, VE, VI, VO)</h2>
+        <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
+          <li><strong>VI</strong> — North India (Delhi <code>VIDP</code>, Jaipur <code>VIJP</code>, Lucknow <code>VILK</code>, Chandigarh <code>VICG</code>)</li>
+          <li><strong>VA</strong> — West &amp; Central India (Mumbai <code>VABB</code>, Ahmedabad <code>VAAH</code>, Pune <code>VAPO</code>, Nagpur <code>VANP</code>)</li>
+          <li><strong>VE</strong> — East &amp; Northeast India (Kolkata <code>VECC</code>, Bhubaneswar <code>VEBS</code>, Guwahati <code>VEGT</code>, Patna <code>VEPT</code>)</li>
+          <li><strong>VO</strong> — South India (Chennai <code>VOMM</code>, Bengaluru <code>VOBL</code>, Hyderabad <code>VOHS</code>, Kochi <code>VOCI</code>, Visakhapatnam <code>VOVZ</code>)</li>
+        </ul>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. Decoding a Sample Report Field by Field</h2>
+        <p class="p-3 rounded-xl bg-gray-100 font-mono text-xs sm:text-sm text-gray-900">METAR VOMM 020630Z 11012G20KT 6000 HZ SCT025 31/24 Q1011 NOSIG</p>
+        <div class="overflow-x-auto my-3">
+          <table class="w-full text-left text-xs border border-gray-200 rounded-xl overflow-hidden bg-white">
+            <thead class="bg-gray-100 font-bold text-gray-800">
+              <tr><th class="p-2.5 border-b">Token</th><th class="p-2.5 border-b">Meaning</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-700">
+              <tr><td class="p-2.5 font-mono">VOMM</td><td class="p-2.5">Chennai International Airport ICAO identifier.</td></tr>
+              <tr><td class="p-2.5 font-mono">020630Z</td><td class="p-2.5">Day 02 of the month at 06:30 UTC (add 5h 30m for IST = 12:00 PM IST).</td></tr>
+              <tr><td class="p-2.5 font-mono">11012G20KT</td><td class="p-2.5">Wind blowing from 110° (east-southeast) at 12 knots, gusting to 20 knots (1 kt ≈ 1.85 km/h).</td></tr>
+              <tr><td class="p-2.5 font-mono">6000 HZ</td><td class="p-2.5">Prevailing horizontal visibility of 6,000 metres in haze (<code>HZ</code>); <code>9999</code> means 10 km or more.</td></tr>
+              <tr><td class="p-2.5 font-mono">SCT025</td><td class="p-2.5">Scattered clouds (3–4 oktas) with base at 2,500 ft above aerodrome elevation.</td></tr>
+              <tr><td class="p-2.5 font-mono">31/24</td><td class="p-2.5">Air temperature 31°C and dewpoint 24°C. A narrow spread (≤ 2°C) signals high humidity or fog potential.</td></tr>
+              <tr><td class="p-2.5 font-mono">Q1011</td><td class="p-2.5">Sea-level altimeter pressure (QNH) of 1,011 hPa. Falling pressure often accompanies approaching lows or troughs.</td></tr>
+              <tr><td class="p-2.5 font-mono">NOSIG</td><td class="p-2.5">No significant weather change expected over the next 2 hours.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Common Weather &amp; Cloud Abbreviations</h2>
+        <p>Intensity markers use <code>-</code> (light), no prefix (moderate), or <code>+</code> (heavy): for example, <code>-RA</code> light rain, <code>+TSRA</code> heavy thunderstorm with rain, <code>FG</code> fog (visibility below 1,000 m), <code>BR</code> mist (1,000–5,000 m), and <code>DU</code> widespread dust. Cloud cover progresses from <code>FEW</code> (1–2 oktas) → <code>SCT</code> (3–4) → <code>BKN</code> (5–7) → <code>OVC</code> (8 oktas overcast). Suffixes <code>CB</code> (cumulonimbus) and <code>TCU</code> (towering cumulus) indicate deep convective cloud hazards.</p>
+        <p>Weather Spectrum compares archived Indian METAR observations against NOAA GFS and ECMWF IFS cycles daily on our <a href="/verification/" class="text-[#003399] font-semibold underline">Forecast Verification Scorecard</a>.</p>
+      </section>
+    `
+  },
+  {
+    slug: 'insights/heat-index-wet-bulb-india-summers',
+    title: 'Heat Index vs Wet-Bulb Temperature in India | Weather Spectrum',
+    description: 'Understand the difference between air temperature, Heat Index, and wet-bulb temperature during Indian summers—and why humidity drives heat stress.',
+    h1: 'Heat Index vs Wet-Bulb Temperature: Measuring Summer Heat Stress in India',
+    categoryBadge: 'Thermal Comfort & Climate',
+    publishedDate: '02 January 2027',
+    datePublishedIso: '2027-01-02T00:00:00+05:30',
+    dateModifiedIso: '2027-01-02T00:00:00+05:30',
+    readTime: '6 min read',
+    breadcrumbs: [
+      { name: 'Home', url: `${HOST}/` },
+      { name: 'Insights', url: `${HOST}/insights/` },
+      { name: 'Heat Index vs Wet-Bulb', url: `${HOST}/insights/heat-index-wet-bulb-india-summers/` }
+    ],
+    contentHtml: `
+      <section class="space-y-5 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <p>A dry-bulb thermometer reading alone cannot capture how dangerous a summer afternoon feels. In India, two cities can report drastically different air temperatures—say 43°C in arid western Rajasthan versus 36°C in coastal Tamil Nadu or West Bengal—yet impose comparable physiological strain because of atmospheric moisture.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">1. How the Human Body Cools Itself</h2>
+        <p>When air temperature approaches or exceeds skin temperature (~35°C), conduction and radiation cannot dump body heat effectively. The human body relies primarily on <strong>evaporative cooling</strong>: secreting sweat and letting it evaporate into surrounding air. Each gram of evaporated sweat absorbs latent heat from the skin. When the air is already nearly saturated with water vapour, evaporation slows sharply, trapping heat internally.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. What Heat Index Measures</h2>
+        <p>The <strong>Heat Index</strong> (commonly displayed as &ldquo;Feels Like&rdquo; temperature in warm, humid weather) combines shaded dry-bulb temperature and relative humidity into an equivalent apparent temperature. It assumes light wind and shaded conditions—direct midday sun exposure adds substantial radiative load on top of the stated value.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. What Wet-Bulb Temperature Measures</h2>
+        <p><strong>Wet-bulb temperature</strong> is the lowest temperature a surface can reach through evaporation alone at constant air pressure—measured physically with a thermometer bulb wrapped in a wet wick exposed to airflow. Because humans cool via sweating, wet-bulb temperature serves as a direct thermodynamic ceiling for passive cooling.</p>
+        <ul class="space-y-2 list-disc list-inside text-sm text-gray-700">
+          <li><strong>Dry heat (Northwest India, April–May):</strong> High air temperature (42–46°C) paired with very low relative humidity (15–25%) yields lower wet-bulb values than humid coastal afternoons, though dehydration and sunstroke risk remain severe.</li>
+          <li><strong>Humid heat (East Coast, Kerala, Gangetic Plains, May–July):</strong> Moderate air temperature (35–38°C) paired with high dewpoints (26–29°C) dramatically slows sweat evaporation—even at night, preventing bodily recovery.</li>
+          <li><strong>Overnight minima matter:</strong> Warm nights above 28–30°C with high humidity elevate cumulative multi-day heat stress more than isolated afternoon peaks.</li>
+        </ul>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">4. Practical Guidance</h2>
+        <p>Monitor <strong>dewpoint</strong> alongside daytime highs: dewpoints above 24°C generally feel oppressive, and values near 27–28°C indicate heavy sultry conditions where strenuous outdoor work should shift toward early morning hours (before 10:00 AM IST). For official Indian heatwave declarations and health advisories, always follow India Meteorological Department (IMD) and NDMA bulletins.</p>
+      </section>
+    `
+  },
+  {
+    slug: 'insights/understanding-cpcb-naqi-pm25',
+    title: 'Understanding India CPCB NAQI & PM2.5 | Weather Spectrum',
+    description: 'Reference guide to India’s 0–500 CPCB National Air Quality Index (NAQI) scale, PM2.5/PM10 breakpoints, sub-index rules, and modelled GEOS-CF v2 caveats.',
+    h1: "Understanding India's CPCB NAQI Scale: PM2.5, PM10 & Health Categories",
+    categoryBadge: 'Air Quality',
+    publishedDate: '02 January 2027',
+    datePublishedIso: '2027-01-02T00:00:00+05:30',
+    dateModifiedIso: '2027-01-02T00:00:00+05:30',
+    readTime: '7 min read',
+    breadcrumbs: [
+      { name: 'Home', url: `${HOST}/` },
+      { name: 'Insights', url: `${HOST}/insights/` },
+      { name: 'CPCB NAQI Guide', url: `${HOST}/insights/understanding-cpcb-naqi-pm25/` }
+    ],
+    contentHtml: `
+      <section class="space-y-5 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <p>India uses its own <strong>National Air Quality Index (NAQI)</strong> developed by the Central Pollution Control Board (CPCB), which differs in both categories and breakpoint thresholds from the US EPA AQI. Reading a city&rsquo;s number without knowing which scale it uses frequently leads to confusion.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">1. Six Official CPCB NAQI Categories</h2>
+        <div class="overflow-x-auto my-3">
+          <table class="w-full text-left text-xs border border-gray-200 rounded-xl overflow-hidden bg-white">
+            <thead class="bg-gray-100 font-bold text-gray-800">
+              <tr><th class="p-2.5 border-b">Category</th><th class="p-2.5 border-b">NAQI Range</th><th class="p-2.5 border-b">PM2.5 (µg/m³, 24h)</th><th class="p-2.5 border-b">PM10 (µg/m³, 24h)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-700">
+              <tr><td class="p-2.5 font-semibold">Good</td><td class="p-2.5">0–50</td><td class="p-2.5">0–30</td><td class="p-2.5">0–50</td></tr>
+              <tr><td class="p-2.5 font-semibold">Satisfactory</td><td class="p-2.5">51–100</td><td class="p-2.5">31–60</td><td class="p-2.5">51–100</td></tr>
+              <tr><td class="p-2.5 font-semibold">Moderate</td><td class="p-2.5">101–200</td><td class="p-2.5">61–90</td><td class="p-2.5">101–250</td></tr>
+              <tr><td class="p-2.5 font-semibold">Poor</td><td class="p-2.5">201–300</td><td class="p-2.5">91–120</td><td class="p-2.5">251–350</td></tr>
+              <tr><td class="p-2.5 font-semibold">Very Poor</td><td class="p-2.5">301–400</td><td class="p-2.5">121–250</td><td class="p-2.5">351–430</td></tr>
+              <tr><td class="p-2.5 font-semibold">Severe</td><td class="p-2.5">401–500</td><td class="p-2.5">&gt; 250</td><td class="p-2.5">&gt; 430</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. How the Single Headline Score Is Chosen</h2>
+        <p>CPCB computes an individual sub-index for each available pollutant—fine particulates (<code>PM2.5</code>), coarse dust (<code>PM10</code>), nitrogen dioxide (<code>NO2</code>), sulphur dioxide (<code>SO2</code>), carbon monoxide (<code>CO</code>), and ozone (<code>O3</code>). Rather than averaging them together, the <strong>maximum single sub-index</strong> becomes the headline NAQI score. During North Indian winter smog, <code>PM2.5</code> almost always dominates; during dry spring afternoons in western India, windblown <code>PM10</code> dust can take the lead.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Modelled Grids vs Ground CAAQMS Sensors</h2>
+        <p>Weather Spectrum displays air-quality estimates from <strong>NASA GMAO GEOS-CF v2</strong> (0.25° global atmospheric chemistry model, hourly) converted and scored against India&rsquo;s CPCB NAQI breakpoints. Because each grid cell spans roughly 28 km, it captures regional haze episodes, synoptic wind flushing, and diurnal trends well—but it cannot resolve a single construction site, traffic junction, or localized fire. For official street-level ground monitoring, always consult CPCB&rsquo;s CAAQMS network at <a href="https://cpcb.nic.in/" rel="noopener noreferrer" class="text-[#003399] underline">cpcb.nic.in</a>.</p>
+      </section>
+    `
+  },
+  {
+    slug: 'insights/tropical-cyclone-categories-imd-bay-of-bengal',
+    title: 'IMD Cyclone Categories & Port Signals | Weather Spectrum',
+    description: 'Reference guide to IMD tropical cyclone intensity classifications in the Bay of Bengal and Arabian Sea, wind speed scales, and coastal port warning signals.',
+    h1: 'Bay of Bengal Cyclone Classification, Wind Scales & IMD Port Warning Signals',
+    categoryBadge: 'Tropical Cyclones',
+    publishedDate: '02 January 2027',
+    datePublishedIso: '2027-01-02T00:00:00+05:30',
+    dateModifiedIso: '2027-01-02T00:00:00+05:30',
+    readTime: '7 min read',
+    breadcrumbs: [
+      { name: 'Home', url: `${HOST}/` },
+      { name: 'Insights', url: `${HOST}/insights/` },
+      { name: 'Cyclone Categories & Port Signals', url: `${HOST}/insights/tropical-cyclone-categories-imd-bay-of-bengal/` }
+    ],
+    contentHtml: `
+      <section class="space-y-5 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <p>The Bay of Bengal and Arabian Sea follow the official intensity scale defined by the <strong>India Meteorological Department (IMD) — RSMC New Delhi</strong>, which uses <strong>3-minute sustained surface winds</strong> (unlike the US National Hurricane Center, which uses 1-minute sustained winds on the Saffir–Simpson scale). Knowing the difference prevents misreading headlines comparing basins.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">1. IMD North Indian Ocean Cyclone Intensity Scale</h2>
+        <div class="overflow-x-auto my-3">
+          <table class="w-full text-left text-xs border border-gray-200 rounded-xl overflow-hidden bg-white">
+            <thead class="bg-gray-100 font-bold text-gray-800">
+              <tr><th class="p-2.5 border-b">IMD Classification</th><th class="p-2.5 border-b">3-min Wind (knots)</th><th class="p-2.5 border-b">Wind (km/h)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-700">
+              <tr><td class="p-2.5">Depression (D)</td><td class="p-2.5">17–27 kt</td><td class="p-2.5">31–49 km/h</td></tr>
+              <tr><td class="p-2.5">Deep Depression (DD)</td><td class="p-2.5">28–33 kt</td><td class="p-2.5">50–61 km/h</td></tr>
+              <tr><td class="p-2.5">Cyclonic Storm (CS)</td><td class="p-2.5">34–47 kt</td><td class="p-2.5">62–88 km/h</td></tr>
+              <tr><td class="p-2.5">Severe Cyclonic Storm (SCS)</td><td class="p-2.5">48–63 kt</td><td class="p-2.5">89–117 km/h</td></tr>
+              <tr><td class="p-2.5">Very Severe Cyclonic Storm (VSCS)</td><td class="p-2.5">64–89 kt</td><td class="p-2.5">118–166 km/h</td></tr>
+              <tr><td class="p-2.5">Extremely Severe Cyclonic Storm (ESCS)</td><td class="p-2.5">90–119 kt</td><td class="p-2.5">167–221 km/h</td></tr>
+              <tr><td class="p-2.5">Super Cyclonic Storm (SuCS)</td><td class="p-2.5">&ge; 120 kt</td><td class="p-2.5">&ge; 222 km/h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. Why the Bay of Bengal Sees Two Peak Seasons</h2>
+        <p>Tropical cyclogenesis peaks twice per year: <strong>pre-monsoon (April–May)</strong> and <strong>post-monsoon (October–December)</strong>. During the core southwest monsoon (June–September), strong vertical wind shear between lower-level westerly flow and upper-level easterly jets usually tears nascent storms apart before tight eyewalls can form, though monsoon depressions still bring heavy rain over central and eastern India.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. IMD Coastal Port Warning Signals (Quick Reference)</h2>
+        <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
+          <li><strong>Signal 1 (Distant Cautionary):</strong> Low-pressure system developing far at sea; squally weather not yet immediate at the port.</li>
+          <li><strong>Signal 2 (Distant Warning):</strong> Storm has formed offshore; vessels leaving port should exercise caution.</li>
+          <li><strong>Signals 3–4 (Local Cautionary):</strong> Squally winds or storm threat affecting the port and nearby sea lanes.</li>
+          <li><strong>Signals 5–7 (Danger):</strong> Severe weather expected to strike the coast to the left (5), right (6), or directly across the port (7).</li>
+          <li><strong>Signals 8–10 (Great Danger):</strong> Very severe storm threat to the left (8), right (9), or over the port (10).</li>
+          <li><strong>Signal 11:</strong> Failure of communications with the cyclone warning office.</li>
+        </ul>
+        <p>Always rely on official <a href="https://rsmcnewdelhi.imd.gov.in/" rel="noopener noreferrer" class="text-[#003399] font-semibold underline">IMD RSMC New Delhi</a> advisories and local disaster management authorities for evacuation, port, and marine safety decisions.</p>
       </section>
     `
   }

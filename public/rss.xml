@@ -5,7 +5,7 @@
     <link>https://weatherspectrum.in/</link>
     <description>Operational weather forecasts, live precipitation weather map, and daily synoptic meteorological briefings by veteran IAF Meteorologist Seetaramjee Kethavarapu.</description>
     <language>en-in</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:53:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:05:31 GMT</lastBuildDate>
     <atom:link href="https://weatherspectrum.in/rss.xml" rel="self" type="application/rss+xml"/>
     
     <item>
@@ -14,7 +14,7 @@
       <guid isPermaLink="false">weatherspectrum-briefing-2027-01-02</guid>
       <description><![CDATA[Simple daily storm check, rain timing, and comfort guidance curated by Retd. Indian Air Force Meteorologist Seetaramjee Kethavarapu (headquartered in Chennai).]]></description>
       <category>Meteorology</category>
-      <pubDate>Sat, 02 Jan 2027 07:53:45 GMT</pubDate>
+      <pubDate>Sat, 02 Jan 2027 08:05:31 GMT</pubDate>
       <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
     </item>
 
@@ -45,6 +45,56 @@
       <description><![CDATA[Understanding why global 25 km NWP models struggle with 5 km convective monsoon thunderstorms and coastal sea-breeze convergence across India.]]></description>
       <category>Numerical Weather Prediction</category>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[How Sea-Breeze Fronts Trigger Afternoon Rain in Chennai, Mumbai & Vizag]]></title>
+      <link>https://weatherspectrum.in/insights/sea-breeze-coastal-thunderstorms/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/sea-breeze-coastal-thunderstorms/</guid>
+      <description><![CDATA[Thermal pressure gradients, convergence zones, and why coastal thunderstorms develop abruptly between 2 PM and 8 PM IST.]]></description>
+      <category>Coastal Meteorology</category>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[How to Read Indian Airport METAR Reports (VIDP, VOMM, VABB, VOBL)]]></title>
+      <link>https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/</guid>
+      <description><![CDATA[Plain-language decoder for ICAO station IDs, wind groups, visibility, runway visual range, cloud layers, temperature/dewpoint, and QNH pressure.]]></description>
+      <category>Aviation Meteorology</category>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Heat Index vs Wet-Bulb Temperature: Measuring Summer Heat Stress in India]]></title>
+      <link>https://weatherspectrum.in/insights/heat-index-wet-bulb-india-summers/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/heat-index-wet-bulb-india-summers/</guid>
+      <description><![CDATA[Why dry 44°C in Rajasthan feels very different from humid 36°C in Chennai or Kolkata, and how evaporative cooling governs human heat tolerance.]]></description>
+      <category>Thermal Comfort & Climate</category>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Understanding India's CPCB NAQI Scale: PM2.5, PM10 & Health Categories]]></title>
+      <link>https://weatherspectrum.in/insights/understanding-cpcb-naqi-pm25/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/understanding-cpcb-naqi-pm25/</guid>
+      <description><![CDATA[Breakpoint reference for India’s official 0–500 National Air Quality Index, sub-index dominance, and how modelled GEOS-CF v2 differs from CAAQMS sensors.]]></description>
+      <category>Air Quality</category>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
+    </item>
+
+    <item>
+      <title><![CDATA[Bay of Bengal Cyclone Classification, Wind Scales & IMD Port Warning Signals]]></title>
+      <link>https://weatherspectrum.in/insights/tropical-cyclone-categories-imd-bay-of-bengal/</link>
+      <guid isPermaLink="true">https://weatherspectrum.in/insights/tropical-cyclone-categories-imd-bay-of-bengal/</guid>
+      <description><![CDATA[Official IMD intensity tiers from Depression to Super Cyclonic Storm, sustained wind definitions, and coastal port signal numbers explained.]]></description>
+      <category>Tropical Cyclones</category>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
       <author>founder@weatherspectrum.in (Seetaramjee Kethavarapu)</author>
     </item>
   </channel>

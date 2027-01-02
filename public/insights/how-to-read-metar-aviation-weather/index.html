@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>How to Read Indian Airport METAR Reports | Weather Spectrum</title>
+  <meta name="description" content="Plain-language guide to decoding Indian ICAO airport METAR observations: wind, gusts, visibility, clouds, dewpoint, QNH pressure, and trend groups." />
+  <meta name="author" content="Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#020712" />
+  <link rel="canonical" href="https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/" />
+  <link rel="alternate" hreflang="en-IN" href="https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/" />
+  <link rel="alternate" hreflang="x-default" href="https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2027-01-02T00:00:00+05:30" />
+  <meta property="article:modified_time" content="2027-01-02T00:00:00+05:30" />
+  <meta property="og:url" content="https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/" />
+  <meta property="og:title" content="How to Read Indian Airport METAR Reports | Weather Spectrum" />
+  <meta property="og:description" content="Plain-language guide to decoding Indian ICAO airport METAR observations: wind, gusts, visibility, clouds, dewpoint, QNH pressure, and trend groups." />
+  <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Weather Spectrum" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/" />
+  <meta name="twitter:title" content="How to Read Indian Airport METAR Reports | Weather Spectrum" />
+  <meta name="twitter:description" content="Plain-language guide to decoding Indian ICAO airport METAR observations: wind, gusts, visibility, clouds, dewpoint, QNH pressure, and trend groups." />
+  <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Weather Spectrum RSS Feed" href="https://weatherspectrum.in/rss.xml" />
+
+  <!-- Performance Single Inter Font Hint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- JSON-LD Structured Data Graph with Strict E-E-A-T and Standardized NAP -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/#article",
+        "url": "https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/",
+        "headline": "How to Read Indian Airport METAR Reports (VIDP, VOMM, VABB, VOBL)",
+        "description": "Plain-language guide to decoding Indian ICAO airport METAR observations: wind, gusts, visibility, clouds, dewpoint, QNH pressure, and trend groups.",
+        "image": "https://weatherspectrum.in/og-cover.png",
+        "inLanguage": "en-IN",
+        "datePublished": "2027-01-02T00:00:00+05:30",
+        "dateModified": "2027-01-02T00:00:00+05:30",
+        "author": {
+          "@type": "Person",
+          "@id": "https://weatherspectrum.in/about/#founder",
+          "name": "Seetaramjee Kethavarapu",
+          "jobTitle": "Founder & Chief Meteorological Systems Architect",
+          "description": "Veteran Indian Air Force (IAF) Meteorologist with over 20 years of operational military weather forecasting experience, M.Sc. in Physics.",
+          "url": "https://weatherspectrum.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://weatherspectrum.in/#organization",
+          "name": "Weather Spectrum",
+          "url": "https://weatherspectrum.in/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://weatherspectrum.in/#website",
+          "name": "Weather Spectrum",
+          "url": "https://weatherspectrum.in/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://weatherspectrum.in/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Insights",
+    "item": "https://weatherspectrum.in/insights/"
+  },
+  {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "How to Read METAR",
+    "item": "https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/"
+  }
+]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+  <!-- BLOG_MAIN_CSS -->
+</head>
+<body class="bg-[#020712] text-[#f8fafc] selection:bg-[#10b981] selection:text-white antialiased">
+  <div id="root" class="min-h-screen flex flex-col justify-between">
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-gray-200 bg-white sticky top-0 z-30 shadow-xs py-3.5 px-4">
+      <div class="max-w-[1120px] mx-auto flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 font-bold text-base text-[#1f1f1f]">
+          <img src="/logo-mark.svg" alt="Weather Spectrum logo" width="32" height="32" class="w-8 h-8 rounded-lg shrink-0" />
+          <span class="tracking-tight">Weather Spectrum</span>
+        </a>
+        <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-[#5f6368]">
+          <a href="/about/" class="hover:text-[#1B4DE4] transition-colors">About</a>
+          <a href="/contact/" class="hover:text-[#1B4DE4] transition-colors">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Article Body -->
+    <main class="max-w-[880px] w-full mx-auto px-4 py-8 sm:py-12 space-y-8 flex-1">
+      <!-- Breadcrumb Bar -->
+      <nav aria-label="Breadcrumb" class="text-xs text-[#5f6368] flex items-center gap-1.5 flex-wrap">
+        <a href="/" class="hover:text-[#1B4DE4]">Home</a>
+        <span>/</span><a href="https://weatherspectrum.in/insights/" class="hover:text-[#1B4DE4]">Insights</a><span>/</span><a href="https://weatherspectrum.in/insights/how-to-read-metar-aviation-weather/" class="hover:text-[#1B4DE4]">How to Read METAR</a>
+      </nav>
+
+      <!-- Page Header -->
+      <header class="space-y-4 pb-6 border-b border-gray-200">
+        
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-[#003399]">
+            <span>📖</span>
+            <span>Aviation Meteorology</span>
+            <span>·</span><span class="text-gray-500 font-normal">7 min read</span>
+          </div>
+        
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1a202c] tracking-tight leading-tight">
+          How to Read Indian Airport METAR Reports (VIDP, VOMM, VABB, VOBL)
+        </h1>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 pt-1">
+          <span class="font-semibold text-gray-800">By Seetaramjee Kethavarapu</span>
+          <span>·</span>
+          <span>Veteran IAF Meteorologist (20+ Yrs)</span>
+          <span>·</span>
+          <span>Chennai, Tamil Nadu</span>
+          <span>·</span>
+          <time datetime="2027-01-02T00:00:00+05:30">02 January 2027</time>
+        </div>
+      </header>
+
+      <!-- Body Content -->
+      <article class="prose max-w-none space-y-6">
+        
+      <section class="space-y-5 text-sm sm:text-base text-[#2d3748] leading-relaxed">
+        <p><strong>METAR</strong> (Meteorological Aerodrome Report) is the standardized surface weather observation issued every 30 or 60 minutes by airports worldwide. Unlike numerical forecasts, a METAR records <em>measured ground conditions</em> directly at the airfield—making it one of the most trustworthy checkpoints for comparing forecast accuracy across India.</p>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">1. Indian ICAO Prefixes (VA, VE, VI, VO)</h2>
+        <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
+          <li><strong>VI</strong> — North India (Delhi <code>VIDP</code>, Jaipur <code>VIJP</code>, Lucknow <code>VILK</code>, Chandigarh <code>VICG</code>)</li>
+          <li><strong>VA</strong> — West &amp; Central India (Mumbai <code>VABB</code>, Ahmedabad <code>VAAH</code>, Pune <code>VAPO</code>, Nagpur <code>VANP</code>)</li>
+          <li><strong>VE</strong> — East &amp; Northeast India (Kolkata <code>VECC</code>, Bhubaneswar <code>VEBS</code>, Guwahati <code>VEGT</code>, Patna <code>VEPT</code>)</li>
+          <li><strong>VO</strong> — South India (Chennai <code>VOMM</code>, Bengaluru <code>VOBL</code>, Hyderabad <code>VOHS</code>, Kochi <code>VOCI</code>, Visakhapatnam <code>VOVZ</code>)</li>
+        </ul>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">2. Decoding a Sample Report Field by Field</h2>
+        <p class="p-3 rounded-xl bg-gray-100 font-mono text-xs sm:text-sm text-gray-900">METAR VOMM 020630Z 11012G20KT 6000 HZ SCT025 31/24 Q1011 NOSIG</p>
+        <div class="overflow-x-auto my-3">
+          <table class="w-full text-left text-xs border border-gray-200 rounded-xl overflow-hidden bg-white">
+            <thead class="bg-gray-100 font-bold text-gray-800">
+              <tr><th class="p-2.5 border-b">Token</th><th class="p-2.5 border-b">Meaning</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-700">
+              <tr><td class="p-2.5 font-mono">VOMM</td><td class="p-2.5">Chennai International Airport ICAO identifier.</td></tr>
+              <tr><td class="p-2.5 font-mono">020630Z</td><td class="p-2.5">Day 02 of the month at 06:30 UTC (add 5h 30m for IST = 12:00 PM IST).</td></tr>
+              <tr><td class="p-2.5 font-mono">11012G20KT</td><td class="p-2.5">Wind blowing from 110° (east-southeast) at 12 knots, gusting to 20 knots (1 kt ≈ 1.85 km/h).</td></tr>
+              <tr><td class="p-2.5 font-mono">6000 HZ</td><td class="p-2.5">Prevailing horizontal visibility of 6,000 metres in haze (<code>HZ</code>); <code>9999</code> means 10 km or more.</td></tr>
+              <tr><td class="p-2.5 font-mono">SCT025</td><td class="p-2.5">Scattered clouds (3–4 oktas) with base at 2,500 ft above aerodrome elevation.</td></tr>
+              <tr><td class="p-2.5 font-mono">31/24</td><td class="p-2.5">Air temperature 31°C and dewpoint 24°C. A narrow spread (≤ 2°C) signals high humidity or fog potential.</td></tr>
+              <tr><td class="p-2.5 font-mono">Q1011</td><td class="p-2.5">Sea-level altimeter pressure (QNH) of 1,011 hPa. Falling pressure often accompanies approaching lows or troughs.</td></tr>
+              <tr><td class="p-2.5 font-mono">NOSIG</td><td class="p-2.5">No significant weather change expected over the next 2 hours.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">3. Common Weather &amp; Cloud Abbreviations</h2>
+        <p>Intensity markers use <code>-</code> (light), no prefix (moderate), or <code>+</code> (heavy): for example, <code>-RA</code> light rain, <code>+TSRA</code> heavy thunderstorm with rain, <code>FG</code> fog (visibility below 1,000 m), <code>BR</code> mist (1,000–5,000 m), and <code>DU</code> widespread dust. Cloud cover progresses from <code>FEW</code> (1–2 oktas) → <code>SCT</code> (3–4) → <code>BKN</code> (5–7) → <code>OVC</code> (8 oktas overcast). Suffixes <code>CB</code> (cumulonimbus) and <code>TCU</code> (towering cumulus) indicate deep convective cloud hazards.</p>
+        <p>Weather Spectrum compares archived Indian METAR observations against NOAA GFS and ECMWF IFS cycles daily on our <a href="/verification/" class="text-[#003399] font-semibold underline">Forecast Verification Scorecard</a>.</p>
+      </section>
+    
+      </article>
+
+      <!-- Author Bio Footer Card -->
+      <section class="mt-12 p-6 rounded-2xl bg-white border border-gray-200 shadow-sm flex flex-col sm:flex-row items-center gap-5">
+        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#003399] to-[#1B4DE4] text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-sm">
+          SK
+        </div>
+        <div class="space-y-1 text-center sm:text-left flex-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#003399]">Chief Meteorological Systems Architect</div>
+          <h3 class="text-base font-bold text-[#1f1f1f]">Seetaramjee Kethavarapu (IAF Retd.)</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            M.Sc. in Physics. 20+ years operational military weather forecasting across the Indian Air Force. Founded Weather Spectrum (headquartered in Chennai, Tamil Nadu) to deliver transparent, commercial-safe meteorological telemetry and forecast rain/wind maps across India.
+          </p>
+        </div>
+        <div class="flex sm:flex-col gap-2 shrink-0">
+          <a href="/about/" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-800 text-center">Full Bio</a>
+          <a href="/contact/" class="px-4 py-2 rounded-xl bg-[#003399] hover:bg-blue-800 text-xs font-semibold text-white text-center">Contact</a>
+        </div>
+      </section>
+
+      <!-- Quick Nav Hubs -->
+      <section class="p-6 rounded-2xl bg-[#F4F5F7] space-y-3">
+        <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-700">Explore Meteorological Library &amp; Tools</h2>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live India Rain Map</a>
+          <a href="/insights/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">All Insights &amp; Articles</a>
+          <a href="/insights/polar-vortex-global-weather/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Polar Vortex &amp; Global Weather</a>
+          <a href="/insights/why-delhi-air-turns-toxic/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Delhi Smog Inversion</a>
+          <a href="/insights/monsoon-rainfall-forecasting/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Monsoon Convective Rain</a>
+          <a href="/methodology/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Forecasting Methodology</a>
+          <a href="/data-sources/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Data Sources</a>
+          <a href="/editorial-policy/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Editorial Policy</a>
+          <a href="/verification/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live Verification</a>
+          <a href="/bay-of-bengal-cyclone-tracker/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Cyclone Tracker</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-gray-200 bg-white py-8 px-4 text-xs text-[#5f6368]">
+      <div class="max-w-[1120px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-[#1f1f1f]">Weather Spectrum (weatherspectrum.in)</p>
+          <p class="mt-0.5">Founded by Seetaramjee Kethavarapu (IAF Retd.) · Chennai, Tamil Nadu (600001)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/about/" class="hover:underline">About</a>
+          <a href="/verification/" class="hover:underline">Verification</a>
+          <a href="/contact/" class="hover:underline">Contact</a>
+          <a href="/privacy/" class="hover:underline">Privacy Policy</a>
+          <a href="/terms/" class="hover:underline">Terms of Service</a>
+          <a href="/sitemap.xml" class="hover:underline">Sitemap</a>
+        </div>
+      </div>
+      <div class="max-w-[1120px] mx-auto mt-4 pt-4 border-t border-gray-100 text-[11px] leading-relaxed text-[#5f6368]">
+        Open data sources:
+        <a href="https://www.ncep.noaa.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NOAA NCEP GFS/GEFS</a> ·
+        <a href="https://api.met.no/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">MET Norway (CC BY 4.0)</a> ·
+        <a href="https://gmao.gsfc.nasa.gov/weather_prediction/GEOS-CF/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">NASA GEOS-CF v2</a> ·
+        <a href="https://www.eumetsat.int/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">EUMETSAT IODC</a> ·
+        <a href="https://aviationweather.gov/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">WMO GTS METAR (Indian ICAO Airports)</a> ·
+        Official advisories: <a href="https://mausam.imd.gov.in/" class="underline hover:text-[#1B4DE4]" rel="noopener noreferrer">India Meteorological Department (IMD)</a>.
+        Covers 350+ Indian city forecasts and 0.25° gridded NAQI air quality modelling.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

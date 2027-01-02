@@ -8,6 +8,16 @@ Allow: /
 Disallow: /functions/
 Disallow: /api/
 
+User-agent: Mediapartners-Google
+Allow: /
+Disallow: /functions/
+Disallow: /api/
+
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /functions/
+Disallow: /api/
+
 User-agent: Bingbot
 Allow: /
 Disallow: /functions/

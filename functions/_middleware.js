@@ -628,6 +628,11 @@ export async function onRequest(context) {
     '/insights/polar-vortex-global-weather/',
     '/insights/why-delhi-air-turns-toxic/',
     '/insights/monsoon-rainfall-forecasting/',
+    '/insights/sea-breeze-coastal-thunderstorms/',
+    '/insights/how-to-read-metar-aviation-weather/',
+    '/insights/heat-index-wet-bulb-india-summers/',
+    '/insights/understanding-cpcb-naqi-pm25/',
+    '/insights/tropical-cyclone-categories-imd-bay-of-bengal/',
     '/methodology/',
     '/data-sources/',
     '/editorial-policy/',
@@ -676,7 +681,7 @@ export async function onRequest(context) {
     url.pathname !== '/googlecec4dadabc60ab15.html'
   );
   const edgeCacheKey = isCacheableHtmlReq
-    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=6`, { method: 'GET' })
+    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=7`, { method: 'GET' })
     : null;
   if (edgeCacheKey) {
     try {
@@ -805,6 +810,7 @@ export async function onRequest(context) {
     let cityIntro = '';
     let cityTime = '';
     let cityFaqHtml = '';
+    let cityRegionHtml = '';
     let citySchemaJson = '';
     const escHtml = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -861,6 +867,29 @@ export async function onRequest(context) {
         + `<p class="text-sm text-slate-300 leading-relaxed">Air quality values for ${safeCity} come from NASA GMAO GEOS-CF v2 0.25° hourly global atmospheric chemistry forecasts scored against India’s official CPCB National Air Quality Index (NAQI) breakpoints. They are modelled gridded estimates rather than direct CAAQMS ground sensor feeds.</p></div>`
         + `<div class="space-y-1"><h3 class="text-sm font-semibold text-slate-200">How often is ${safeCity} forecast data updated?</h3>`
         + `<p class="text-sm text-slate-300 leading-relaxed">NOAA GFS runs refresh every 6 hours, MET Norway point forecasts and NASA GEOS-CF v2 chemistry grids update hourly at the edge, and optional EUMETSAT Meteosat-9 IR satellite overlays stream live.</p></div>`;
+
+      const getClimateZone = (st, lat, lon) => {
+        if (/Jammu|Ladakh|Himachal|Uttarakhand|Sikkim/i.test(st) || (lat > 30.2 && lon > 76)) return 'Himalayan / Sub-Himalayan belt with sharp elevation-driven temperature swings and winter western disturbance spells';
+        if (/Arunachal|Assam|Meghalaya|Manipur|Mizoram|Nagaland|Tripura/i.test(st)) return 'Northeast India humid subtropical zone marked by heavy orographic monsoon rainfall and early pre-monsoon thundershowers';
+        if (/Rajasthan|Kutch/i.test(st) || (st === 'Gujarat' && lon < 71.5)) return 'Semi-arid / arid western zone with large diurnal temperature ranges, dry summer heat, and brief monsoon convective windows';
+        if (/Kerala|Goa|Andaman|Lakshadweep|Puducherry/i.test(st) || (lat < 20 && (lon < 74.2 || lon > 79.8))) return 'Tropical coastal maritime belt strongly shaped by sea-breeze convergence, humid nights, and monsoon moisture plumes';
+        if (/Delhi|Punjab|Haryana|Uttar Pradesh|Bihar/i.test(st)) return 'Indo-Gangetic plains featuring pronounced winter radiation inversions, hot pre-monsoon peaks, and seasonal monsoon trough rainfall';
+        return 'Peninsular / interior plateau zone influenced by seasonal monsoon shifts, daytime convective heating, and synoptic low-pressure tracks';
+      };
+      const nearestLinks = cityLat !== null && cityLon !== null
+        ? Object.entries(CITY_META)
+            .filter(([k]) => k !== citySlug)
+            .map(([k, v]) => ({ slug: k, name: v[0], d: (v[2] - cityLat) ** 2 + (v[3] - cityLon) ** 2 }))
+            .sort((a, b) => a.d - b.d)
+            .slice(0, 6)
+            .map(c => `<a href="/weather/${c.slug}/" class="underline hover:text-white">${escHtml(c.name)} Weather</a>`)
+            .join(' · ')
+        : '';
+      const zoneDesc = getClimateZone(cityState, cityLat ?? 20, cityLon ?? 78);
+      cityRegionHtml = `<h2 id="data-sources-heading" class="text-base font-bold">${safeCity} Regional Climate Context &amp; Nearby Stations</h2>`
+        + `<p class="text-sm text-slate-300 max-w-3xl leading-relaxed">${safeLoc} (${safeCoord}) lies within India&rsquo;s ${escHtml(zoneDesc)}. Grid cells are extracted from public-domain NOAA NCEP GFS 0.25° and GEFS 0.5° numerical runs (6-hourly), MET Norway Locationforecast 2.0 (CC BY 4.0, hourly), and NASA GMAO GEOS-CF v2 atmospheric chemistry forecasts scored on CPCB NAQI breakpoints.</p>`
+        + (nearestLinks ? `<p class="text-xs text-slate-300">Nearby Indian city forecasts: ${nearestLinks}</p>` : '')
+        + `<p class="text-xs text-slate-400">Read our guides on <a href="/insights/sea-breeze-coastal-thunderstorms/" class="underline hover:text-white">sea-breeze rain</a>, <a href="/insights/understanding-cpcb-naqi-pm25/" class="underline hover:text-white">CPCB NAQI breakpoints</a>, and <a href="/insights/how-to-read-metar-aviation-weather/" class="underline hover:text-white">reading Indian METARs</a>.</p>`;
 
       const placeNode = {
         '@type': 'Place',
@@ -988,6 +1017,11 @@ export async function onRequest(context) {
           .on('#static-home time', {
             element(el) {
               el.setInnerContent(cityTime);
+            }
+          })
+          .on('#static-home section[aria-labelledby="data-sources-heading"]', {
+            element(el) {
+              el.setInnerContent(cityRegionHtml, { html: true });
             }
           })
           .on('#static-home section[aria-labelledby="faq-heading"]', {
