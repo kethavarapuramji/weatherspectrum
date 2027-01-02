@@ -154,6 +154,8 @@ function renderPageHtml({
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}" />
   <meta name="theme-color" content="#020712" />
   <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="en-IN" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -278,19 +280,7 @@ function renderPageHtml({
       {
         "@type": "BreadcrumbList",
         "itemListElement": ${JSON.stringify(breadcrumbElements, null, 2)}
-      }${faqs && faqs.length > 0 ? `,
-      {
-        "@type": "FAQPage",
-        "@id": "${canonicalUrl}#faq",
-        "mainEntity": ${JSON.stringify(faqs.map(f => ({
-          "@type": "Question",
-          "name": f.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": f.answer
-          }
-        })), null, 2)}
-      }` : ''}
+      }
     ]
   }
   </script>
@@ -303,6 +293,7 @@ function renderPageHtml({
     <main class="max-w-[1120px] mx-auto px-4 py-8 space-y-6">
       <section class="space-y-2.5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] text-[#1B4DE4] text-xs font-semibold">
+          <img src="/logo-mark.svg" alt="Weather Spectrum logo" width="18" height="18" class="w-4.5 h-4.5 shrink-0" />
           <span>● Live Meteorological Telemetry</span>
           <span>·</span>
           <span>GPS: ${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E</span>

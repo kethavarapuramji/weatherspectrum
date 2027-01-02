@@ -679,7 +679,7 @@ export async function onRequest(context) {
     url.pathname !== '/googlecec4dadabc60ab15.html'
   );
   const edgeCacheKey = isCacheableHtmlReq
-    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=4`, { method: 'GET' })
+    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=5`, { method: 'GET' })
     : null;
   if (edgeCacheKey) {
     try {
@@ -791,6 +791,11 @@ export async function onRequest(context) {
       const trimmed = base.slice(0, maxBase).replace(/\s+\S*$/, '').trimEnd();
       return `${trimmed || base.slice(0, maxBase).trimEnd()}${brand}`;
     };
+    const fitDesc = (text, maxLen = 158) => {
+      if (text.length <= maxLen) return text;
+      const trimmed = text.slice(0, maxLen).replace(/\s+\S*$/, '').replace(/[,;:.\s-]+$/, '').trimEnd();
+      return `${trimmed || text.slice(0, maxLen - 1).trimEnd()}.`;
+    };
     let pageTitle = '';
     let pageDesc = '';
     let canonicalUrl = `https://weatherspectrum.in${url.pathname}`;
@@ -829,22 +834,22 @@ export async function onRequest(context) {
 
       if (subRoute === 'hourly') {
         pageTitle = fitTitle(`${formattedCity} Hourly Weather Forecast`);
-        pageDesc = `Detailed 24-hour and 48-hour hourly weather forecast, rain probability, wind speeds, and temperature telemetry for ${locLabel} (${coordLabel || 'India'}).`;
+        pageDesc = fitDesc(`24h and 48h hourly weather forecast, rain probability, wind, and temperature for ${locLabel} (${coordLabel || 'India'}) on Weather Spectrum.`);
         cityH1 = `${locLabel} Hourly Weather Forecast`;
         cityIntro = `Live hourly forecast for ${locLabel} (${coordFull}) combining NOAA GFS 0.25° numerical grids and MET Norway Locationforecast 2.0 (CC BY 4.0) with temperature, precipitation probability, wind speed, and relative humidity.`;
       } else if (subRoute === '10-day' || subRoute === 'tenday') {
         pageTitle = fitTitle(`${formattedCity} 10-Day Weather Forecast`);
-        pageDesc = `Extended 10-day daily high/low temperature, rain probability, and wind outlook for ${locLabel} (${coordLabel || 'India'}) on Weather Spectrum.`;
+        pageDesc = fitDesc(`10-day high/low temperature, rain probability, and wind outlook for ${locLabel} (${coordLabel || 'India'}) on Weather Spectrum.`);
         cityH1 = `${locLabel} 10-Day Weather Forecast`;
         cityIntro = `Extended 10-day weather outlook for ${locLabel} (${coordFull}) featuring daily highs, lows, precipitation probability, and wind conditions powered by NOAA GFS 0.25° and MET Norway (CC BY 4.0).`;
       } else if (subRoute === 'monthly') {
         pageTitle = fitTitle(`${formattedCity} Monthly Weather Outlook`);
-        pageDesc = `Monthly temperature range and precipitation trend outlook for ${locLabel} (${coordLabel || 'India'}) on Weather Spectrum.`;
+        pageDesc = fitDesc(`Monthly temperature range and rainfall outlook for ${locLabel} (${coordLabel || 'India'}) on Weather Spectrum.`);
         cityH1 = `${locLabel} Monthly Weather Outlook`;
         cityIntro = `Multi-week temperature and rainfall outlook for ${locLabel} (${coordFull}) synthesized from open numerical weather models (NOAA GFS and MET Norway Locationforecast 2.0).`;
       } else {
         pageTitle = fitTitle(`${formattedCity} Weather & 10-Day Forecast`);
-        pageDesc = `Live ${locLabel} 10-day forecast, hourly rain & wind outlook, NASA GEOS-CF v2 air quality (CPCB NAQI), and nearest Indian airport METAR on Weather Spectrum.`;
+        pageDesc = fitDesc(`Live ${locLabel} 10-day forecast, hourly rain & wind, NASA GEOS-CF v2 AQI (NAQI), and airport METAR on Weather Spectrum.`);
         cityH1 = `${locLabel} Weather & 10-Day Forecast`;
         cityIntro = `Live numerical forecast for ${locLabel} (${coordFull}) delivering 10-day daily highs and lows, hourly rain and wind outlook (NOAA GFS 0.25° & MET Norway CC BY 4.0), NASA GEOS-CF v2 air quality on India's CPCB NAQI scale, and nearest active airport METAR observation.`;
       }

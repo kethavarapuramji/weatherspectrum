@@ -1048,6 +1048,8 @@ const pages: EeatPageConfig[] = [
 
 function buildFullHtml(cfg: EeatPageConfig): string {
   const canonicalUrl = `${HOST}/${cfg.slug}/`;
+  const publishedIso = cfg.datePublishedIso || '2026-11-01T00:00:00+05:30';
+  const modifiedIso = cfg.dateModifiedIso || '2026-11-21T10:00:00+05:30';
   const breadcrumbElements = cfg.breadcrumbs.map((b, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
@@ -1066,9 +1068,13 @@ function buildFullHtml(cfg: EeatPageConfig): string {
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#020712" />
   <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="en-IN" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="${publishedIso}" />
+  <meta property="article:modified_time" content="${modifiedIso}" />
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:title" content="${cfg.title}" />
   <meta property="og:description" content="${cfg.description}" />
@@ -1110,8 +1116,8 @@ function buildFullHtml(cfg: EeatPageConfig): string {
         "description": "${cfg.description}",
         "image": "${HOST}/og-cover.png",
         "inLanguage": "en-IN",
-        "datePublished": "${cfg.datePublishedIso || '2026-11-01T00:00:00+05:30'}",
-        "dateModified": "${cfg.dateModifiedIso || '2026-11-21T10:00:00+05:30'}",
+        "datePublished": "${publishedIso}",
+        "dateModified": "${modifiedIso}",
         "author": {
           "@type": "Person",
           "@id": "${HOST}/about/#founder",
@@ -1151,7 +1157,7 @@ function buildFullHtml(cfg: EeatPageConfig): string {
     <header class="border-b border-gray-200 bg-white sticky top-0 z-30 shadow-xs py-3.5 px-4">
       <div class="max-w-[1120px] mx-auto flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-2.5 font-bold text-base text-[#1f1f1f]">
-          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#003399] to-[#1B4DE4] flex items-center justify-center text-white text-xs font-black shadow-xs">WS</span>
+          <img src="/logo-mark.svg" alt="Weather Spectrum logo" width="32" height="32" class="w-8 h-8 rounded-lg shrink-0" />
           <span class="tracking-tight">Weather Spectrum</span>
         </a>
         <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-[#5f6368]">
@@ -1181,12 +1187,14 @@ function buildFullHtml(cfg: EeatPageConfig): string {
         <h1 class="text-2xl sm:text-4xl font-extrabold text-[#1a202c] tracking-tight leading-tight">
           ${cfg.h1}
         </h1>
-        <div class="flex items-center gap-3 text-xs text-gray-500 pt-1">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 pt-1">
           <span class="font-semibold text-gray-800">By Seetaramjee Kethavarapu</span>
           <span>·</span>
           <span>Veteran IAF Meteorologist (20+ Yrs)</span>
           <span>·</span>
           <span>Chennai, Tamil Nadu</span>
+          <span>·</span>
+          <time datetime="${modifiedIso}">${cfg.publishedDate || 'December 2026'}</time>
         </div>
       </header>
 

@@ -9,6 +9,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#020712" />
   <link rel="canonical" href="https://weatherspectrum.in/radar-status/" />
+  <link rel="alternate" hreflang="en-IN" href="https://weatherspectrum.in/radar-status/" />
+  <link rel="alternate" hreflang="x-default" href="https://weatherspectrum.in/radar-status/" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -65,7 +67,7 @@
         "name": "Weather Spectrum Feed & API Status | Weather Spectrum",
         "description": "Live browser probes of Weather Spectrum runtime endpoints (R2 manifest, /api/radar, /api/weather, /api/aqi, /api/metar, /api/cyclones) plus official IMD radar links.",
         "inLanguage": "en-IN",
-        "dateModified": "2027-01-02T07:19:37.198Z",
+        "dateModified": "2027-01-02T07:42:09.754Z",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://weatherspectrum.in/#website",
@@ -127,36 +129,6 @@
     "item": "https://weatherspectrum.in/radar-status/"
   }
 ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://weatherspectrum.in/radar-status/#faq",
-        "mainEntity": [
-  {
-    "@type": "Question",
-    "name": "Why does Weather Spectrum not display live status badges for IMD DWR antennas?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Weather Spectrum uses strictly public-domain and permissive open-license feeds and does not scrape or redistribute restricted IMD radar telemetry. To avoid misleading users with static badges, this page probes only our live operational endpoints and links directly to IMD at mausam.imd.gov.in for official DWR status."
-    }
-  },
-  {
-    "@type": "Question",
-    "name": "What does Weather Spectrum show when an upstream feed is offline?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Endpoints return honest HTTP error codes (such as 503 Service Unavailable) instead of synthetic fallback weather. For the forecast map, clients can fail over between Cloudflare R2 NOAA GFS tiles, /api/weather (MET Norway CC BY 4.0), and the optional EUMETSAT Meteosat-9 IR satellite WMS overlay."
-    }
-  },
-  {
-    "@type": "Question",
-    "name": "What is the difference between S-Band, C-Band, and X-Band radars?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "As an educational reference: S-Band radars (10 cm wavelength) penetrate heavy tropical rain and cyclones with lower attenuation, making them standard for coastal stations. C-Band radars (5 cm) balance cost and range for inland plains, while X-Band radars (3 cm) provide high local resolution for complex mountainous terrain."
-    }
-  }
-]
       }
     ]
   }
@@ -170,11 +142,12 @@
     <main class="max-w-[1120px] mx-auto px-4 py-8 space-y-6">
       <section class="space-y-2.5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] text-[#1B4DE4] text-xs font-semibold">
+          <img src="/logo-mark.svg" alt="Weather Spectrum logo" width="18" height="18" class="w-4.5 h-4.5 shrink-0" />
           <span>● Live Meteorological Telemetry</span>
           <span>·</span>
           <span>GPS: 20.5937°N, 78.9629°E</span>
           <span>·</span>
-          <time datetime="2027-01-02T07:19:37.198Z" class="text-[#5f6368]">Saturday, 2 January 2027</time>
+          <time datetime="2027-01-02T07:42:09.754Z" class="text-[#5f6368]">Saturday, 2 January 2027</time>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
           Weather Spectrum Live Feed & Endpoint Status

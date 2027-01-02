@@ -9,6 +9,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#020712" />
   <link rel="canonical" href="https://weatherspectrum.in/aqi/" />
+  <link rel="alternate" hreflang="en-IN" href="https://weatherspectrum.in/aqi/" />
+  <link rel="alternate" hreflang="x-default" href="https://weatherspectrum.in/aqi/" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -65,7 +67,7 @@
         "name": "India Air Quality (GEOS-CF / NAQI) | Weather Spectrum",
         "description": "Hourly NASA GMAO GEOS-CF v2 0.25° atmospheric chemistry forecasts scored on India CPCB NAQI breakpoints across PM2.5, PM10, NO2, SO2, O3, and CO.",
         "inLanguage": "en-IN",
-        "dateModified": "2027-01-02T07:19:37.198Z",
+        "dateModified": "2027-01-02T07:42:09.754Z",
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://weatherspectrum.in/#website",
@@ -138,36 +140,6 @@
     "item": "https://weatherspectrum.in/aqi/"
   }
 ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://weatherspectrum.in/aqi/#faq",
-        "mainEntity": [
-  {
-    "@type": "Question",
-    "name": "What is the difference between PM2.5 and PM10?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "PM2.5 particles are fine inhalable particles with diameters 2.5 micrometers and smaller (30 times smaller than a strand of human hair), capable of penetrating deep into the lungs and entering the bloodstream. PM10 refers to coarser particles under 10 micrometers, primarily dust and pollen, which irritate the upper respiratory tract."
-    }
-  },
-  {
-    "@type": "Question",
-    "name": "Why does North India experience severe smog every winter?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "During winter (November to February), meteorological radiation inversions trap cool surface air beneath a warm upper layer. Combined with weak horizontal surface winds (<5 km/h) in the Indo-Gangetic basin and local agricultural/industrial emissions, pollutants become trapped in a sealed atmospheric chamber."
-    }
-  },
-  {
-    "@type": "Question",
-    "name": "How is Weather Spectrum's AQI produced?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Our /api/aqi endpoint decodes NASA GMAO GEOS-CF v2 0.25° hourly global atmospheric chemistry forecasts (AWS S3 Zarr with OPeNDAP fallback) and grades them using India's official CPCB NAQI sub-index breakpoints. For official ground station CAAQMS measurements, visit cpcb.nic.in."
-    }
-  }
-]
       }
     ]
   }
@@ -181,11 +153,12 @@
     <main class="max-w-[1120px] mx-auto px-4 py-8 space-y-6">
       <section class="space-y-2.5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] text-[#1B4DE4] text-xs font-semibold">
+          <img src="/logo-mark.svg" alt="Weather Spectrum logo" width="18" height="18" class="w-4.5 h-4.5 shrink-0" />
           <span>● Live Meteorological Telemetry</span>
           <span>·</span>
           <span>GPS: 20.5937°N, 78.9629°E</span>
           <span>·</span>
-          <time datetime="2027-01-02T07:19:37.198Z" class="text-[#5f6368]">Saturday, 2 January 2027</time>
+          <time datetime="2027-01-02T07:42:09.754Z" class="text-[#5f6368]">Saturday, 2 January 2027</time>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold text-[#1f1f1f] tracking-tight">
           India Air Quality Index (NAQI Scale): NASA GEOS-CF v2 Model
