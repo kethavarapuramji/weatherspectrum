@@ -1,0 +1,28 @@
+{
+  "name": "Weather Spectrum",
+  "short_name": "WeatherSpectrum",
+  "description": "Live India rain and wind forecast map, 10-day city forecasts, Indian airport METARs, and NASA GEOS-CF v2 air quality on CPCB NAQI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020712",
+  "theme_color": "#020712",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-48x48.png?v=2",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

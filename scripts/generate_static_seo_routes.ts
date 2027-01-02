@@ -1269,6 +1269,32 @@ const radarMainHubFaqs = [
 ];
 
 // 1e. National Weather Forecast Hub Content & FAQs (/weather/)
+const escCityHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const allIndexedCities = CITIES.filter(c => c.id !== 'india' && c.id !== 'all-india');
+const citiesByState = new Map<string, typeof allIndexedCities>();
+for (const c of allIndexedCities) {
+  const st = c.state || 'India';
+  const arr = citiesByState.get(st) || [];
+  arr.push(c);
+  citiesByState.set(st, arr);
+}
+const allIndiaCityDirectoryHtml = [...citiesByState.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([st, list]) => {
+    const links = list
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(c => `<a href="/weather/${c.id}/" class="px-2.5 py-1 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">${escCityHtml(c.name)}</a>`)
+      .join('\n            ');
+    return `        <div>
+          <h4 class="font-bold text-[#1B4DE4] text-xs uppercase tracking-wider mb-2">${escCityHtml(st)} (${list.length})</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${links}
+          </div>
+        </div>`;
+  })
+  .join('\n\n');
+
 const weatherMainHubContent = `
   <section class="space-y-6">
     <div class="p-6 rounded-2xl bg-[#020712] border border-blue-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
@@ -1351,6 +1377,17 @@ const weatherMainHubContent = `
             <a href="/weather/raipur/" class="px-3 py-1.5 rounded-full bg-[#F4F5F7] hover:bg-[#EEF2FF] text-[#1f1f1f] border border-gray-200">Raipur</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Complete State-Wise City Directory (${allIndexedCities.length} Cities) -->
+    <section class="bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
+      <div class="border-b border-gray-200 pb-3">
+        <h3 class="text-base font-bold text-[#1f1f1f]">Complete India City Forecast Directory (${allIndexedCities.length} Cities)</h3>
+        <p class="text-xs text-[#5f6368]">Browse every indexed Indian city by state or union territory for live 10-day numerical forecasts and NASA GEOS-CF v2 NAQI air quality.</p>
+      </div>
+      <div class="space-y-4 text-xs">
+${allIndiaCityDirectoryHtml}
       </div>
     </section>
   </section>
@@ -1631,7 +1668,7 @@ const priorityHubs = [
   },
   {
     route: '/privacy/',
-    title: 'Privacy Policy | Weather Spectrum',
+    title: 'Privacy Policy & Data Handling Notice | Weather Spectrum',
     description: 'Privacy Policy and data protection terms for Weather Spectrum open-data meteorological services headquartered in Chennai, Tamil Nadu.',
     h1: 'Privacy Policy — Weather Spectrum',
     h2: 'User Privacy, GPS Geolocation Safeguards & Data Ethics (Chennai HQ)',
@@ -1643,11 +1680,11 @@ const priorityHubs = [
     breadcrumbs: [
       { name: 'Privacy Policy', url: `${HOST}/privacy/` }
     ],
-    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">If you have questions about how Weather Spectrum (headquartered in Chennai, Tamil Nadu) handles browser-side preferences, optional geolocation requests, or server logs, please reach out through our <a href="/contact/" class="text-[#003399] underline">Contact page</a>. We review and update this policy whenever platform capabilities or applicable Indian data protection standards evolve.</p>'
+    extraContent: '<section class="space-y-3 text-sm text-[#5f6368] leading-relaxed mt-4"><h3 class="text-base font-bold text-[#1f1f1f]">Browser Storage &amp; Optional Location Access</h3><p>Weather Spectrum works without requiring an account or sign-in. Saved city preferences and display settings stay inside your own browser storage. Optional GPS geolocation is requested strictly when you click the locate button, is processed to match the nearest city forecast, and is never sold to third-party brokers.</p><h3 class="text-base font-bold text-[#1f1f1f]">Edge Logging &amp; Security Controls</h3><p>Static pages and API requests are served through Cloudflare edge infrastructure. Basic operational logs (such as HTTP status codes and metered B2B API key usage counters hashed with SHA-256) support reliability, abuse prevention, and quota enforcement.</p><h3 class="text-base font-bold text-[#1f1f1f]">Inquiries &amp; Policy Updates</h3><p>If you have questions about how Weather Spectrum (headquartered in Chennai, Tamil Nadu) handles browser-side preferences, optional geolocation requests, or server logs, please reach out through our <a href="/contact/" class="text-[#003399] underline">Contact page</a>. We review and update this policy whenever platform capabilities or applicable Indian data protection standards evolve.</p></section>'
   },
   {
     route: '/terms/',
-    title: 'Terms of Service | Weather Spectrum',
+    title: 'Terms of Service & Open Data Licensing | Weather Spectrum',
     description: 'Terms of Service, commercial-safe open-data attribution (NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC, WMO GTS METAR, NHC/EONET), and disclaimers.',
     h1: 'Terms of Service — Weather Spectrum',
     h2: 'Open-Data Attribution, Operational Limitations & Guidelines (Chennai HQ)',
@@ -1659,7 +1696,7 @@ const priorityHubs = [
     breadcrumbs: [
       { name: 'Terms of Service', url: `${HOST}/terms/` }
     ],
-    extraContent: '<p class="text-sm text-[#5f6368] leading-relaxed mt-4">Weather Spectrum (headquartered in Chennai, Tamil Nadu) distributes information adapted from public-domain and permissive open-license sources: NOAA NCEP GFS/GEFS, MET Norway Locationforecast 2.0 (CC BY 4.0), NASA GMAO GEOS-CF v2 (scored on Indian CPCB NAQI breakpoints), EUMETSAT Meteosat-9 IODC IR WMS, WMO GTS Aviation METARs (all active Indian ICAO airports, ~68+ live), and NOAA NHC / NASA EONET v3. Numerical forecasts and modelled grids carry inherent uncertainty and are not statutory warnings. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p>'
+    extraContent: '<section class="space-y-3 text-sm text-[#5f6368] leading-relaxed mt-4"><h3 class="text-base font-bold text-[#1f1f1f]">Permissible Use &amp; Attribution</h3><p>Weather Spectrum (headquartered in Chennai, Tamil Nadu) distributes information adapted from public-domain and permissive open-license sources: NOAA NCEP GFS/GEFS, MET Norway Locationforecast 2.0 (CC BY 4.0), NASA GMAO GEOS-CF v2 (scored on Indian CPCB NAQI breakpoints), EUMETSAT Meteosat-9 IODC IR WMS, WMO GTS Aviation METARs (all active Indian ICAO airports, ~68+ live), and NOAA NHC / NASA EONET v3. Automated B2B access requires an issued API key submitted via HTTP header.</p><h3 class="text-base font-bold text-[#1f1f1f]">Operational Limitations &amp; Official Advisories</h3><p>Numerical weather prediction grids and modelled air-quality indices carry inherent uncertainty, especially for localized convective storms and coastal sea-breeze cells, and are not statutory warnings. For critical aviation, maritime, or emergency decisions, always consult official India Meteorological Department (IMD) bulletins and local disaster management authorities.</p><h3 class="text-base font-bold text-[#1f1f1f]">Service Availability</h3><p>Upstream public-domain feeds are mirrored on a best-effort basis. Endpoints may be throttled, updated, or temporarily unavailable during upstream agency maintenance or severe network disruption.</p></section>'
   }
 ];
 

@@ -429,7 +429,13 @@ export async function onRequest(context) {
   if (url.hostname === 'www.weatherspectrum.in' || url.protocol === 'http:') {
     url.hostname = 'weatherspectrum.in';
     url.protocol = 'https:';
-    return Response.redirect(url.toString(), 301);
+    return new Response(null, {
+      status: 301,
+      headers: {
+        'Location': url.toString(),
+        'Cache-Control': 'public, max-age=86400, s-maxage=86400'
+      }
+    });
   }
 
   // 2. Protect staging / preview domains (*.pages.dev) from Google Search indexing
@@ -473,7 +479,7 @@ export async function onRequest(context) {
   ]);
   if (
     unusedPaths404.has(url.pathname.toLowerCase()) ||
-    (url.pathname.startsWith('/.well-known/') && url.pathname !== '/.well-known/ai-catalog.json')
+    (url.pathname.startsWith('/.well-known/') && url.pathname !== '/.well-known/ai-catalog.json' && url.pathname !== '/.well-known/security.txt')
   ) {
     return new Response('Not Found', {
       status: 404,
@@ -661,6 +667,36 @@ export async function onRequest(context) {
     );
   }
 
+  // 5c. Serve canonical apex HTML GET responses from Cloudflare Edge Cache (low TTFB)
+  const edgeCache = typeof caches !== 'undefined' && caches && caches.default ? caches.default : null;
+  const isCacheableHtmlReq = Boolean(
+    edgeCache &&
+    context.request.method === 'GET' &&
+    url.hostname === 'weatherspectrum.in' &&
+    !isApiOrInternal &&
+    (!hasFileExt || url.pathname === '/index.html') &&
+    (VALID_STATIC_ROUTES.has(url.pathname) || isValidCityRoute) &&
+    url.pathname !== '/googlecec4dadabc60ab15' &&
+    url.pathname !== '/googlecec4dadabc60ab15.html'
+  );
+  const edgeCacheKey = isCacheableHtmlReq
+    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=3`, { method: 'GET' })
+    : null;
+  if (edgeCacheKey) {
+    try {
+      const cachedRes = await edgeCache.match(edgeCacheKey);
+      if (cachedRes) {
+        const hitHeaders = new Headers(cachedRes.headers);
+        hitHeaders.set('X-Edge-Cache', 'HIT');
+        return new Response(cachedRes.body, {
+          status: cachedRes.status,
+          statusText: cachedRes.statusText,
+          headers: hitHeaders
+        });
+      }
+    } catch {}
+  }
+
   // Pass through to next handler or static asset
   const response = await context.next();
 
@@ -727,11 +763,25 @@ export async function onRequest(context) {
     !contentType.includes('application/json') &&
     (contentType.includes('text/html') || url.pathname.endsWith('/') || !url.pathname.includes('.'));
   if (isHtml) {
-    newHeaders.set('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
-    newHeaders.set('CDN-Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-    newHeaders.set('Cloudflare-CDN-Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    newHeaders.set('Vary', 'Accept-Encoding');
+    newHeaders.set('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=86400');
+    newHeaders.set('CDN-Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+    newHeaders.set('Cloudflare-CDN-Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
     modified = true;
   }
+
+  const storeEdgeCache = (res) => {
+    if (edgeCacheKey && isHtml && res.status === 200) {
+      try {
+        const toCache = res.clone();
+        const putPromise = edgeCache.put(edgeCacheKey, toCache).catch(() => {});
+        if (typeof context.waitUntil === 'function') {
+          context.waitUntil(putPromise);
+        }
+      } catch {}
+    }
+    return res;
+  };
 
   // 8. Edge HTMLRewriter: Sync head metadata only — NEVER delete or overwrite SSR body content
   if (isHtml && response.status === 200 && typeof HTMLRewriter !== 'undefined') {
@@ -883,6 +933,11 @@ export async function onRequest(context) {
             el.setAttribute('href', canonicalUrl);
           }
         })
+        .on('link[rel="alternate"][hreflang]', {
+          element(el) {
+            el.setAttribute('href', canonicalUrl);
+          }
+        })
         .on('meta[property="og:title"]', {
           element(el) {
             el.setAttribute('content', pageTitle);
@@ -916,11 +971,6 @@ export async function onRequest(context) {
 
       if (cityH1) {
         rewriter
-          .on('#home-faq-schema', {
-            element(el) {
-              el.remove();
-            }
-          })
           .on('#static-home h1', {
             element(el) {
               el.setInnerContent(cityH1);
@@ -948,20 +998,24 @@ export async function onRequest(context) {
           });
       }
 
-      return rewriter.transform(new Response(response.body, {
+      if (edgeCacheKey) newHeaders.set('X-Edge-Cache', 'MISS');
+      const transformed = rewriter.transform(new Response(response.body, {
         status: response.status,
         statusText: response.statusText,
         headers: newHeaders
       }));
+      return storeEdgeCache(transformed);
     }
   }
 
   if (modified) {
-    return new Response(response.body, {
+    if (edgeCacheKey && isHtml && response.status === 200) newHeaders.set('X-Edge-Cache', 'MISS');
+    const out = new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
       headers: newHeaders
     });
+    return storeEdgeCache(out);
   }
 
   return response;

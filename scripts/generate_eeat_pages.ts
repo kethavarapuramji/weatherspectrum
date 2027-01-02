@@ -18,6 +18,7 @@ interface EeatPageConfig {
   publishedDate?: string;
   readTime?: string;
   breadcrumbs: { name: string; url: string }[];
+  extraGraphNodes?: Record<string, unknown>[];
   contentHtml: string;
 }
 
@@ -744,8 +745,8 @@ const pages: EeatPageConfig[] = [
   // ==========================================
   {
     slug: 'verification',
-    schemaType: 'WebPage',
-    title: 'Live Forecast Verification | Weather Spectrum',
+    schemaType: 'TechArticle',
+    title: 'Live METAR Forecast Verification Scores | Weather Spectrum',
     description: 'Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations.',
     h1: 'Forecast Verification Scorecard: GFS vs ECMWF vs Indian METARs',
     categoryBadge: 'Live Accuracy Audit',
@@ -754,6 +755,19 @@ const pages: EeatPageConfig[] = [
     breadcrumbs: [
       { name: 'Home', url: `${HOST}/` },
       { name: 'Verification', url: `${HOST}/verification/` }
+    ],
+    extraGraphNodes: [
+      {
+        '@type': 'Dataset',
+        '@id': `${HOST}/verification/#dataset`,
+        name: 'Weather Spectrum Indian METAR Forecast Verification Dataset',
+        description: 'Rolling daily verification metrics (MAE, RMSE, bias) comparing NOAA GFS 0.25° and ECMWF IFS 0.25° cycles against Indian ICAO airport METAR observations.',
+        url: `${HOST}/verification/`,
+        license: `${HOST}/terms/`,
+        isAccessibleForFree: true,
+        variableMeasured: ['MAE', 'RMSE', 'Bias', 'Temperature', 'Wind Speed'],
+        creator: { '@id': `${HOST}/#organization` }
+      }
     ],
     contentHtml: `
       <section class="space-y-6 text-sm sm:text-base text-[#2d3748] leading-relaxed">
@@ -1029,7 +1043,7 @@ const pages: EeatPageConfig[] = [
   {
     slug: 'b2b-api',
     schemaType: 'WebPage',
-    title: 'B2B Weather API Docs | Weather Spectrum',
+    title: 'B2B Weather & Energy Forecast API Docs | Weather Spectrum',
     description: 'Authenticated NOAA GFS/GEFS energy telemetry (80m/100m wind, DSWRF, spread) and ECMWF IFS 0.25° Open Data API for Indian B2B teams.',
     h1: 'Weather Spectrum B2B API Documentation',
     categoryBadge: 'Enterprise & Pilot API',
@@ -1038,6 +1052,25 @@ const pages: EeatPageConfig[] = [
     breadcrumbs: [
       { name: 'Home', url: `${HOST}/` },
       { name: 'B2B API', url: `${HOST}/b2b-api/` }
+    ],
+    extraGraphNodes: [
+      {
+        '@type': 'WebAPI',
+        '@id': `${HOST}/b2b-api/#webapi`,
+        name: 'Weather Spectrum B2B Forecast API',
+        description: 'Authenticated OpenAPI 3.1 service delivering NOAA GFS 0.25° solar/wind fields, GEFS 0.5° ensemble spread, and ECMWF IFS 0.25° forecasts across Indian ICAO airports.',
+        url: `${HOST}/b2b-api/`,
+        documentation: `${HOST}/openapi.json`,
+        provider: { '@id': `${HOST}/#organization` }
+      },
+      {
+        '@type': 'Service',
+        '@id': `${HOST}/b2b-api/#service`,
+        name: 'Weather & Renewable Energy Forecast API',
+        serviceType: 'Meteorological Data API',
+        areaServed: { '@type': 'Country', name: 'India' },
+        provider: { '@id': `${HOST}/#organization` }
+      }
     ],
     contentHtml: `
       <section class="space-y-6 text-sm sm:text-base text-[#2d3748] leading-relaxed">
@@ -1238,7 +1271,7 @@ function buildFullHtml(cfg: EeatPageConfig): string {
       {
         "@type": "BreadcrumbList",
         "itemListElement": ${JSON.stringify(breadcrumbElements, null, 2)}
-      }
+      }${cfg.extraGraphNodes && cfg.extraGraphNodes.length > 0 ? `,\n${cfg.extraGraphNodes.map(n => JSON.stringify(n, null, 2)).join(',\n')}` : ''}
     ]
   }
   </script>

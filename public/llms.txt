@@ -20,7 +20,7 @@ Weather Spectrum is an independent Indian meteorological platform founded and ma
 - [Delhi NCR Forecast](https://weatherspectrum.in/weather/delhi/): Capital region forecast and boundary-layer outlook.
 - [Visakhapatnam Forecast](https://weatherspectrum.in/weather/vizag/): Coastal Andhra forecast and marine/cyclone context.
 - [Bengaluru Forecast](https://weatherspectrum.in/weather/bangalore/): Deccan plateau hourly temperature and rain probability forecast.
-- [Delhi Air Quality Index](https://weatherspectrum.in/aqi/delhi/): NASA GMAO GEOS-CF v2 (0.25° hourly chemistry model) scored on India's official CPCB NAQI scale.
+- [Delhi Air Quality Index](https://weatherspectrum.in/weather/delhi/?tab=aqi): NASA GMAO GEOS-CF v2 (0.25° hourly chemistry model) scored on India's official CPCB NAQI scale.
 
 ## Verified Production Data Sources & Licenses
 

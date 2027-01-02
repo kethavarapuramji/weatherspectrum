@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Live Forecast Verification | Weather Spectrum</title>
+  <title>Live METAR Forecast Verification Scores | Weather Spectrum</title>
   <meta name="description" content="Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations." />
   <meta name="author" content="Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -13,7 +13,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://weatherspectrum.in/verification/" />
-  <meta property="og:title" content="Live Forecast Verification | Weather Spectrum" />
+  <meta property="og:title" content="Live METAR Forecast Verification Scores | Weather Spectrum" />
   <meta property="og:description" content="Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/verification/" />
-  <meta name="twitter:title" content="Live Forecast Verification | Weather Spectrum" />
+  <meta name="twitter:title" content="Live METAR Forecast Verification Scores | Weather Spectrum" />
   <meta name="twitter:description" content="Rolling MAE, RMSE, and bias comparing NOAA GFS 0.25° and ECMWF IFS 0.25° forecasts against archived Indian ICAO airport METAR observations." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
+        "@type": "TechArticle",
         "@id": "https://weatherspectrum.in/verification/#article",
         "url": "https://weatherspectrum.in/verification/",
         "headline": "Forecast Verification Scorecard: GFS vs ECMWF vs Indian METARs",
@@ -87,7 +87,26 @@
     "item": "https://weatherspectrum.in/verification/"
   }
 ]
-      }
+      },
+{
+  "@type": "Dataset",
+  "@id": "https://weatherspectrum.in/verification/#dataset",
+  "name": "Weather Spectrum Indian METAR Forecast Verification Dataset",
+  "description": "Rolling daily verification metrics (MAE, RMSE, bias) comparing NOAA GFS 0.25° and ECMWF IFS 0.25° cycles against Indian ICAO airport METAR observations.",
+  "url": "https://weatherspectrum.in/verification/",
+  "license": "https://weatherspectrum.in/terms/",
+  "isAccessibleForFree": true,
+  "variableMeasured": [
+    "MAE",
+    "RMSE",
+    "Bias",
+    "Temperature",
+    "Wind Speed"
+  ],
+  "creator": {
+    "@id": "https://weatherspectrum.in/#organization"
+  }
+}
     ]
   }
   </script>

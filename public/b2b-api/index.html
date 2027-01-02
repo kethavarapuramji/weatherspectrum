@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>B2B Weather API Docs | Weather Spectrum</title>
+  <title>B2B Weather & Energy Forecast API Docs | Weather Spectrum</title>
   <meta name="description" content="Authenticated NOAA GFS/GEFS energy telemetry (80m/100m wind, DSWRF, spread) and ECMWF IFS 0.25° Open Data API for Indian B2B teams." />
   <meta name="author" content="Seetaramjee Kethavarapu (Veteran IAF Meteorologist, M.Sc. Physics)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -13,7 +13,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://weatherspectrum.in/b2b-api/" />
-  <meta property="og:title" content="B2B Weather API Docs | Weather Spectrum" />
+  <meta property="og:title" content="B2B Weather & Energy Forecast API Docs | Weather Spectrum" />
   <meta property="og:description" content="Authenticated NOAA GFS/GEFS energy telemetry (80m/100m wind, DSWRF, spread) and ECMWF IFS 0.25° Open Data API for Indian B2B teams." />
   <meta property="og:image" content="https://weatherspectrum.in/og-cover.png" />
   <meta property="og:image:width" content="1200" />
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://weatherspectrum.in/b2b-api/" />
-  <meta name="twitter:title" content="B2B Weather API Docs | Weather Spectrum" />
+  <meta name="twitter:title" content="B2B Weather & Energy Forecast API Docs | Weather Spectrum" />
   <meta name="twitter:description" content="Authenticated NOAA GFS/GEFS energy telemetry (80m/100m wind, DSWRF, spread) and ECMWF IFS 0.25° Open Data API for Indian B2B teams." />
   <meta name="twitter:image" content="https://weatherspectrum.in/og-cover.png" />
 
@@ -87,7 +87,31 @@
     "item": "https://weatherspectrum.in/b2b-api/"
   }
 ]
-      }
+      },
+{
+  "@type": "WebAPI",
+  "@id": "https://weatherspectrum.in/b2b-api/#webapi",
+  "name": "Weather Spectrum B2B Forecast API",
+  "description": "Authenticated OpenAPI 3.1 service delivering NOAA GFS 0.25° solar/wind fields, GEFS 0.5° ensemble spread, and ECMWF IFS 0.25° forecasts across Indian ICAO airports.",
+  "url": "https://weatherspectrum.in/b2b-api/",
+  "documentation": "https://weatherspectrum.in/openapi.json",
+  "provider": {
+    "@id": "https://weatherspectrum.in/#organization"
+  }
+},
+{
+  "@type": "Service",
+  "@id": "https://weatherspectrum.in/b2b-api/#service",
+  "name": "Weather & Renewable Energy Forecast API",
+  "serviceType": "Meteorological Data API",
+  "areaServed": {
+    "@type": "Country",
+    "name": "India"
+  },
+  "provider": {
+    "@id": "https://weatherspectrum.in/#organization"
+  }
+}
     ]
   }
   </script>

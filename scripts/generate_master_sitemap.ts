@@ -5,12 +5,16 @@ import { CITIES } from '../src/data/cities';
 const HOST = 'https://weatherspectrum.in';
 const TODAY = new Date().toISOString().split('T')[0];
 
-function buildUrlSetXml(urls: string[]): string {
+function buildUrlSetXml(urls: string[], includeLastmod = true): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `  <url>
+${urls.map(url => includeLastmod
+    ? `  <url>
     <loc>${url}</loc>
     <lastmod>${TODAY}</lastmod>
+  </url>`
+    : `  <url>
+    <loc>${url}</loc>
   </url>`).join('\n')}
 </urlset>
 `;
@@ -53,9 +57,9 @@ CITIES.filter(c => c.id !== 'india' && c.id !== 'all-india').forEach(c => {
 
 const publicDir = path.join(process.cwd(), 'public');
 
-// Write Child Sitemaps (Single-Shell: unified /weather/{city}/ canonical URLs only)
-fs.writeFileSync(path.join(publicDir, 'sitemap-core.xml'), buildUrlSetXml(coreUrls).trim() + '\n', 'utf-8');
-fs.writeFileSync(path.join(publicDir, 'sitemap-weather.xml'), buildUrlSetXml(weatherUrls).trim() + '\n', 'utf-8');
+// Write Child Sitemaps (Single-Shell: unified /weather/{city}/ canonical URLs only; omit uniform build-date lastmod on dynamic city routes)
+fs.writeFileSync(path.join(publicDir, 'sitemap-core.xml'), buildUrlSetXml(coreUrls, true).trim() + '\n', 'utf-8');
+fs.writeFileSync(path.join(publicDir, 'sitemap-weather.xml'), buildUrlSetXml(weatherUrls, false).trim() + '\n', 'utf-8');
 
 // Build Parent Sitemap Index
 const childSitemaps = [
