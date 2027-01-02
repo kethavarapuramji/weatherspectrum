@@ -135,7 +135,7 @@ export const TopBarPills: React.FC<TopBarPillsProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-30 pt-3 pb-2 px-5 sm:px-8 lg:px-10 pointer-events-none">
+    <header className="sticky top-0 z-30 py-3 px-5 sm:px-8 lg:px-10 bg-[#020712]/80 backdrop-blur-md border-b border-gray-100 pointer-events-none">
       <div className="w-full max-w-[1540px] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3 pointer-events-auto">
           {/* Mobile Brandmark */}
@@ -311,8 +311,14 @@ export const TopBarPills: React.FC<TopBarPillsProps> = ({
           </div>
         </div>
 
-        {/* Subtle Utility Pills (Mobile °C/°F + Refresh) */}
+        {/* Utility Pills (API CTA + Mobile °C/°F + Refresh) */}
         <div className="flex items-center gap-2 pointer-events-auto">
+          <a
+            href="/b2b-api/"
+            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-[#1B4DE4] hover:bg-blue-700 text-white text-[13px] font-bold whitespace-nowrap transition-colors"
+          >
+            Get Weather API
+          </a>
           <button
             onClick={onToggleTempUnit}
             className="md:hidden px-3.5 py-2.5 rounded-full bg-white border border-gray-200/80 shadow-sm text-[13px] font-semibold text-[#1f1f1f]"
@@ -323,7 +329,8 @@ export const TopBarPills: React.FC<TopBarPillsProps> = ({
             onClick={onRefresh}
             disabled={isRefreshing}
             title="Refresh Live Weather Telemetry"
-            className="p-3 rounded-full bg-white hover:bg-[#F4F5F7] border border-gray-200/80 shadow-[0_4px_14px_rgba(0,0,0,0.06)] text-[#1f1f1f] transition-colors cursor-pointer disabled:opacity-50"
+            aria-label="Refresh Live Weather Telemetry"
+            className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#F4F5F7] border border-gray-200/80 shadow-[0_4px_14px_rgba(0,0,0,0.06)] text-[#1f1f1f] transition-colors cursor-pointer disabled:opacity-50"
           >
             <RotateCw className={`w-4.5 h-4.5 ${isRefreshing ? 'animate-spin text-[#1B4DE4]' : ''}`} />
           </button>

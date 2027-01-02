@@ -102,7 +102,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           </div>
         </button>
 
-        {/* Primary Vertical Navigation (+15% font scaling) */}
+        {/* Primary Vertical Navigation */}
+        <div className="px-3 mb-1.5 text-[10.5px] font-bold text-[#5f6368] uppercase tracking-wider">
+          Weather
+        </div>
         <nav className="flex flex-col gap-1.5" aria-label="Primary Sidebar Navigation">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
@@ -110,12 +113,15 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
               <button
                 key={item.id}
                 onClick={() => onSelectSection(item.id)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-[15px] transition-colors cursor-pointer text-left ${
+                className={`relative w-full flex items-center gap-3 px-3.5 py-2.5 min-h-[44px] rounded-xl text-[15px] transition-colors cursor-pointer text-left ${
                   isActive
                     ? 'bg-[#F2F4F8] text-[#1B4DE4] font-semibold'
                     : 'text-[#1f1f1f] hover:bg-[#F7F8FA] font-medium'
                 }`}
               >
+                {isActive && (
+                  <span aria-hidden="true" className="absolute left-0 top-2.5 bottom-2.5 w-[3.5px] rounded-full bg-[#1B4DE4]" />
+                )}
                 <span className={isActive ? 'text-[#1B4DE4]' : 'text-[#5f6368]'}>
                   {item.icon}
                 </span>
@@ -134,6 +140,31 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             <span>WeatherSpectrum Blog</span>
           </a>
         </nav>
+
+        {/* B2B Data API Spotlight */}
+        <div className="mt-6 rounded-2xl bg-[#EEF2FF] border border-gray-200 p-3.5 space-y-2">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0B162C] text-[10px] font-bold tracking-wider uppercase text-cyan-300">
+            B2B Data API
+          </span>
+          <div className="text-[14px] font-extrabold text-[#1f1f1f] leading-snug">
+            Solar &amp; Logistics API
+          </div>
+          <p className="text-[11.5px] text-[#4B5563] leading-snug">
+            350+ cities · JSON · SLA-ready
+          </p>
+          <a
+            href="/verification/"
+            className="block text-[11.5px] font-semibold text-emerald-700 hover:underline"
+          >
+            Live accuracy benchmark
+          </a>
+          <a
+            href="/b2b-api/"
+            className="w-full inline-flex items-center justify-center min-h-[38px] px-3 py-1.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-700 text-white text-[12px] font-bold transition-colors"
+          >
+            View API &amp; Pricing →
+          </a>
+        </div>
 
         {/* Unit Settings Combo Boxes */}
         <div className="mt-auto pt-4 space-y-2.5">
@@ -183,9 +214,10 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
             </div>
           </div>
 
-          <div className="px-2 py-1 flex items-center gap-1.5 text-[12px] text-[#5f6368]">
-            <Clock className="w-4 h-4" />
-            <span>{istTime || 'Live'} IST</span>
+          <div className="px-2 py-1 flex items-center gap-2 text-[12px] text-[#5f6368]">
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <Clock className="w-3.5 h-3.5 shrink-0" />
+            <span>Live · {istTime || 'Now'} IST</span>
           </div>
         </div>
       </aside>
