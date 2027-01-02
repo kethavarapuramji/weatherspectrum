@@ -141,31 +141,6 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           </a>
         </nav>
 
-        {/* B2B Data API Spotlight */}
-        <div className="mt-6 rounded-2xl bg-[#EEF2FF] border border-gray-200 p-3.5 space-y-2">
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#0B162C] text-[10px] font-bold tracking-wider uppercase text-cyan-300">
-            B2B Data API
-          </span>
-          <div className="text-[14px] font-extrabold text-[#1f1f1f] leading-snug">
-            Solar &amp; Logistics API
-          </div>
-          <p className="text-[11.5px] text-[#4B5563] leading-snug">
-            350+ cities · JSON · SLA-ready
-          </p>
-          <a
-            href="/verification/"
-            className="block text-[11.5px] font-semibold text-emerald-700 hover:underline"
-          >
-            Live accuracy benchmark
-          </a>
-          <a
-            href="/b2b-api/"
-            className="w-full inline-flex items-center justify-center min-h-[38px] px-3 py-1.5 rounded-xl bg-[#1B4DE4] hover:bg-blue-700 text-white text-[12px] font-bold transition-colors"
-          >
-            View API &amp; Pricing →
-          </a>
-        </div>
-
         {/* Unit Settings Combo Boxes */}
         <div className="mt-auto pt-4 space-y-2.5">
           <div className="rounded-2xl bg-[#F8F9FA] p-3 border border-gray-200/80 shadow-xs space-y-2.5">

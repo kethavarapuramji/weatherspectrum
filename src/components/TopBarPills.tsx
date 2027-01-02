@@ -311,14 +311,8 @@ export const TopBarPills: React.FC<TopBarPillsProps> = ({
           </div>
         </div>
 
-        {/* Utility Pills (API CTA + Mobile °C/°F + Refresh) */}
+        {/* Utility Pills (Mobile °C/°F + Refresh) */}
         <div className="flex items-center gap-2 pointer-events-auto">
-          <a
-            href="/b2b-api/"
-            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-[#1B4DE4] hover:bg-blue-700 text-white text-[13px] font-bold whitespace-nowrap transition-colors"
-          >
-            Get Weather API
-          </a>
           <button
             onClick={onToggleTempUnit}
             className="md:hidden px-3.5 py-2.5 rounded-full bg-white border border-gray-200/80 shadow-sm text-[13px] font-semibold text-[#1f1f1f]"

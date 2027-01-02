@@ -47,7 +47,6 @@ function attachLocalApiMiddlewares(server: any) {
       '/waterlogging-risk',
       '/radar-status',
       '/verification',
-      '/b2b-api',
     ];
     if (staticPrefixes.some((p) => cleanPath === p || cleanPath.startsWith(`${p}/`))) {
       const rel = cleanPath.replace(/^\/+/, '');

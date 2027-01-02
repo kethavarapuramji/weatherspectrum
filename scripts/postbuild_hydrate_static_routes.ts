@@ -84,7 +84,6 @@ const STATIC_CSS_ONLY_DIRS = new Set([
   'privacy',
   'terms',
   'verification',
-  'b2b-api',
 ]);
 
 const SKIP_SPA_INJECTION_DIRS = new Set([

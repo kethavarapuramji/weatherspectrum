@@ -153,7 +153,7 @@ const pages: EeatPageConfig[] = [
             </h2>
             <ul class="text-sm space-y-2.5 text-gray-700 list-disc list-inside">
               <li><strong>Data Provenance &amp; Licensing Clarifications:</strong> Questions about upstream open feeds (NOAA GFS/GEFS, MET Norway CC BY 4.0, NASA GEOS-CF v2, EUMETSAT IODC, WMO GTS METARs).</li>
-              <li><strong>Operational &amp; B2B Inquiries:</strong> Renewable energy forecasting discussions, maritime/coastal briefings, aviation weather lectures, and pilot scoping.</li>
+              <li><strong>Operational Inquiries:</strong> Renewable energy forecasting discussions, maritime/coastal briefings, and aviation weather lectures.</li>
               <li><strong>Technical Bug Reports:</strong> Noticing an issue with data loading or geolocation? Let us know the browser and city so we can patch it immediately.</li>
             </ul>
           </div>
@@ -606,7 +606,7 @@ const pages: EeatPageConfig[] = [
         <h2 class="text-xl font-bold text-[#1f1f1f] pt-2">5. Engineering Roadmap (Not Yet Live in Production)</h2>
         <ul class="space-y-1.5 list-disc list-inside text-sm text-gray-700">
           <li>Append-only historical cycle archiving &amp; automated rolling MAE/RMSE/bias verification scorecard against all active Indian METAR airports.</li>
-          <li>Additional GFS/GEFS variables for renewable energy &amp; industrial B2B ops: <code>DSWRF</code> solar irradiance, 80m/100m hub-height winds, <code>GUST</code>, <code>VIS</code>, <code>PRMSL</code>, and GEFS ensemble spread (P10/P50/P90).</li>
+          <li>Additional GFS/GEFS variables: <code>DSWRF</code> solar irradiance, 80m/100m hub-height winds, <code>GUST</code>, <code>VIS</code>, <code>PRMSL</code>, and GEFS ensemble spread (P10/P50/P90).</li>
           <li>Direct North Indian Ocean cyclone advisory ingestion (JTWC / RSMC vortex tracking) and NOAA WaveWatch III / ECWAM marine wave feeds.</li>
           <li>Direct ECMWF Open Data (IFS / AIFS, CC BY 4.0) mirroring into R2 for multi-model blending and SLA resilience.</li>
         </ul>
@@ -655,7 +655,7 @@ const pages: EeatPageConfig[] = [
                 <td class="p-3">MET Norway</td>
                 <td class="p-3">CC BY 4.0 (attribution required)</td>
                 <td class="p-3"><code>/api/weather</code> (pressure, wind dir, fallback)</td>
-                <td class="p-3">Point forecast fallback; heavy B2B scaling planned via direct ECMWF Open Data.</td>
+                <td class="p-3">Point forecast fallback; higher-volume scaling planned via direct ECMWF Open Data.</td>
               </tr>
               <tr>
                 <td class="p-3 font-bold text-[#003399]">GEOS-CF v2 (0.25° Hourly)</td>
@@ -1043,154 +1043,6 @@ const pages: EeatPageConfig[] = [
         </script>
       </section>
     `
-  },
-
-  // ==========================================
-  // 9. B2B API DOCUMENTATION (OPENAPI 3.1)
-  // ==========================================
-  {
-    slug: 'b2b-api',
-    schemaType: 'WebPage',
-    title: 'B2B Weather & Energy Forecast API Docs | Weather Spectrum',
-    description: 'Authenticated NOAA GFS/GEFS energy telemetry (80m/100m wind, DSWRF, spread) and ECMWF IFS 0.25° Open Data API for Indian B2B teams.',
-    h1: 'Weather Spectrum B2B API Documentation',
-    categoryBadge: 'Enterprise & Pilot API',
-    publishedDate: 'December 2026',
-    readTime: '4 min read',
-    breadcrumbs: [
-      { name: 'Home', url: `${HOST}/` },
-      { name: 'B2B API', url: `${HOST}/b2b-api/` }
-    ],
-    extraGraphNodes: [
-      {
-        '@type': 'WebAPI',
-        '@id': `${HOST}/b2b-api/#webapi`,
-        name: 'Weather Spectrum B2B Forecast API',
-        description: 'Authenticated OpenAPI 3.1 service delivering NOAA GFS 0.25° solar/wind fields, GEFS 0.5° ensemble spread, and ECMWF IFS 0.25° forecasts across Indian ICAO airports.',
-        url: `${HOST}/b2b-api/`,
-        documentation: `${HOST}/openapi.json`,
-        provider: { '@id': `${HOST}/#organization` }
-      },
-      {
-        '@type': 'Service',
-        '@id': `${HOST}/b2b-api/#service`,
-        name: 'Weather & Renewable Energy Forecast API',
-        serviceType: 'Meteorological Data API',
-        areaServed: { '@type': 'Country', name: 'India' },
-        provider: { '@id': `${HOST}/#organization` }
-      }
-    ],
-    contentHtml: `
-      <section class="space-y-6 text-sm sm:text-base text-[#2d3748] leading-relaxed">
-        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
-          <p class="text-sm text-gray-700">
-            Access authenticated <strong>NOAA GFS 0.25°</strong> energy telemetry (<code>dswrf</code>, <code>80m</code>/<code>100m</code> hub-height winds, gusts, PRMSL, visibility), <strong>GEFS 0.5°</strong> ensemble 1-sigma spread, and <strong>ECMWF IFS 0.25° (CC BY 4.0)</strong> forecasts across active Indian ICAO airports via private Cloudflare R2 storage and D1-metered API keys.
-          </p>
-          <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
-            <!--email_off--><a href="mailto:contact@weatherspectrum.in?subject=WeatherSpectrum%20B2B%20API%20Pilot%20Request" class="px-4 py-2 rounded-xl bg-[#003399] hover:bg-blue-800 text-white">Request Pilot API Key</a><!--/email_off-->
-            <a href="/openapi.json" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 border border-gray-200">Download OpenAPI 3.1 JSON</a>
-            <a href="/verification/" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200">View Live Accuracy Scorecard</a>
-          </div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
-          <h2 class="text-lg font-bold text-[#1f1f1f]">1. Authentication &amp; Key Security</h2>
-          <p class="text-sm text-gray-700">
-            Send your issued key strictly in an HTTP header (keys are stored only as salted <code>SHA-256</code> hashes, support instant revocation, and enforce atomic daily quotas):
-          </p>
-          <ul class="list-disc list-inside text-xs sm:text-sm text-gray-700 space-y-1">
-            <li><code>Authorization: Bearer ws_live_&lt;keyId&gt;_&lt;secret&gt;</code> (recommended)</li>
-            <li><code>X-API-Key: ws_live_&lt;keyId&gt;_&lt;secret&gt;</code> (equivalent alternative)</li>
-            <li><strong>Never pass keys in query strings</strong> (<code>?api_key=</code>, <code>?key=</code>, <code>?token=</code> are rejected with HTTP <code>400</code>).</li>
-          </ul>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
-          <h2 class="text-lg font-bold text-[#1f1f1f]">2. Endpoint: <code>GET /api/b2b/energy</code></h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-gray-50 text-gray-600 uppercase tracking-wider">
-                  <th class="px-3 py-2 border-b border-gray-200">Param</th>
-                  <th class="px-3 py-2 border-b border-gray-200">Default</th>
-                  <th class="px-3 py-2 border-b border-gray-200">Description</th>
-                </tr>
-              </thead>
-              <tbody class="text-gray-800">
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">dataset</td><td class="px-3 py-2 font-mono">both</td><td class="px-3 py-2"><code>both</code> (GFS+ECMWF), <code>gfs</code>, <code>ecmwf</code>, <code>marine</code> (NOAA WW3 11 Indian ports), or <code>all</code></td></tr>
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">interval</td><td class="px-3 py-2 font-mono">raw</td><td class="px-3 py-2"><code>raw</code> (native steps) or <code>15m</code> (96 CERC DSM IST blocks over 24h with <code>istBlock</code> 1–96, <code>w80</code>/<code>w100</code>, <code>dswrf</code>, and Gaussian ±1.28155σ P10/P50/P90 bands when matching-date GEFS spread exists)</td></tr>
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-[#003399]">icao</td><td class="px-3 py-2 font-mono">all</td><td class="px-3 py-2">Filter to one Indian ICAO station (e.g. <code>VOMM</code>, <code>VIDP</code>)</td></tr>
-                <tr><td class="px-3 py-2 font-mono font-bold text-[#003399]">lat &amp; lon</td><td class="px-3 py-2 font-mono">none</td><td class="px-3 py-2">Return the nearest active Indian airport + distance in km (used when <code>icao</code> is omitted)</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
-          <h2 class="text-lg font-bold text-[#1f1f1f]">3. Quickstart Examples</h2>
-          <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Windows PowerShell</p>
-          <pre class="p-3 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto"><code>$headers = @{ Authorization = "Bearer ws_live_xxxxxxxx_your_secret" }
-Invoke-RestMethod -Uri "https://weatherspectrum.in/api/b2b/energy?icao=VOMM&amp;interval=15m" -Headers $headers</code></pre>
-          <p class="text-xs font-bold uppercase tracking-wider text-gray-500 pt-2">Python (requests)</p>
-          <pre class="p-3 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto"><code>import requests
-r = requests.get(
-    "https://weatherspectrum.in/api/b2b/energy",
-    params={"lat": 13.08, "lon": 80.27, "dataset": "both"},
-    headers={"Authorization": "Bearer ws_live_xxxxxxxx_your_secret"},
-    timeout=15,
-)
-r.raise_for_status()
-data = r.json()</code></pre>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
-          <h2 class="text-lg font-bold text-[#1f1f1f]">4. Sample Verified Response (<code>VOMM</code>)</h2>
-          <pre class="p-3 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto"><code>{
-  "requestId": "62ddb05a-1633-45e0-83f4-ae7f9181eca4",
-  "org": "Example Solar QCA",
-  "tier": "pilot",
-  "attribution": "NOAA GFS/GEFS (US Government Public Domain, 17 USC 105) · Copyright © 2026 ECMWF. Source: ECMWF Open Data (IFS 0.25°), licensed under CC BY 4.0",
-  "gfs": {
-    "source": "NOAA-GFS-0.25",
-    "cycle": "20261226_00Z",
-    "count": 1,
-    "stations": [{ "icaoId": "VOMM", "live": { "t": 25.6, "rh": 64, "w": 13.9, "gust": 17, "prmsl": 1013.8, "vis_km": 24.13, "w80": 16.6, "w100": 16.9 } }]
-  },
-  "ecmwf": {
-    "source": "ECMWF-IFS-0.25",
-    "license": "CC BY 4.0",
-    "cycle": "20261226_00Z",
-    "count": 1,
-    "stations": [{ "icaoId": "VOMM", "steps": [{ "fhr": 3, "t": 26.9, "rh": 67, "w": 13.3, "w100": 17.7, "gust": 28.4, "prmsl": 1015.9, "p_mm": 0.18, "dswrf": 85 }] }]
-  }
-}</code></pre>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
-          <h2 class="text-lg font-bold text-[#1f1f1f]">5. Status Codes, Headers &amp; Licensing</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-gray-50 text-gray-600 uppercase tracking-wider">
-                  <th class="px-3 py-2 border-b border-gray-200">Status</th>
-                  <th class="px-3 py-2 border-b border-gray-200">Meaning</th>
-                </tr>
-              </thead>
-              <tbody class="text-gray-800">
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-emerald-700">200</td><td class="px-3 py-2">Success. Includes <code>X-Request-Id</code>, <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>Cache-Control: private, no-store</code>.</td></tr>
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-amber-700">400</td><td class="px-3 py-2">Query-string API key rejected or invalid <code>dataset</code> value.</td></tr>
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-rose-700">401</td><td class="px-3 py-2">Missing, malformed, invalid, expired, or revoked API key.</td></tr>
-                <tr class="border-b border-gray-100"><td class="px-3 py-2 font-mono font-bold text-amber-700">429</td><td class="px-3 py-2">Daily quota reached. Respect <code>Retry-After</code> (seconds until UTC midnight).</td></tr>
-                <tr><td class="px-3 py-2 font-mono font-bold text-gray-700">503</td><td class="px-3 py-2">Private B2B store or auth DB temporarily unavailable (never returns fake data).</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-[11px] text-gray-500 pt-2 border-t border-gray-100">
-            Upstream commercial-safe licenses: NOAA GFS/GEFS &amp; AviationWeather WMO GTS (US Public Domain, 17 USC 105) &middot; Copyright &copy; 2026 ECMWF, Source: ECMWF Open Data (IFS 0.25&deg;), licensed under CC BY 4.0. Weather Spectrum charges for private ingestion reliability, unified multi-model API processing, metering, and auditable forecast verification — not restricted raw public-domain files. Headquarters: Chennai, Tamil Nadu (600001).
-          </p>
-        </div>
-      </section>
-    `
   }
 ];
 
@@ -1374,7 +1226,6 @@ function buildFullHtml(cfg: EeatPageConfig): string {
           <a href="/data-sources/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Data Sources</a>
           <a href="/editorial-policy/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Editorial Policy</a>
           <a href="/verification/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Live Verification</a>
-          <a href="/b2b-api/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">B2B API Docs</a>
           <a href="/bay-of-bengal-cyclone-tracker/" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-200 text-[#1f1f1f] hover:border-[#1B4DE4]">Cyclone Tracker</a>
         </div>
       </section>
@@ -1390,7 +1241,6 @@ function buildFullHtml(cfg: EeatPageConfig): string {
         <div class="flex flex-wrap items-center gap-4">
           <a href="/about/" class="hover:underline">About</a>
           <a href="/verification/" class="hover:underline">Verification</a>
-          <a href="/b2b-api/" class="hover:underline">B2B API</a>
           <a href="/contact/" class="hover:underline">Contact</a>
           <a href="/privacy/" class="hover:underline">Privacy Policy</a>
           <a href="/terms/" class="hover:underline">Terms of Service</a>

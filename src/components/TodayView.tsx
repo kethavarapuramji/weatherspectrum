@@ -733,29 +733,26 @@ export const TodayView: React.FC<TodayViewProps> = ({
           {/* Native Partner / Forecast Verification Trust Card */}
           <div className="mt-auto rounded-2xl border border-gray-200 bg-[#EEF2FF] p-5 space-y-2.5">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0B162C] text-[10px] font-bold uppercase tracking-wider text-slate-200">
-              Verified &amp; Partner
+              Verified
             </span>
             <h3 className="text-[16.5px] font-extrabold text-[#1f1f1f] leading-snug">
-              Forecast Verification &amp; API
+              Forecast Verification
             </h3>
             <p className="text-[12.5px] text-[#4B5563] leading-relaxed">
-              Live 15-min Solar BMS benchmark vs NOAA HRRR for enterprise reliability.
+              Live 15-min Solar BMS benchmark vs NOAA HRRR.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-bold">
               <a href="/verification/" className="text-sky-500 hover:underline">
                 See Verification →
-              </a>
-              <a href="/b2b-api/" className="text-[#1B4DE4] hover:underline">
-                B2B API →
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Row 5 (7 / 5): Daily Weather & Storm Check + Direct B2B Lead Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-7 min-w-0">
+      {/* Row 5: Daily Weather & Storm Check */}
+      <div className="grid grid-cols-1 gap-6">
+        <div className="min-w-0">
           <DailyBriefing
             city={currentCity}
             current={current}
@@ -768,27 +765,6 @@ export const TodayView: React.FC<TodayViewProps> = ({
             onOpenRadar={onOpenRadar}
             onOpenAqi={onOpenAqi}
           />
-        </div>
-
-        <div className="lg:col-span-5 min-w-0 flex">
-          <div className="w-full rounded-2xl sm:rounded-3xl bg-[#1B4DE4] p-6 text-white flex flex-col justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2 className="text-[20px] font-extrabold leading-snug">
-                Need Forecast Data for Business?
-              </h2>
-              <p className="text-[13.5px] text-white/90">
-                Solar · Renewables · Logistics · Agriculture
-              </p>
-            </div>
-            <div>
-              <a
-                href="/b2b-api/"
-                className="inline-flex items-center min-h-[42px] px-5 py-2 rounded-full bg-black/35 hover:bg-black/50 border border-white/20 text-white text-[13px] font-bold transition-colors"
-              >
-                Explore /b2b-api/ →
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </div>
