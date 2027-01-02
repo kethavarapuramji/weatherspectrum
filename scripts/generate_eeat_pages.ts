@@ -133,11 +133,11 @@ const pages: EeatPageConfig[] = [
             <div class="pt-4 border-t border-gray-200 space-y-2 text-sm">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-[#003399]">Direct Operations Email:</span>
-                <a href="mailto:contact@weatherspectrum.in" class="text-[#1B4DE4] hover:underline font-mono">contact@weatherspectrum.in</a>
+                <!--email_off--><a href="mailto:contact@weatherspectrum.in" class="text-[#1B4DE4] hover:underline font-mono">contact@weatherspectrum.in</a><!--/email_off-->
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-[#003399]">Founder Personal Email:</span>
-                <a href="mailto:seetaramjee@weatherspectrum.in" class="text-[#1B4DE4] hover:underline font-mono">seetaramjee@weatherspectrum.in</a>
+                <!--email_off--><a href="mailto:seetaramjee@weatherspectrum.in" class="text-[#1B4DE4] hover:underline font-mono">seetaramjee@weatherspectrum.in</a><!--/email_off-->
               </div>
               <p class="text-xs text-gray-500">We personally review and reply to all legitimate meteorological and technical inquiries within 24 to 48 hours.</p>
             </div>
@@ -1046,7 +1046,7 @@ const pages: EeatPageConfig[] = [
             Access authenticated <strong>NOAA GFS 0.25°</strong> energy telemetry (<code>dswrf</code>, <code>80m</code>/<code>100m</code> hub-height winds, gusts, PRMSL, visibility), <strong>GEFS 0.5°</strong> ensemble 1-sigma spread, and <strong>ECMWF IFS 0.25° (CC BY 4.0)</strong> forecasts across active Indian ICAO airports via private Cloudflare R2 storage and D1-metered API keys.
           </p>
           <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
-            <a href="mailto:contact@weatherspectrum.in?subject=WeatherSpectrum%20B2B%20API%20Pilot%20Request" class="px-4 py-2 rounded-xl bg-[#003399] hover:bg-blue-800 text-white">Request Pilot API Key</a>
+            <!--email_off--><a href="mailto:contact@weatherspectrum.in?subject=WeatherSpectrum%20B2B%20API%20Pilot%20Request" class="px-4 py-2 rounded-xl bg-[#003399] hover:bg-blue-800 text-white">Request Pilot API Key</a><!--/email_off-->
             <a href="/openapi.json" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 border border-gray-200">Download OpenAPI 3.1 JSON</a>
             <a href="/verification/" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200">View Live Accuracy Scorecard</a>
           </div>
