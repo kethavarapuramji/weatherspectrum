@@ -179,6 +179,10 @@ function renderPageHtml({
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title="Weather Spectrum RSS Feed" href="${HOST}/rss.xml" />
+  ${cleanRoute === '/privacy/' ? '' : `<!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-3302864442716795" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3302864442716795"
+       crossorigin="anonymous"></script>`}
 
   <!-- Performance Preconnect Hints -->
   <link rel="preconnect" href="https://radar-data.weatherspectrum.in" crossorigin />

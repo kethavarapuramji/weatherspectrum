@@ -475,7 +475,6 @@ export async function onRequest(context) {
     '/sitemap-cities.xml',
     '/sitemap-radar.xml',
     '/sitemap-aqi.xml',
-    '/ads.txt',
   ]);
   if (
     unusedPaths404.has(url.pathname.toLowerCase()) ||
@@ -680,7 +679,7 @@ export async function onRequest(context) {
     url.pathname !== '/googlecec4dadabc60ab15.html'
   );
   const edgeCacheKey = isCacheableHtmlReq
-    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=8`, { method: 'GET' })
+    ? new Request(`https://weatherspectrum.in${url.pathname}?__cv=9`, { method: 'GET' })
     : null;
   if (edgeCacheKey) {
     try {

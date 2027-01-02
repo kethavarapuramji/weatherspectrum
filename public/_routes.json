@@ -6,6 +6,7 @@
   "exclude": [
     "/favicon.ico",
     "/robots.txt",
+    "/ads.txt",
     "/sitemap.xml",
     "/sitemap-core.xml",
     "/sitemap-weather.xml",
