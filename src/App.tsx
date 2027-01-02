@@ -494,9 +494,13 @@ export default function App() {
         <footer className="mt-auto border-t border-gray-200 bg-[#F4F5F7] py-8 text-[13.5px] sm:text-[14px] text-[#4B5563]">
           <div className="w-full max-w-[1540px] px-3.5 sm:px-8 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-              <div className="w-6 h-6 rounded bg-[#003399] flex items-center justify-center text-white font-black text-[11px] shadow-sm">
-                WS
-              </div>
+              <img
+                src="/logo-mark.svg"
+                alt=""
+                width={26}
+                height={26}
+                className="w-6.5 h-6.5 shrink-0"
+              />
               <span className="font-extrabold text-[#1f1f1f]">Weather Spectrum</span>
               <span>·</span>
               <span>

@@ -142,11 +142,11 @@ export const TopBarPills: React.FC<TopBarPillsProps> = ({
           <div className="md:hidden flex items-center">
             <button
               onClick={() => onSelectSection('forecasts')}
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#003399] to-[#1B4DE4] flex flex-col items-center justify-center p-0.5 text-white shadow-sm overflow-hidden"
+              className="w-10 h-10 rounded-xl bg-[#0B162C] flex items-center justify-center p-1.5 shadow-sm overflow-hidden"
               title="Weather Spectrum"
+              aria-label="Weather Spectrum Home"
             >
-              <span className="text-[8.5px] font-black leading-none uppercase">WS</span>
-              <span className="text-[6.5px] font-bold text-sky-200 mt-0.5 leading-none">LIVE</span>
+              <img src="/logo-mark.svg" alt="" width={28} height={28} className="w-7 h-7" />
             </button>
           </div>
 

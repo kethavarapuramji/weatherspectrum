@@ -85,11 +85,18 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
           className="flex items-center gap-3 text-left mb-7 group cursor-pointer"
           title="Weather Spectrum — India Weather & Live Rain Map"
         >
-          <div className="w-[62px] h-[52px] rounded-xl bg-gradient-to-br from-[#003399] to-[#1B4DE4] flex flex-col items-center justify-center p-1 text-white shadow-sm group-hover:shadow-md transition-all shrink-0 overflow-hidden">
-            <span className="text-[10px] font-black leading-tight tracking-tight uppercase">
+          <img
+            src="/logo-mark.svg"
+            alt=""
+            width={44}
+            height={44}
+            className="w-11 h-11 shrink-0 transition-transform group-hover:scale-105"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="text-[18px] font-extrabold tracking-tight text-[#1f1f1f]">
               Weather
             </span>
-            <span className="text-[10px] font-black leading-tight tracking-tight uppercase text-sky-200 mt-0.5">
+            <span className="text-[15.5px] font-semibold tracking-tight text-[#1B4DE4] mt-0.5">
               Spectrum
             </span>
           </div>
